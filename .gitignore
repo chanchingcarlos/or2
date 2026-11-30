@@ -9,3 +9,6 @@ __pycache__/
 # 本地開發用嘅暫存檔
 _shot*.png
 *.log
+
+# PDF metadata cache (build/pdfinfo.py 會自動產生)
+build/.pdfinfo.json
