@@ -11,7 +11,7 @@ HERE = pathlib.Path(__file__).parent
 PAGES = [
     "p_index.py", "p_examday.py", "p_exam2526.py",
     "p_ch2.py", "p_ch3.py", "p_ch0.py", "p_ch4.py", "p_ch5.py", "p_ch6.py",
-    "p_formulas.py", "p_glossary.py", "p_quiz.py", "p_past.py", "p_library.py", "p_hwguide.py",
+    "p_formulas.py", "p_glossary.py", "p_quiz.py", "p_past.py", "p_library.py", "p_hw.py",
 ]
 
 fail = 0

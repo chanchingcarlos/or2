@@ -2,26 +2,45 @@
 """Build exam-final-2526.html — 2526 終期試逐題完整解答。"""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from common import page, docs, note, table, formula, ans, trap, steps, rule
+from common import (page, docs, note, table, formula, ans, trap, steps, rule,
+                   qtext, qtitle, term, term_first, term_label, reset_terms)
+
+reset_terms()
 
 BODY = r"""
 <div class="masthead">
-  <p class="masthead__eyebrow">2525–26 終期試 · 完整逐題解答</p>
+  <p class="masthead__eyebrow">2525–26 Final Examination · Full Worked Solutions</p>
   <h1>2526 終期試逐題解</h1>
   <p class="masthead__lede">
     呢份就係你將會考嗰份卷嘅完整拆解。每一題都按答題簿應該寫嘅次序重寫：
     先寫設定，再逐步運算，最後用綠色框標出答案。
     每一步都對應一個公式，方便你即時知道邊條訊息先係啱嘅。
   </p>
+  <p class="masthead__note">
+    <strong>試卷係全英文寫嘅</strong>　每一題下面都有<strong>原題英文原文</strong>框，
+    跟住就係中文翻譯。你喺考場睇到嘅就係嗰啲英文；一睇就知邊個英文詞對應返
+    自己溫習過嘅概念。全部術語亦收錄喺
+    <a href="glossary.html">術語對照表</a>。
+  </p>
 </div>
 
-""" + table("", ["題目", "主題", "分數", "份量"], [
-    ["<a href='#q1'>第 1 題</a>", "IP 建模 + big-M", "15", "短"],
-    ["<a href='#q2'>第 2 題</a>", "列舉法", "16", "中"],
-    ["<a href='#q3'>第 3 題</a>", "一維線搜索", "16", "中"],
-    ["<a href='#q4'>第 4 題</a>", "凸性 + 牛頓法", "34", "<strong>最大</strong>"],
-    ["<a href='#q5'>第 5 題</a>", "拉格朗日乘子", "19", "中"],
-    ["", "合計", "<strong>100</strong>", ""],
+""" + table("", ["題目", "主題（中／英）", "分數", "份量"], [
+    ["<a href='#q1'>第 1 題 · Question 1</a>",
+     "IP 建模 + big-M<br><span style=\"font-family:var(--serif);font-style:italic\">Linear IP Model with Big-M</span>",
+     "15", "短"],
+    ["<a href='#q2'>第 2 題 · Question 2</a>",
+     "列舉法<br><span style=\"font-family:var(--serif);font-style:italic\">Exhaustive Enumeration</span>",
+     "16", "中"],
+    ["<a href='#q3'>第 3 題 · Question 3</a>",
+     "一維線搜索<br><span style=\"font-family:var(--serif);font-style:italic\">Line Search (Fibonacci)</span>",
+     "16", "中"],
+    ["<a href='#q4'>第 4 題 · Question 4</a>",
+     "凸性 + 牛頓法<br><span style=\"font-family:var(--serif);font-style:italic\">Convexity &amp; Newton's Method</span>",
+     "34", "<strong>最大</strong>"],
+    ["<a href='#q5'>第 5 題 · Question 5</a>",
+     "拉格朗日乘子<br><span style=\"font-family:var(--serif);font-style:italic\">Lagrange Multiplier</span>",
+     "19", "中"],
+    ["", "合計 <span style=\"font-family:var(--serif);font-style:italic\">Total</span>", "<strong>100</strong>", ""],
 ], aligns=["l", "l", "r", "l"]) + r"""
 
 <div class="note note--exam">
@@ -33,9 +52,40 @@ BODY = r"""
   </p>
 </div>
 
-<div class="rule" id="q1">第 1 題 · IP 建模連 big-M（15 分）</div>
+<div class="rule" id="q1">第 1 題 · Question 1 — Linear IP Model with Big-M Constants（線性整數規劃模型連大 M 常數）· 15 分</div>
 
-""" + formula("第 1 題要用嘅公式", """
+""" + qtext([
+    ("A company produces three products: Products 1, 2 and 3. The sales potential for all "
+     "products are unlimited, but the available capacity of the machines may limit production. "
+     "The number of machine hours required for each unit of the respective products, the unit "
+     "profit of the respective products, and the available capacity of the machines are "
+     "summarized in the following table: "
+     "<em>Machine Hours Required — Product 1 / Product 2 / Product 3 / Available Time (Hours): "
+     "Machine A 8, 5, 6, 480; Machine B 5, 4, 0, 320; Machine C 3, 0, 2, 150. "
+     "Profit ($): 50, 20, 30.</em> "
+     "Let <span class='sym'>z</span> be the total profit (in dollars). Let "
+     "<span class='sym'>x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub></span> be the (integer) numbers "
+     "of units of Products 1, 2, and 3 produced, respectively.",
+     "一間公司生產三種產品（產品 1、2、3）。所有產品嘅銷售潛力都係無限，但機器嘅可用產能可能會限制生產量。"
+     "每件產品所需嘅機時、每件產品嘅單位利潤、以及機器可用時間，總結成下面呢張表"
+     "（機器 A：8、5、6 小時，可用 480；機器 B：5、4、0 小時，可用 320；機器 C：3、0、2 小時，可用 150；"
+     "單位利潤分別係 $50、$20、$30）。令 <span class='sym'>z</span> 為總利潤（以元計）；"
+     "令 <span class='sym'>x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub></span> 分別為產品 1、2、3 "
+     "生產嘅（整數）件數。"),
+    ("<strong>(8 marks)</strong> Formulate a Linear Integer Programming Model for maximizing "
+     "the total profit.",
+     "<strong>（8 分）</strong>建立一個線性整數規劃模型（Linear Integer Programming Model），"
+     "令總利潤達到最大。"),
+    ("<strong>(7 marks)</strong> The management has decided to add the restriction that no more "
+     "than two of the three prospective products should be produced. Model the additional "
+     "requirement by linear constraints. <em>(Specify a lower bound for each big-M constant, "
+     "if any.)</em>",
+     "<strong>（7 分）</strong>管理層決定加一個限制：三種擬定生產嘅產品之中，最多只准生產其中兩種。"
+     "用線性約束去 model 呢個額外要求。"
+     "<em>（如果用到大 M 常數，要為每一個 M 提出一個下界。）</em>"),
+]) + r"""
+
+""" + formula("{{lbl:Formulas for Question 1|第 1 題要用嘅公式}}", """
 <strong>（a）二元形式同連結約束</strong><br>
 <span class="sym">x<sub>j</sub> ≤ M<sub>j</sub> y<sub>j</sub></span>，
 <span class="sym">y<sub>j</sub> ∈ {0, 1}</span>，<span class="sym">M<sub>j</sub></span> 係
@@ -108,9 +158,25 @@ s.t. &nbsp;8x₁ + 5x₂ + 6x₃ ≤ 480<br>
 </p>
 """) + r"""
 
-<div class="rule" id="q2">第 2 題 · 列舉法（16 分）</div>
+<div class="rule" id="q2">第 2 題 · Question 2 — Exhaustive Enumeration（窮舉列舉）· 16 分</div>
 
-""" + formula("第 2 題要用嘅公式", """
+""" + qtext([
+    ("Use exhaustive enumeration to determine the optimal solution(s) for "
+     "<span class='sym'>(x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub>)</span> and the associated "
+     "optimal value for <span class='sym'>z</span>. "
+     "<em>Maximize z = 5x<sub>1</sub> + 3x<sub>2</sub> + 4x<sub>3</sub> subject to "
+     "2x<sub>1</sub> + x<sub>2</sub> + 3x<sub>3</sub> ≤ 4; "
+     "3x<sub>1</sub> + 2x<sub>2</sub> + 2x<sub>3</sub> ≤ 5; "
+     "x<sub>j</sub> ≥ 0 integer (j = 1, 2, 3).</em>",
+     "用窮舉列舉法（exhaustive enumeration）求出 <span class='sym'>(x<sub>1</sub>, "
+     "x<sub>2</sub>, x<sub>3</sub>)</span> 嘅最優解，同 <span class='sym'>z</span> 嘅"
+     "相應最優值。<em>最大化 z = 5x<sub>1</sub> + 3x<sub>2</sub> + 4x<sub>3</sub>，"
+     "約束為 2x<sub>1</sub> + x<sub>2</sub> + 3x<sub>3</sub> ≤ 4；"
+     "3x<sub>1</sub> + 2x<sub>2</sub> + 2x<sub>3</sub> ≤ 5；"
+     "x<sub>j</sub> ≥ 0 且為整數（j = 1, 2, 3）。</em>"),
+]) + r"""
+
+""" + formula("{{lbl:Formulas for Question 2|第 2 題要用嘅公式}}", """
 <strong>第一步：由約束推變數上界</strong><br>
 如果 <span class="sym">a<sub>ij</sub>x<sub>j</sub> ≤ b<sub>i</sub></span>，
 咁 <span class="sym">x<sub>j</sub> ≤ ⌊b<sub>i</sub>/a<sub>ij</sub>⌋</span>，
@@ -156,9 +222,32 @@ s.t. &nbsp;8x₁ + 5x₂ + 6x₃ ≤ 480<br>
 </p>
 """) + r"""
 
-<div class="rule" id="q3">第 3 題 · 一維線搜索（16 分）</div>
+<div class="rule" id="q3">第 3 題 · Question 3 — Line Search on an Unconstrained Problem（一維線搜索）· 16 分</div>
 
-""" + formula("第 3 題要用嘅公式", """
+""" + qtext([
+    ("Consider the following unconstrained optimization problem: "
+     "<em>Minimize f(x) = −sin(ln x) where x ∈ S = {x ∈ ℝ : 1 &lt; x &lt; 6}.</em>",
+     "考慮以下無約束最優化問題："
+     "<em>最小化 f(x) = −sin(ln x)，其中 x ∈ S = {x ∈ ℝ : 1 &lt; x &lt; 6}。</em>"),
+    ("<strong>(6 marks)</strong> Apply the first-order necessary condition and second-order "
+     "sufficient conditions to derive a local minimizer <span class='sym'>x*</span> of "
+     "<span class='sym'>f(x)</span> over <span class='sym'>S</span>.",
+     "<strong>（6 分）</strong>運用一階必要條件（first-order necessary condition）同二階充分條件"
+     "（second-order sufficient conditions），求出 f(x) 喺 S 上嘅一個局部極小點 "
+     "<span class='sym'>x*</span>。"),
+    ("<strong>(10 marks)</strong> Given that <span class='sym'>f(x)</span> is unimodal on the "
+     "initial uncertain interval <span class='sym'>[a<sub>0</sub>, b<sub>0</sub>] = [1, 6]</span>. "
+     "Find the putative minimizer of <span class='sym'>f(x)</span> by the Fibonacci Search Method "
+     "with 4 function evaluations. Let the fourth iterative point be the mid-point of the "
+     "resulting uncertain interval after making 3 function evaluations plus δ = 0.01.",
+     "<strong>（10 分）</strong>已知 f(x) 喺初始不確定區間 "
+     "<span class='sym'>[a<sub>0</sub>, b<sub>0</sub>] = [1, 6]</span> 上係單峰（unimodal）嘅。"
+     "用斐波那契搜索法（Fibonacci Search Method）、4 次函數求值，求出 f(x) 嘅假設極小點"
+     "（putative minimizer）。第四個迭代點取做 3 次函數求值之後所得不確定區間之中點，"
+     "再加 δ = 0.01。"),
+]) + r"""
+
+""" + formula("{{lbl:Formulas for Question 3|第 3 題要用嘅公式}}", """
 <strong>二分搜索（Dichotomous search）</strong><br>
 求值位置：<span class="sym">a<sub>k</sub> + L<sub>k</sub>/2 − δ/2</span> 同
 <span class="sym">a<sub>k</sub> + L<sub>k</sub>/2 + δ/2</span><br>
@@ -205,9 +294,61 @@ s.t. &nbsp;8x₁ + 5x₂ + 6x₃ ≤ 480<br>
 </p>
 """) + r"""
 
-<div class="rule" id="q4">第 4 題 · 凸性與牛頓法（34 分 — 最大一題）</div>
+<div class="rule" id="q4">第 4 題 · Question 4 — Convexity, Gradient/Hessian and Newton's Method（凸性、梯度海森與牛頓法）· 34 分 — 最大一題</div>
 
-""" + formula("第 4 題要用嘅公式", """
+""" + qtext([
+    ("Consider the following unconstrained optimization problem: "
+     "<em>Minimize f(x) = (x<sub>1</sub><sup>2</sup> + e<sup>x<sub>2</sub></sup>) / "
+     "(x<sub>2</sub> + 1) where x ∈ S = {[x<sub>1</sub>, x<sub>2</sub>]<sup>T</sup> : "
+     "x<sub>1</sub> ∈ ℝ, x<sub>2</sub> &gt; −1}.</em>",
+     "考慮以下無約束最優化問題："
+     "<em>最小化 f(x) = (x<sub>1</sub><sup>2</sup> + e<sup>x<sub>2</sub></sup>) / "
+     "(x<sub>2</sub> + 1)，其中 x ∈ S = {[x<sub>1</sub>, x<sub>2</sub>]<sup>T</sup> : "
+     "x<sub>1</sub> ∈ ℝ, x<sub>2</sub> &gt; −1}。</em>"),
+    ("<strong>(5 marks)</strong> Find the gradient vector ∇f(x) of f(x). Hence, find the "
+     "stationary point(s) of f(x).",
+     "<strong>（5 分）</strong>求出 f(x) 嘅梯度向量 ∇f(x)。並由此求出 f(x) 嘅駐點"
+     "（stationary point(s)）。"),
+    ("<strong>(8 marks)</strong> Find the Hessian matrix ∇²f(x) of f(x); hence, prove that f(x) "
+     "is strictly convex for all x ∈ S. Apply the second-order necessary and/or sufficient "
+     "conditions to determine whether the stationary point(s) obtained in part (a) is/are "
+     "strict local minimizer(s) of f(x).",
+     "<strong>（8 分）</strong>求出 f(x) 嘅海森矩陣（Hessian matrix）∇²f(x)；並由此證明 f(x) "
+     "對所有 x ∈ S 都係嚴格凸（strictly convex）。運用二階必要及／或二階充分條件"
+     "（second-order necessary and/or sufficient conditions），判斷 (a) 部分求得嘅駐點"
+     "係咪嚴格局部極小點（strict local minimizer(s)）。"),
+    ("<strong>(11 marks)</strong> Let <span class='sym'>a<sub>0</sub> = [1, 0]<sup>T</sup></span> "
+     "be the initial point. The first iteration of the steepest descent method searches for a "
+     "minimum point of f(x) on the line segment joining <span class='sym'>a<sub>0</sub></span> and "
+     "the point <span class='sym'>b<sub>0</sub> = a<sub>0</sub> − ∇f(a<sub>0</sub>)</span>. "
+     "Let τ = 0.618 be the Golden Ratio.",
+     "<strong>（11 分）</strong>取初始點 <span class='sym'>a<sub>0</sub> = [1, 0]<sup>T</sup></span>。"
+     "最陡下降法（steepest descent method）嘅第一次迭代，係喺連接 a<sub>0</sub> 同 "
+     "b<sub>0</sub> = a<sub>0</sub> − ∇f(a<sub>0</sub>) 嘅線段上搜尋 f(x) 嘅極小點。"
+     "令 τ = 0.618 為黃金比例（Golden Ratio）。"),
+    ("<em>(i) (4 marks)</em> Find the minimum number of function evaluations N using the Golden "
+     "Section Search Method to obtain a line segment of uncertainty with length "
+     "<span class='sym'>L<sub>N</sub> ≤ 0.1</span>.",
+     "<em>(i)（4 分）</em>用黃金分割搜索法（Golden Section Search Method），求出最少需要幾多次"
+     "函數求值 N，先可以令不確定區間長度 <span class='sym'>L<sub>N</sub> ≤ 0.1</span>。"),
+    ("<em>(ii) (7 marks)</em> Perform one iteration of the Golden Section Search Method, and "
+     "determine the two end points (i.e., <span class='sym'>a<sub>2</sub></span> and "
+     "<span class='sym'>b<sub>2</sub></span>) of the resulting line segment of uncertainty.",
+     "<em>(ii)（7 分）</em>做一次黃金分割搜索法嘅迭代，並求出結果嗰條不確定線段嘅兩個端點"
+     "（即 <span class='sym'>a<sub>2</sub></span> 同 <span class='sym'>b<sub>2</sub></span>）。"),
+    ("<strong>(10 marks)</strong> Let <span class='sym'>x<sup>(0)</sup> = [0.8, 0]<sup>T</sup></span> "
+     "be the initial point. Perform one iteration of Newton's Method to determine the next "
+     "iterative point <span class='sym'>x<sup>(1)</sup></span>. Show all steps clearly. "
+     "<em>Hint: You may need to use a Line Search Technique and/or a Modified Hessian Matrix "
+     "Technique.</em>",
+     "<strong>（10 分）</strong>取初始點 <span class='sym'>x<sup>(0)</sup> = [0.8, 0]<sup>T</sup></span>。"
+     "做一次牛頓法（Newton's Method）嘅迭代，求出下一個迭代點 "
+     "<span class='sym'>x<sup>(1)</sup></span>。所有步驟要寫得清楚。"
+     "<em>提示：你可能需要用線搜索技巧（Line Search Technique）同／或修正海森矩陣技巧"
+     "（Modified Hessian Matrix Technique）。</em>"),
+]) + r"""
+
+""" + formula("{{lbl:Formulas for Question 4|第 4 題要用嘅公式}}", """
 <strong>（a）梯度同 Hessian</strong><br>
 <span class="sym">∇f(x)</span>、<span class="sym">∇²f(x)</span>；正定用 Sylvester 準則<br><br>
 <strong>（b）最陡下降 + 線搜索</strong><br>
@@ -274,9 +415,38 @@ s.t. &nbsp;8x₁ + 5x₂ + 6x₃ ≤ 480<br>
 </p>
 """) + r"""
 
-<div class="rule" id="q5">第 5 題 · 拉格朗日乘子（19 分）</div>
+<div class="rule" id="q5">第 5 題 · Question 5 — Equality-Constrained Optimization and Lagrange Multipliers（等式約束最優化與拉格朗日乘子）· 19 分</div>
 
-""" + formula("第 5 題要用嘅公式", """
+""" + qtext([
+    ("Consider the following equality constrained optimization problem (P): "
+     "<em>Minimize f(x) = (x<sub>1</sub><sup>2</sup> + e<sup>x<sub>2</sub></sup>) / "
+     "(x<sub>2</sub> + 1) subject to h(x) = −x<sub>1</sub><sup>2</sup> + x<sub>2</sub> + 1 = 0 "
+     "where x ∈ S = {[x<sub>1</sub>, x<sub>2</sub>]<sup>T</sup> : x<sub>1</sub> ∈ ℝ, "
+     "x<sub>2</sub> &gt; −1}.</em>",
+     "考慮以下等式約束最優化問題 (P)："
+     "<em>最小化 f(x) = (x<sub>1</sub><sup>2</sup> + e<sup>x<sub>2</sub></sup>) / "
+     "(x<sub>2</sub> + 1)，約束為 h(x) = −x<sub>1</sub><sup>2</sup> + x<sub>2</sub> + 1 = 0，"
+     "其中 x ∈ S = {[x<sub>1</sub>, x<sub>2</sub>]<sup>T</sup> : x<sub>1</sub> ∈ ℝ, "
+     "x<sub>2</sub> &gt; −1}。</em>"),
+    ("<strong>(4 marks)</strong> Determine the Lagrangian function and the first-order necessary "
+     "conditions for optimality for problem (P).",
+     "<strong>（4 分）</strong>求出問題 (P) 嘅拉格朗日函數（Lagrangian function），"
+     "同埋最優性嘅一階必要條件（first-order necessary conditions）。"),
+    ("<strong>(5 marks)</strong> Using the necessary conditions obtained in part (a), find TWO "
+     "local extreme points (<span class='sym'>x*</span> with <span class='sym'>λ*</span>) of "
+     "problem (P) with <span class='sym'>x*<sub>2</sub> = 0</span>.",
+     "<strong>（5 分）</strong>利用 (a) 部分求得嘅必要條件，求出問題 (P) 嘅<strong>兩個</strong>"
+     "局部極值點（<span class='sym'>x*</span> 連同 <span class='sym'>λ*</span>），"
+     "其中 <span class='sym'>x*<sub>2</sub> = 0</span>。"),
+    ("<strong>(10 marks)</strong> Select ONE of the two local extreme points obtained in part (b), "
+     "and determine whether it is a strict local minimizer of problem (P) by the second-order "
+     "necessary and/or sufficient conditions.",
+     "<strong>（10 分）</strong>由 (b) 部分兩個局部極值點之中揀<strong>一個</strong>，"
+     "運用二階必要及／或二階充分條件，判斷佢係咪問題 (P) 嘅嚴格局部極小點"
+     "（strict local minimizer）。"),
+]) + r"""
+
+""" + formula("{{lbl:Formulas for Question 5|第 5 題要用嘅公式}}", """
 <strong>原題</strong>（2526 終期試第 5 題）<br>
 <span class="sym">min f(x) = (x₁² + e<sup>x₂</sup>) / (x₂ + 1)</span><br>
 <span class="sym">s.t. h(x) = −x₁² + x₂ + 1 = 0</span>，

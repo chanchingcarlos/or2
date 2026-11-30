@@ -6,7 +6,7 @@ from common import page, docs, note, table, formula, ans, trap, steps, rule, fil
 
 BODY = r"""
 <div class="masthead">
-  <p class="masthead__eyebrow">參考 · 印呢一張就得</p>
+  <p class="masthead__eyebrow">參考 · 公式速查 · 印呢一張就得</p>
   <h1>公式與演算法速查表</h1>
   <p class="masthead__lede">
     全科每一條公式、常數同演算法規則，集中喺一頁。印出嚟帶住 ——
@@ -26,9 +26,9 @@ BODY = r"""
   </p>
 </div>
 
-<div class="rule">第一部分 — 整數規劃</div>
+<div class="rule">第一部分 — 整數規劃（Integer Programming）</div>
 
-""" + formula("關鍵公式 · big-M 上界", """
+""" + formula("{{lbl:Big-M Constant — Upper Bound|大 M 常數 — 上界}}", """
 <span class="sym">x<sub>j</sub> ≤ M<sub>j</sub> y<sub>j</sub></span>，&nbsp;
 <span class="sym">y<sub>j</sub> ∈ {0, 1}</span><br>
 其中&nbsp;
@@ -46,7 +46,7 @@ BODY = r"""
 一定要向下取整，一定要取<em>所有</em>約束嘅最小值，唔係淨係睇最緊嗰條。
 """) + r"""
 
-""" + formula("五種標準建模形式", """
+""" + formula("{{lbl:Five Standard IP Forms|五種標準建模形式}}", """
 <strong>Either-or（互斥）：</strong>
 <span class="sym">x<sub>1</sub> ≤ M + M(1 − y)</span>，&nbsp;
 <span class="sym">x<sub>2</sub> ≤ M y</span>（兩者最多只有一個可以為正）<br>
@@ -68,14 +68,14 @@ BODY = r"""
 即係話 A 唔成立嗰陣，B 就一定要成立。
 """) + r"""
 
-<div class="rule">分支定界 — 演算法順序</div>
+<div class="rule">分支定界 — 演算法順序（Branch-and-Bound Algorithm）</div>
 
-""" + formula("步驟 0 · 初始化", """
+""" + formula("{{lbl:Step 0 — Initialization|步驟 0 — 初始化}}", """
 <span class="sym">z* = −∞</span>（現有最佳解嘅目標值）。對原問題做 bounding、
 fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整迭代嘅唯一子問題。
 """, """初始化之後先做第一次完整迭代。之後每一輪都係：分支 → 界定 → fathom。""") + r"""
 
-""" + formula("步驟 1 · 分支（選父結點、選分支變數）", """
+""" + formula("{{lbl:Step 1 — Branching|步驟 1 — 分支（選父結點、選分支變數）}}", """
 揀<strong>上界最好</strong>或者<strong>最近產生</strong>嘅子問題。
 喺所有整數變數之中，揀 LP 鬆弛解<strong>唔係整數</strong>嘅嗰啲，
 取<strong>自然次序</strong>（<span class="sym">x<sub>1</sub></span>、<span class="sym">x<sub>2</sub></span>……）
@@ -89,14 +89,14 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 <span class="sym">x<sub>2</sub> = 5/6</span>，咁就係 <span class="sym">x<sub>1</sub></span> 做分支。
 """) + r"""
 
-""" + formula("步驟 2 · 界定（計上界）", """
+""" + formula("{{lbl:Step 2 — Bounding|步驟 2 — 界定（計上界）}}", """
 解每個新子問題嘅 LP 鬆弛（兩個變數用圖形法，其他用對偶單純形法）。
 鬆弛問題嘅最優值就係該子問題嘅<strong>上界</strong>。
 """, """鬆弛解同時用嚟做三件事：計上界、做 fathom 測試、決定下一個分支變數。""") + r"""
 
-""" + formula("步驟 3 · Fathom — 三個測試", """
+""" + formula("{{lbl:Step 3 — Fathoming (Three Tests)|步驟 3 — Fathom — 三個測試}}", """
 <strong>測試 1：</strong>上界 ≤ <span class="sym">z*</span> ⟹ fathom<br>
-<strong>測試 2：</strong>LP 鬆弛<strong>冇可行解</strong> ⟹ fathom<br>
+<strong>測試 2：</strong>LP 鬆弛（LP Relaxation）<strong>冇可行解</strong> ⟹ fathom<br>
 <strong>測試 3：</strong>LP 鬆弛嘅最優解喺所有整數變數上<strong>都係整數</strong> ⟹ fathom
 （若果比現有最佳解更好，就成為新嘅現有最佳解）
 """, """
@@ -104,7 +104,7 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 寫“Test 1: bound ≈23.33 &gt; z* = 23 ⇒ failed”先有分；淨係寫“bound 23.33”冇分。
 """) + r"""
 
-""" + formula("結果", """
+""" + formula("{{lbl:Result|結果}}", """
 當冇剩餘子問題，現有最佳解就係最優解：
 <span class="sym">(x*<sub>1</sub>, …, x*<sub>n</sub>)</span>，目標值 <span class="sym">z*</span>。
 """) + r"""
@@ -118,9 +118,9 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
   </p>
 </div>
 
-<div class="rule">第二部分 — 非線性規劃</div>
+<div class="rule">第二部分 — 非線性規劃（Nonlinear Programming）</div>
 
-""" + formula("一階必要條件（無約束）", """
+""" + formula("{{lbl:First-order Necessary Condition (Unconstrained)|一階必要條件（無約束）}}", """
 <span class="sym">∇f(x̄) = 0</span> — <span class="sym">x̄</span> 叫做<strong>駐點</strong>。
 如果 <span class="sym">f</span> 係凸嘅，咁每個駐點都係全域極小點。
 """, """
@@ -128,7 +128,7 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 再解聯立方程，最後代返去檢查每個解都係真正嘅解。
 """) + r"""
 
-""" + formula("二階條件", """
+""" + formula("{{lbl:Second-order Conditions|二階條件}}", """
 <strong>無約束：</strong><span class="sym">∇²f(x̄)</span> 正定 ⟹ 嚴格局部極小；
 負定 ⟹ 嚴格局部極大；不定 ⟹ 鞍點。<br>
 <strong>有約束：</strong>判別只喺<strong>切空間</strong>（臨界方向）上做：
@@ -138,15 +138,15 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 然後只喺嗰個方向（或嗰個子空間）上試二次型。
 """) + r"""
 
-""" + formula("Sylvester 準則（2×2 情況）", """
-<span class="sym">∇²f</span> 正定 ⟺ <span class="sym">a<sub>11</sub> &gt; 0</span> 且
+""" + formula("{{lbl:Sylvester's Criterion (2×2 Case)|Sylvester 準則（2×2 情況）}}", """
+<span class="sym">∇²f</span> 正定（Positive Definite）⟺ <span class="sym">a<sub>11</sub> &gt; 0</span> 且
 <span class="sym">a<sub>11</sub>a<sub>22</sub> − a<sub>12</sub>² &gt; 0</span>。<br>
-半正定 ⟺ <span class="sym">a<sub>11</sub> ≥ 0</span>，
+半正定（Positive Semidefinite）⟺ <span class="sym">a<sub>11</sub> ≥ 0</span>，
 <span class="sym">a<sub>11</sub>a<sub>22</sub> − a<sub>12</sub>² ≥ 0</span>，
 <span class="sym">a<sub>22</sub> ≥ 0</span>。<br>
-負定 ⟺ <span class="sym">a<sub>11</sub> &lt; 0</span> 且
+負定（Negative Definite）⟺ <span class="sym">a<sub>11</sub> &lt; 0</span> 且
 <span class="sym">a<sub>11</sub>a<sub>22</sub> − a<sub>12</sub>² &gt; 0</span>。<br>
-不定 ⟺ <span class="sym">a<sub>11</sub>a<sub>22</sub> − a<sub>12</sub>² &lt; 0</span>。
+不定（Indefinite）⟺ <span class="sym">a<sub>11</sub>a<sub>22</sub> − a<sub>12</sub>² &lt; 0</span>。
 """, """
 <strong>考試常見寫法：</strong>“Its leading principal minors are
 <span class="sym">a<sub>11</sub></span> and
@@ -154,14 +154,14 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 跟住寫數值同結論。呢個句式直接抄。
 """) + r"""
 
-""" + formula("二階泰勒展開（牛頓法嘅基礎）", """
+""" + formula("{{lbl:Second-order Taylor Expansion|二階泰勒展開（牛頓法嘅基礎）}}", """
 <span class="sym">f(x) ≈ q(x) = f(x<sup>(k)</sup>) + ∇f(x<sup>(k)</sup>)<sup>T</sup>(x − x<sup>(k)</sup>)
 + ½ (x − x<sup>(k)</sup>)<sup>T</sup> ∇²f(x<sup>(k)</sup>) (x − x<sup>(k)</sup>)</span>
 """, """牛頓法就係將 f 局部近似成二次函數，然後將呢個二次函數準確咁最小化。""") + r"""
 
-<div class="rule">一維線搜索法</div>
+<div class="rule">一維線搜索法（One-dimensional Line Search Methods）</div>
 
-""" + formula("窮舉搜索", """
+""" + formula("{{lbl:Exhaustive Search|窮舉搜索}}", """
 喺 <span class="sym">(a, b)</span> 入面取 <span class="sym">N</span> 個等距點。
 如果最好嘅值喺 <span class="sym">x<sub>K</sub></span>，最終區間係
 <span class="sym">[x<sub>K−1</sub>, x<sub>K+1</sub>]</span>，長度
@@ -169,7 +169,7 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 <span class="sym">L<sub>0</sub> = b − a</span>。
 """, """最簡單，但係同步搜索、效率低。考試通常唔會考，但值得知。""") + r"""
 
-""" + formula("二分搜索（Dichotomous）", """
+""" + formula("{{lbl:Dichotomous Search|二分搜索（Dichotomous）}}", """
 喺 <span class="sym">a<sub>k</sub> + L<sub>k</sub>/2 − δ/2</span> 同
 <span class="sym">a<sub>k</sub> + L<sub>k</sub>/2 + δ/2</span> 求值。<br>
 <span class="sym">L<sub>k+2</sub> = ½ (L<sub>k</sub> + δ)</span>；若 <span class="sym">N</span> 為偶數且 ≥ 2：
@@ -179,7 +179,7 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 唔好寫成各 δ。
 """) + r"""
 
-""" + formula("斐波那契搜索", """
+""" + formula("{{lbl:Fibonacci Search|斐波那契搜索}}", """
 <span class="sym">F<sub>0</sub> = F<sub>1</sub> = 1</span>，
 <span class="sym">F<sub>k</sub> = F<sub>k−1</sub> + F<sub>k−2</sub></span> →
 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, …<br>
@@ -194,7 +194,7 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 <span class="sym">N</span>，你要做嘅係砌表。
 """) + r"""
 
-""" + formula("黃金分割搜索", """
+""" + formula("{{lbl:Golden Section Search|黃金分割搜索}}", """
 <span class="sym">τ = (√5 − 1)/2 ≈ 0.618</span>，滿足
 <span class="sym">τ² + τ − 1 = 0</span>，而 <span class="sym">φ = 1/τ ≈ 1.618</span>。<br>
 <span class="sym">L<sub>k</sub> = τ L<sub>k−1</sub></span>，所以
@@ -206,7 +206,7 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 所以比斐波那契法靈活，但比佢慢。
 """) + r"""
 
-""" + formula("平分法（Bisection，需一階導數）", """
+""" + formula("{{lbl:Bisection Method (needs f′)|平分法（Bisection，需一階導數）}}", """
 令 <span class="sym">g(x) = f′(x)</span>：若 <span class="sym">g(x<sub>1</sub>)</span> 同
 <span class="sym">g(a<sub>0</sub>)</span> 異號，保留 <span class="sym">[a<sub>0</sub>, x<sub>1</sub>]</span>；
 若 <span class="sym">g(x<sub>1</sub>)</span> 同 <span class="sym">g(b<sub>0</sub>)</span> 異號，保留
@@ -216,12 +216,12 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 """, """最快嘅一維方法，但需要第一階導數，同埋要知 <span class="sym">g(a)</span> 同
 <span class="sym">g(b)</span> 嘅符號。""") + r"""
 
-""" + formula("一維牛頓法（需二階導數）", """
+""" + formula("{{lbl:One-dimensional Newton's Method|一維牛頓法（需二階導數）}}", """
 <span class="sym">x<sub>k+1</sub> = x<sub>k</sub> − f′(x<sub>k</sub>) / f″(x<sub>k</sub>)</span>。
 當 <span class="sym">|f′(x<sub>k</sub>)| ≤ ε</span> 時停止。
 """, """收斂速度最快，但要求初始點夠近極小點，否則好易發散。""") + r"""
 
-""" + formula("假位置法（False Position）", """
+""" + formula("{{lbl:False Position Method|假位置法（False Position）}}", """
 <span class="sym">x<sub>k+1</sub> = x<sub>k</sub> − [ (x<sub>k</sub> − x<sub>k−1</sub>) f′(x<sub>k−1</sub>)
 − f′(x<sub>k</sub>) ] / [ f′(x<sub>k−1</sub>) − f′(x<sub>k</sub>) ]</span>
 """, """由牛頓法推導出嚟，用兩個初始點。假位置法唔會同平分法咁將區間縮到一半，
@@ -244,9 +244,9 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
   </p>
 </div>
 
-<div class="rule">多維無約束最優化</div>
+<div class="rule">多維無約束最優化（Multidimensional Unconstrained Optimization）</div>
 
-""" + formula("最陡下降法", """
+""" + formula("{{lbl:Steepest Descent Method|最陡下降法}}", """
 方向：<span class="sym">d<sub>k</sub> = −∇f(x<sup>(k)</sup>)</span><br>
 線搜索：喺 <span class="sym">α ≥ 0</span> 上最小化
 <span class="sym">φ(α) = f(x<sup>(k)</sup> + α d<sub>k</sub>)</span>，得
@@ -259,7 +259,7 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 然後喺呢條線段上做線搜索（2526 第 4 題用黃金分割法，2122 第 3 題用斐波那契法）。
 """) + r"""
 
-""" + formula("牛頓法", """
+""" + formula("{{lbl:Newton-Raphson Method|牛頓法}}", """
 <span class="sym">d<sub>N</sub> = −[∇²f(x<sup>(k)</sup>)]<sup>−1</sup> ∇f(x<sup>(k)</sup>)</span><br>
 <span class="sym">x<sup>(k+1)</sup> = x<sup>(k)</sup> + α*<sub>k</sub> d<sub>N</sub></span>
 （純牛頓法 <span class="sym">α*<sub>k</sub> = 1</span>）<br>
@@ -271,14 +271,14 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 牛頓方向、更新後嘅點。
 """) + r"""
 
-""" + formula("牛頓法 + 線搜索", """
+""" + formula("{{lbl:Newton's Method + Line Search|牛頓法 + 線搜索}}", """
 若 <span class="sym">f(x<sup>(k)</sup> + d<sub>N</sub>) &lt; f(x<sup>(k)</sup>)</span>，
 取 <span class="sym">α*<sub>k</sub> = 1</span>；否則搵
 <span class="sym">0 &lt; α*<sub>k</sub> ≤ 1</span> 使
 <span class="sym">f(x<sup>(k)</sup> + α*<sub>k</sub>d<sub>N</sub>) &lt; f(x<sup>(k)</sup>)</span>。
 """, """呢個修補方法處理“方向啱但步長太大”嘅情況。""") + r"""
 
-""" + formula("牛頓法 + 線搜索 + 修正 Hessian", """
+""" + formula("{{lbl:Newton's Method + Line Search + Modified Hessian|牛頓法 + 線搜索 + 修正 Hessian}}", """
 將 Hessian 換成 <span class="sym">∇²f(x<sup>(k)</sup>) + β<sub>k</sub>I</span>，
 <span class="sym">β<sub>k</sub> ≥ 0</span>，於是<br>
 <span class="sym">x<sup>(k+1)</sup> = x<sup>(k)</sup> − α*<sub>k</sub>[∇²f(x<sup>(k)</sup>) + β<sub>k</sub>I]<sup>−1</sup>∇f(x<sup>(k)</sup>)</span><br>
@@ -290,15 +290,15 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 <span class="sym">β<sub>k</sub> = 0</span>。
 """) + r"""
 
-""" + formula("原型題（考試常用）", """
+""" + formula("{{lbl:Prototype Problem|原型題（考試常用）}}", """
 <span class="sym">f(x) = (x<sub>2</sub> − x<sub>1</sub>²)² + (1 − x<sub>1</sub>)²</span><br>
 <span class="sym">∇f(x) = [ −4x<sub>1</sub>(x<sub>2</sub> − x<sub>1</sub>²) + 2(x<sub>1</sub> − 1) ; 2(x<sub>2</sub> − x<sub>1</sub>²) ]<sup>T</sup></span><br>
 <span class="sym">∇²f(x) = [ 12x<sub>1</sub>² − 4x<sub>2</sub> + 2 , −4x<sub>1</sub> ; −4x<sub>1</sub> , 2 ]</span>
 """, """記熟呢個原型。1718、2122、2526 三份卷嘅多維題都用過類似嘅函數。""") + r"""
 
-<div class="rule">約束最優化</div>
+<div class="rule">約束最優化（Constrained Optimization）</div>
 
-""" + formula("Lagrangian（等式約束）— 本課程嘅正負號", """
+""" + formula("{{lbl:The Lagrangian (Equality Constraints)|Lagrangian（等式約束）— 本課程嘅正負號}}", """
 <span class="sym">L(x, λ) = f(x) + Σ<sub>i=1</sub><sup>m</sup> λ<sub>i</sub> h<sub>i</sub>(x)</span><br>
 一階：<span class="sym">∇f(x*) + Σ<sub>i</sub> λ<sub>i</sub>* ∇h<sub>i</sub>(x*) = 0</span>，
 <span class="sym">h(x*) = 0</span><br>
@@ -311,7 +311,7 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 <span class="sym">λ* = 1</span>。用錯符號就會得到 <span class="sym">λ* = −1</span>，分就冇咗。
 """) + r"""
 
-""" + formula("KKT 條件（不等式約束）", """
+""" + formula("{{lbl:KKT Conditions (Inequality Constraints)|KKT 條件（不等式約束）}}", """
 <span class="sym">L(x, λ, μ) = f(x) + Σ<sub>i</sub> λ<sub>i</sub>h<sub>i</sub>(x) + Σ<sub>j</sub> μ<sub>j</sub>g<sub>j</sub>(x)</span>，
 其中 <span class="sym">g<sub>j</sub>(x) ≤ 0</span>。咁喺 <span class="sym">x*</span>：<br>
 1. <span class="sym">g(x*) ≤ 0</span><br>

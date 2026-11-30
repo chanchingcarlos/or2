@@ -415,7 +415,7 @@ if __name__ == "__main__":
     out.write_text(page(
         slug="quiz.html",
         title="自測測驗",
-        crumb="<b>自測</b> · 30 題 · 即時計分",
+        crumb="<b>自測</b> · 31 題 · 即時計分",
         body=BODY,
     ), encoding="utf-8")
     print("wrote", out, "—", len(Q), "questions")

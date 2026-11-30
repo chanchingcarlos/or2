@@ -22,7 +22,7 @@ NAV = [
     (    "參考", [
         ("公式速查表", "formulas.html", "必背"),
         ("術語對照表", "glossary.html", "EN＋中"),
-        ("自測測驗", "quiz.html", "20 題"),
+        ("自測測驗", "quiz.html", "31 題"),
         ("PDF 資料庫", "library.html", "121 份"),
     ]),
     ("習題詳解", [
@@ -904,3 +904,34 @@ def expand_terms(html: str) -> str:
         return f'<span class="term__note">{d["note"]}</span>' if d and d.get("note") else ""
     html = _NOTE_MARK.sub(_note, html)
     return html
+
+
+# ------------------------------------------------------------------
+#  試卷題目原文框（英文原文 ＋ 中文翻譯）
+# ------------------------------------------------------------------
+def qtext(parts, label="原題 English Original"):
+    """試卷題目原文。
+
+    parts = [(en_html, zh_html), ...]，每個 part 對應題目嘅一個小題。
+    輸出：英文原文（襯線體，唔縮）＋ 中文解釋。
+    """
+    out = [f'<aside class="qtext"><p class="qtext__lbl">{label}</p>']
+    for i, (en, zh) in enumerate(parts):
+        n = chr(ord("a") + i)
+        out.append(
+            f'<div class="qtext__part">'
+            f'<p class="qtext__en"><span class="qtext__n">({n})</span> {en}</p>'
+            f'<p class="qtext__zh">{zh}</p>'
+            f'</div>')
+    out.append("</aside>")
+    return "\n".join(out)
+
+
+def qtitle(zh, en, marks=""):
+    """題目標題：中文＋英文原文（考卷就係咁寫）。"""
+    m = f' · {marks}' if marks else ""
+    return (f'<span class="qtitle__zh">{zh}</span>'
+            f'<span class="qtitle__en">{en}{m}</span>')
+
+
+# ------------------------------------------------------------------

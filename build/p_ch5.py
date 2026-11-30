@@ -2,7 +2,10 @@
 """Build ch5-nlp-nd.html — 第 5 章：多維無約束最優化。"""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from common import page, docs, note, table, eq, formula, ans, trap, steps, rule, subhead
+from common import (page, docs, note, table, eq, formula, ans, trap, steps, rule, subhead,
+                   term, term_first, term_label, term_note, reset_terms)
+
+reset_terms()
 
 BODY = r"""
 <div class="masthead">
@@ -19,33 +22,35 @@ BODY = r"""
   </p>
 </div>
 
-<div class="rule">最優性條件</div>
+<div class="rule">最優性條件（Optimality Conditions）</div>
 
 """ + table("", ["條件", "陳述"], [
-    ["<strong>一階必要</strong>", "如果 <span class='sym'>x<sup>*</sup></span> 係局部極小點且 <span class='sym'>f ∈ C¹(S)</span>，咁 <span class='sym'>∇f(x<sup>*</sup>) = 0</span>。"],
-    ["<strong>二階必要</strong>", "如果 <span class='sym'>x<sup>*</sup></span> 係局部極小點且 <span class='sym'>f ∈ C²(S)</span>，咁 <span class='sym'>∇f(x<sup>*</sup>) = 0</span> 同 <span class='sym'>∇²f(x<sup>*</sup>)</span> 半正定。"],
-    ["<strong>二階充分</strong>", "如果 <span class='sym'>∇f(x<sup>*</sup>) = 0</span> 且 <span class='sym'>∇²f(x<sup>*</sup>)</span> 正定，咁 <span class='sym'>x<sup>*</sup></span> 係嚴格局部極小點。"],
+    ["<strong>一階必要</strong>（First-order Necessary）", "如果 <span class='sym'>x<sup>*</sup></span> 係局部極小點且 <span class='sym'>f ∈ C¹(S)</span>，咁 <span class='sym'>∇f(x<sup>*</sup>) = 0</span>。"],
+    ["<strong>二階必要</strong>（Second-order Necessary）", "如果 <span class='sym'>x<sup>*</sup></span> 係局部極小點且 <span class='sym'>f ∈ C²(S)</span>，咁 <span class='sym'>∇f(x<sup>*</sup>) = 0</span> 同 <span class='sym'>∇²f(x<sup>*</sup>)</span> 半正定。"],
+    ["<strong>二階充分</strong>（Second-order Sufficient）", "如果 <span class='sym'>∇f(x<sup>*</sup>) = 0</span> 且 <span class='sym'>∇²f(x<sup>*</sup>)</span> 正定，咁 <span class='sym'>x<sup>*</sup></span> 係嚴格局部極小點。"],
 ], aligns=["l", "l"]) + r"""
 
 <p>
-  滿足 <span class="sym">∇f(x̄) = 0</span> 嘅點叫做<strong>駐點</strong>。
+  滿足 <span class="sym">∇f(x̄) = 0</span> 嘅點叫做<strong>{{t:stationary_point}}（駐點）</strong>。
   凸性喺呢度好重要：如果 <span class="sym">f</span> 係凸嘅，
   每個駐點都係全域極小點。
 </p>
 
-<div class="rule">§5.3 — 最陡下降法</div>
+<div class="rule">§5.3 — 最陡下降法（Steepest Descent Method）</div>
 
 <p>
-  梯度係最陡上升嘅方向，所以 <span class="sym">−∇f(x)</span> 係最陡下降嘅方向。
-  呢個方法沿住負梯度行，直到搵到 <span class="sym">f</span> 喺嗰條線上嘅最小值，然後重複。
+  梯度係最陡上升嘅方向，所以 <span class="sym">−∇f(x)</span> 係最陡下降方向
+  （{{t:descent_direction}}）。
+  呢個方法沿住負梯度行，直到搵到 <span class="sym">f</span> 喺嗰條線上嘅最小值
+  （即係做一個 {{t:line_search}}），然後重複。
 </p>
 
-""" + eq("演算法", """
+""" + eq("{{lbl:Algorithm|演算法}}", """
 <b>步驟 0。</b>輸入 <span class="sym">x<sup>(0)</sup></span>；令 <span class="sym">k := 0</span><br><br>
 <b>步驟 1。</b>重複至 <span class="sym">‖∇f(x<sup>(k)</sup>)‖ ≤ ε</span>：<br>
 &nbsp;&nbsp;(a) <span class="sym">d<sup>(k)</sup><sub>S</sub> = −∇f(x<sup>(k)</sup>)</span> &nbsp;<span style="color:var(--ink-ghost)">— 最陡下降方向</span><br>
 &nbsp;&nbsp;(b) <span class="sym">φ<sup>(k)</sup>(α<sup>(k)</sup>) := f(x<sup>(k)</sup> + α<sup>(k)</sup>d<sup>(k)</sup><sub>S</sub>)</span>, &nbsp; <span class="sym">α<sup>(k)</sup> &gt; 0</span><br>
-&nbsp;&nbsp;(c) 用任何一種一維搜索法搵 <span class="sym">φ<sup>(k)</sup></span> 嘅極小值 <span class="sym">α<sup>*</sup><sup>(k)</sup></span><br>
+&nbsp;&nbsp;(c) 用任何一種一維搜索法（Line Search）搵 <span class="sym">φ<sup>(k)</sup></span> 嘅極小值 <span class="sym">α<sup>*</sup><sup>(k)</sup></span><br>
 &nbsp;&nbsp;(d) <span class="sym">x<sup>(k+1)</sup> := x<sup>(k)</sup> + α<sup>*</sup><sup>(k)</sup>d<sup>(k)</sup><sub>S</sub></span><br>
 &nbsp;&nbsp;(e) <span class="sym">k := k + 1</span><br><br>
 <b>步驟 2。</b>輸出 <span class="sym">x<sup>*</sup></span> 同 <span class="sym">f(x<sup>*</sup>)</span>
@@ -78,14 +83,14 @@ BODY = r"""
   亦係佢收斂慢嘅原因。
 </p>
 
-<div class="rule">§5.4 — 牛頓法</div>
+<div class="rule">§5.4 — 牛頓法（Newton-Raphson Method）</div>
 
 <p>
   想法：將 <span class="sym">f</span> 局部近似成佢嘅二階泰勒展開（一個二次函數），
   然後準確咁最小化嗰個二次函數。
 </p>
 
-""" + formula("方法", """
+""" + formula("{{lbl:Method|方法}}", """
 <span class="sym">q(x) = f(x<sup>(k)</sup>) + ∇f(x<sup>(k)</sup>)<sup>T</sup>(x − x<sup>(k)</sup>) + ½(x − x<sup>(k)</sup>)<sup>T</sup>∇²f(x<sup>(k)</sup>)(x − x<sup>(k)</sup>)</span><br><br>
 <span class="sym">x<sup>(k+1)</sup> = x<sup>(k)</sup> − [∇²f(x<sup>(k)</sup>)]<sup>−1</sup> ∇f(x<sup>(k)</sup>)</span>
 """, """
@@ -138,16 +143,16 @@ BODY = r"""
     ["6", "1.00000000", "1.00000000", "8.1e−29", "4.1e−14"],
 ], aligns=["c", "r", "r", "r", "r"]) + r"""
 
-<div class="rule">§5.5 — 兩個補救方法</div>
+<div class="rule">§5.5 — 兩個補救方法（Two Remedies）</div>
 
-""" + subhead("5.1", "牛頓法 + 線搜索") + r"""
+""" + subhead("5.1", "牛頓法 + 線搜索（Newton + Line Search）") + r"""
 
 <p>
-  加入搜索參數 <span class="sym">α<sup>*</sup><sub>k</sub></span>，
+  加入 {{t:step_length}} <span class="sym">α<sup>*</sup><sub>k</sub></span>，
   應付因為非二次項而導致函數沿牛頓方向上升嘅情況。呢個就係步驟 (c) 嘅補救。
 </p>
 
-""" + formula("形式", """
+""" + formula("{{lbl:Form|形式}}", """
 <span class="sym">x<sup>(k+1)</sup> = x<sup>(k)</sup> + α<sup>*</sup><sub>k</sub> d<sup>(k)</sup><sub>N</sub></span><br><br>
 其中 <span class="sym">α<sup>*</sup><sub>k</sub> ∈ (0, 1]</span> 由任何一種一維線搜索法求得，令<br>
 &nbsp;&nbsp;<span class="sym">f(x<sup>(k)</sup> + α<sup>*</sup><sub>k</sub> d<sup>(k)</sup><sub>N</sub>) &lt; f(x<sup>(k)</sup>)</span>
@@ -158,10 +163,10 @@ BODY = r"""
 <span class="sym">α</span> 同對應嘅函數值。
 """) + r"""
 
-""" + subhead("5.2", "牛頓法 + 線搜索 + 修正 Hessian") + r"""
+""" + subhead("5.2", "牛頓法 + 線搜索 + 修正 Hessian（Modified Hessian）") + r"""
 
 <p>
-  完整嘅補救。如果 <span class="sym">∇²f(x<sup>(k)</sup>)</span> 唔正定（或奇異），
+  完整嘅補救（{{t:modified_hessian}}）。如果 <span class="sym">∇²f(x<sup>(k)</sup>)</span> 唔正定（或奇異），
   就用 <span class="sym">∇²f(x<sup>(k)</sup>) + β<sub>k</sub>I</span> 取代，
   其中 <span class="sym">β<sub>k</sub></span> 係非負數。
 </p>
@@ -226,17 +231,17 @@ BODY = r"""
 """ + steps([
     ("第一步：計 f、∇f、∇²f",
      "三個都要明確寫出嚟。考官就係喺度核你啱唔啱。"),
-    ("第二步：測試 Hessian 正唔正定",
+    ("第二步：測試 Hessian 正唔正定（Positive Definiteness Test）",
      "計首領主子式。如果 <span class=\"sym\">Δ₁ &gt; 0</span> 同 <span class=\"sym\">Δ₂ &gt; 0</span> 就係正定。"
      "二維情況：<span class=\"sym\">Δ₁ = a₁₁</span>，"
      "<span class=\"sym\">Δ₂ = a₁₁a₂₂ − a₁₂²</span>。"),
-    ("第三步：如果唔正定，揀 β",
+    ("第三步：如果唔正定，揀 β（Modified Hessian）",
      "取 <span class=\"sym\">β = 1</span>（或者令修正後正定嘅最小非負整數），"
      "砌 <span class=\"sym\">∇²f + βI</span>，再測一次首領主子式。"),
-    ("第四步：計方向 d",
+    ("第四步：計方向 d（Newton Direction）",
      "<span class=\"sym\">d = −[∇²f + βI]<sup>−1</sup>∇f</span>。"
      "<strong>要將反矩陣明確寫出嚟</strong> —— 官方解答就係咁寫，你都應該咁。"),
-    ("第五步：測試函數有冇下降",
+    ("第五步：測試函數有冇下降（Step Length Test）",
      "比較 <span class=\"sym\">f(x<sup>(0)</sup> + d)</span> 同 <span class=\"sym\">f(x<sup>(0)</sup>)</span>。"
      "如果下降，<span class=\"sym\">α* = 1</span>，"
      "<span class=\"sym\">x<sup>(1)</sup> = x<sup>(0)</sup> + d</span>；"
@@ -265,7 +270,7 @@ BODY = r"""
   </p>
 </div>
 
-<div class="rule">最陡下降 vs 牛頓 — 一定要分清楚</div>
+<div class="rule">最陡下降 vs 牛頓 — 一定要分清楚（Steepest Descent vs Newton）</div>
 
 """ + table("", ["", "最陡下降", "牛頓法"], [
     ["方向", "<span class='sym'>d = −∇f(x)</span>", "<span class='sym'>d = −[∇²f(x)]<sup>−1</sup>∇f(x)</span>"],

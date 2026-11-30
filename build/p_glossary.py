@@ -80,7 +80,7 @@ def build_rows():
 
 BODY = r"""
 <div class="masthead">
-  <p class="masthead__eyebrow">參考 · Bilingual Glossary of Terms</p>
+  <p class="masthead__eyebrow">參考 · 中英術語對照表</p>
   <h1>術語對照表</h1>
   <p class="masthead__lede">
     2525–26 終期試卷全英文書寫。呢一頁把全科每一個重要概念嘅

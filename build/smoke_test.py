@@ -361,6 +361,54 @@ def run():
         check("左導航有 quiz 入口",
               evaluate(ws, "!!document.querySelector('.rail__nav a[href=\"quiz.html\"]')"))
 
+        print("\n[9] hw-guide.html — 作業逐步解")
+        goto(ws, f"{base}/hw-guide.html")
+        secs = evaluate(ws, "document.querySelectorAll('section.hwsec').length")
+        check("五節都存在", secs == 5, secs)
+        ids = evaluate(ws, "Array.from(document.querySelectorAll('section.hwsec')).map(s=>s.id).join(',')")
+        check("錨點 id 正確", ids == "hw1,hw2,hw3,hw4,hw5", ids)
+        check("搜尋列存在", evaluate(ws, "!!document.querySelector('.ff__q')"))
+        check("答案框 >= 8", evaluate(ws, "document.querySelectorAll('.ans').length") >= 8,
+              evaluate(ws, "document.querySelectorAll('.ans').length"))
+        check("易錯框 >= 8", evaluate(ws, "document.querySelectorAll('.trap').length") >= 8,
+              evaluate(ws, "document.querySelectorAll('.trap').length"))
+        check("步驟 >= 30", evaluate(ws, "document.querySelectorAll('.steps').length") >= 30,
+              evaluate(ws, "document.querySelectorAll('.steps').length"))
+        check("checklist 5 份", evaluate(ws, "document.querySelectorAll('ul.check').length") == 5,
+              evaluate(ws, "document.querySelectorAll('ul.check').length"))
+        check("頁首目錄有 5 條", evaluate(ws, "document.querySelectorAll('.toc a').length") == 5,
+              evaluate(ws, "document.querySelectorAll('.toc a').length"))
+        check("左導航有習題詳解入口",
+              evaluate(ws, "!!document.querySelector('.rail__nav a[href=\"hw-guide.html\"]')"))
+        # 搜尋 widget
+        ftotal = evaluate(ws, "document.querySelectorAll('[data-ff]').length")
+        check("章節已標記", ftotal >= 5, ftotal)
+        evaluate(ws, """(() => {
+            const q = document.querySelector('.ff__q'); q.value = '拉格朗日';
+            q.dispatchEvent(new Event('input', {bubbles:true}));
+        })()""")
+        time.sleep(0.4)
+        fvis = evaluate(ws, "document.querySelectorAll('[data-ff]:not(.is-hidden)').length")
+        check("搜尋收窄到作業三", 0 < fvis < ftotal, f"{fvis}/{ftotal}")
+        evaluate(ws, "document.querySelector('.ff__clear').click()")
+        time.sleep(0.3)
+        fvis2 = evaluate(ws, "document.querySelectorAll('[data-ff]:not(.is-hidden)').length")
+        check("清除後全部返嚟", fvis2 == ftotal, f"{fvis2}/{ftotal}")
+        # 枚舉表生成器
+        check("枚舉表生成器掛載", evaluate(ws, "!!document.querySelector('.en')"))
+        en_rows = evaluate(ws, "document.querySelectorAll('.en__tbl tbody tr').length")
+        check("預設砌出 16 行", en_rows == 16, en_rows)
+        en_best = evaluate(ws, "document.querySelector('.en__best') ? document.querySelector('.en__best').textContent : ''")
+        check("搵到最優解 (2,1) z=18",
+              "2" in en_best and "18" in en_best, en_best[:120])
+        evaluate(ws, """(() => {
+            const i = document.querySelector('.en__hi1');
+            i.value = '2'; i.dispatchEvent(new Event('input', {bubbles:true}));
+        })()""")
+        time.sleep(0.4)
+        en_rows2 = evaluate(ws, "document.querySelectorAll('.en__tbl tbody tr').length")
+        check("收窄上界後行數變 12", en_rows2 == 12, en_rows2)
+
         ws.call("Page.close")
     except Exception as e:
         print("ERROR:", e)

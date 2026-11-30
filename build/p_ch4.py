@@ -3,7 +3,10 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import (page, docs, note, table, eq, formula, ans, trap, steps, rule, subhead,
-                   tool, line_search, kcards, timeline)
+                   tool, line_search, kcards, timeline, term, term_first, term_label,
+                   term_note, reset_terms)
+
+reset_terms()
 
 BODY = r"""
 <div class="masthead">
@@ -20,7 +23,7 @@ BODY = r"""
   </p>
 </div>
 
-<div class="rule">框架</div>
+<div class="rule">框架（Framework）— {{t:unconstrained_optimization}}</div>
 
 """ + eq("問題", """
 Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
@@ -34,7 +37,8 @@ Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
   而 <span class="sym">x<sup>*</sup></span> 係極小點，咁
   <span class="sym">f(a) &gt; f(x<sub>1</sub>) &gt; f(x<sub>2</sub>) &gt; f(x<sup>*</sup>)</span>
   同 <span class="sym">f(x<sup>*</sup>) &lt; f(x<sub>3</sub>) &lt; f(x<sub>4</sub>) &lt; f(b)</span>。
-  下面每一種方法都只靠呢個假設，冇其他。
+  下面每一種方法都只靠呢個假設，冇其他 ——
+  呢個假設就係 {{t:unimodal_function}}（單峰性）。
 </p>
 
 """ + tool("線搜索模擬器 — 砌表之前先喺度試一次", line_search({
@@ -57,7 +61,7 @@ Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
      "兩邊都淘汰 [a, x<sub>1</sub>] 同 [x<sub>2</sub>, b]（罕見 — 通常唔理）"],
 ], aligns=["c", "l", "l"]) + r"""
 
-""" + formula("每一種方法嘅輸出", """
+""" + formula("{{lbl:Output of Every Method|每一種方法嘅輸出}}", """
 或者<br>
 &nbsp;&nbsp;1. 最終嘅不確定區間 <span class="sym">[a<sub>N</sub>, b<sub>N</sub>]</span>，或者<br>
 &nbsp;&nbsp;2. <strong>假設極小點</strong> <span class="sym">x* = ½(a<sub>N</sub> + b<sub>N</sub>)</span>，同埋<br>
@@ -67,9 +71,9 @@ Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
 一定要寫假設極小點同最大誤差。
 """) + r"""
 
-<div class="rule">六種方法</div>
+<div class="rule">六種方法（Six Line Search Methods）</div>
 
-""" + subhead("4.2", "窮舉搜索") + r"""
+""" + subhead("4.2", "窮舉搜索（Exhaustive Search）") + r"""
 
 <p>
   喺 <span class="sym">N</span> 個等距點求值，揀最好嗰個，保留佢左右兩個鄰居。
@@ -95,7 +99,7 @@ Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
 </p>
 """) + r"""
 
-""" + subhead("4.3", "二分搜索（Dichotomous）") + r"""
+""" + subhead("4.3", "二分搜索（Dichotomous Search）") + r"""
 
 <p>
   喺中點左右各距離 <span class="sym">δ</span> 嘅兩個點求值，每次淘汰接近一半嘅區間。
@@ -133,7 +137,7 @@ Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
   </p>
 </div>
 
-""" + subhead("4.4", "斐波那契搜索") + r"""
+""" + subhead("4.4", "斐波那契搜索（Fibonacci Search）") + r"""
 
 <p>
   縮區間方法入面<strong>最快</strong>嘅一種。佢將每個新求值點嘅位置最優化，
@@ -173,7 +177,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
   <strong>缺點：</strong><span class="sym">N</span> 必須事先定好；要自己砌斐波那契數列。
 </p>
 
-""" + subhead("4.5", "黃金分割搜索") + r"""
+""" + subhead("4.5", "黃金分割搜索（Golden Section Search）") + r"""
 
 <p>
   斐波那契搜索要求事先知道 <span class="sym">N</span>。黃金分割搜索用一個常數
@@ -204,7 +208,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
   <span class="sym">x* = 0.66312</span>，<span class="sym">E = 0.04508</span>。
 </p>
 
-""" + subhead("4.6", "平分法 — 用一階導數") + r"""
+""" + subhead("4.6", "平分法（Bisection Method）— 用一階導數") + r"""
 
 <p>
   呢種方法要 <span class="sym">f′</span>，唔係 <span class="sym">f</span>。
@@ -232,7 +236,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
   同埋要知 <span class="sym">g(a)</span> 同 <span class="sym">g(b)</span> 嘅符號。
 </p>
 
-""" + subhead("4.7", "牛頓法（一維，用曲線配搭）") + r"""
+""" + subhead("4.7", "牛頓法（Newton-Raphson Method，一維）") + r"""
 
 """ + formula("公式", """
 <span class="sym">x<sub>k+1</sub> = x<sub>k</sub> − f′(x<sub>k</sub>) / f″(x<sub>k</sub>)</span>
@@ -263,7 +267,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
   <span class="sym">x<sub>0</sub></span> 必須夠近 <span class="sym">x<sup>*</sup></span>。
 </p>
 
-""" + subhead("4.8", "假位置法") + r"""
+""" + subhead("4.8", "假位置法（False Position Method）") + r"""
 
 """ + formula("公式", """
 <span class="sym">x<sub>k+1</sub> = x<sub>k</sub> − [ (x<sub>k−1</sub> − x<sub>k</sub>) / (f′(x<sub>k−1</sub>) − f′(x<sub>k</sub>)) ] · f′(x<sub>k</sub>)</span>
@@ -320,18 +324,18 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
 <div class="rule">答題流程 — 睇一條線搜索題</div>
 
 """ + steps([
-    ("第一步：計 L₀",
+    ("第一步：計 L₀（Initial Interval）",
      "<span class=\"sym\">L<sub>0</sub> = b − a</span>。呢個係之後所有計算嘅基礎。"),
     ("第二步：如果要求，就由容差求 N",
      "黃金分割：<span class=\"sym\">N ≥ log(ε/L<sub>0</sub>)/log(τ) + 1</span>。<br>"
      "斐波那契：揀 <span class=\"sym\">N</span> 使 <span class=\"sym\">L<sub>0</sub>/F<sub>N</sub> ≤ 2ε</span>。"),
-    ("第三步：砌表逐次迭代",
+    ("第三步：砌表逐次迭代（Iteration Table）",
      "表格欄位：<span class=\"sym\">k</span>、<span class=\"sym\">a<sub>k−1</sub></span>、"
      "兩個求值點、<span class=\"sym\">b<sub>k−1</sub></span>、<span class=\"sym\">L<sub>k</sub>/2</span>、"
      "同埋函數值。砌一張表好過寫散數。"),
-    ("第四步：寫淘汰結論",
+    ("第四步：寫淘汰結論（Elimination Rule）",
      "每次都寫明保留邊個區間（例如“f(x₁) < f(x₂) ⇒ keep [a, x₂]”）。"),
-    ("第五步：報答案",
+    ("第五步：報答案（Final Answer）",
      "最終區間、假設極小點（中點）、最大誤差。三樣都要寫。"),
 ]) + r"""
 
@@ -339,13 +343,13 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
 
 """ + kcards([
     ("① 先計 L₀", "<strong>L₀ = b − a</strong>。所有後續計算嘅地基，唔計就全錯。", ""),
-    ("② 淘汰法只有三種情況", "f(x₁) &lt; f(x₂) → 留 [a, x₂]；f(x₁) &gt; f(x₂) → 留 [x₁, b]；相等 → 兩邊都留（罕見）。", "teal"),
-    ("③ 每次迭代只需一次求值", "斐波那契同黃金分割都係。答案要寫明重用咗上一個點。", "teal"),
+    ("② 淘汰法只有三種情況（Elimination）", "f(x₁) &lt; f(x₂) → 留 [a, x₂]；f(x₁) &gt; f(x₂) → 留 [x₁, b]；相等 → 兩邊都留（罕見）。", "teal"),
+    ("③ 每次迭代只需一次求值（One Evaluation per Iteration）", "斐波那契同黃金分割都係。答案要寫明重用咗上一個點。", "teal"),
     ("④ 斐波那契要 N", "L<sub>N</sub> = L₀/F<sub>N</sub>。F₀ = F₁ = 1，之後加前兩個。", "moss"),
-    ("⑤ 黃金分割唔使 N", "τ = 0.618，L<sub>k</sub> = τL<sub>k−1</sub>。用 τ 唔用 0.618034 答案都啱。", "moss"),
-    ("⑥ 二分要加 δ/2", "兩個求值點喺中點<em>左右各 δ/2</em>，唔係各 δ。", "amber"),
+    ("⑤ 黃金分割唔使 N（Golden Ratio）", "τ = 0.618，L<sub>k</sub> = τL<sub>k−1</sub>。用 τ 唔用 0.618034 答案都啱。", "moss"),
+    ("⑥ 二分要加 δ/2（Dichotomous）", "兩個求值點喺中點<em>左右各 δ/2</em>，唔係各 δ。", "amber"),
     ("⑦ 報答案要三樣", "最終區間、假設極小點 x* = ½(a+b)、最大誤差 E = ½(b−a)。", "err"),
-    ("⑧ 收斂階", "牛頓法 2（二次）、假位置法 1.618、平分法 1。", "amber"),
+    ("⑧ 收斂階（Rate of Convergence）", "牛頓法 2（二次）、假位置法 1.618、平分法 1。", "amber"),
 ]) + r"""
 
 <div class="rule">呢一章點樣出現喺考試</div>

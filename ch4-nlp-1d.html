@@ -35,7 +35,7 @@
 <div class="rail__group">參考</div>
 <a href="formulas.html">公式速查表<span class="n">必背</span></a>
 <a href="glossary.html">術語對照表<span class="n">EN＋中</span></a>
-<a href="quiz.html">自測測驗<span class="n">20 題</span></a>
+<a href="quiz.html">自測測驗<span class="n">31 題</span></a>
 <a href="library.html">PDF 資料庫<span class="n">121 份</span></a>
 <div class="rail__group">習題詳解</div>
 <a href="hw-guide.html">五份作業逐步解<span class="n">手算</span></a>
@@ -66,7 +66,7 @@
   </p>
 </div>
 
-<div class="rule">框架</div>
+<div class="rule">框架（Framework）— <span class="term"><span class="term__en">Unconstrained Optimization</span><span class="term__zh">無約束最優化</span></span></div>
 
 <div class="eq"><span class="eq__lbl">問題</span>
 Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
@@ -80,7 +80,8 @@ Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
   而 <span class="sym">x<sup>*</sup></span> 係極小點，咁
   <span class="sym">f(a) &gt; f(x<sub>1</sub>) &gt; f(x<sub>2</sub>) &gt; f(x<sup>*</sup>)</span>
   同 <span class="sym">f(x<sup>*</sup>) &lt; f(x<sub>3</sub>) &lt; f(x<sub>4</sub>) &lt; f(b)</span>。
-  下面每一種方法都只靠呢個假設，冇其他。
+  下面每一種方法都只靠呢個假設，冇其他 ——
+  呢個假設就係 <span class="term"><span class="term__en">Unimodal Function</span><span class="term__zh">單峰函數</span></span>（單峰性）。
 </p>
 
 <section class="tool"><div class="tool__hd"><h3 class="tool__t">線搜索模擬器 — 砌表之前先喺度試一次</h3><span class="tool__badge">互動工具</span></div><p class="tool__hint">
@@ -96,7 +97,7 @@ Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
 
 <div class="tbl-wrap"><table class=""><thead><tr><th class="c">情況</th><th class="">條件</th><th class="">淘汰</th></tr></thead><tbody><tr><td class="c">1</td><td class=""><span class='sym'>f(x<sub>1</sub>) &lt; f(x<sub>2</sub>)</span></td><td class="">[x<sub>2</sub>, b]</td></tr><tr><td class="c">2</td><td class=""><span class='sym'>f(x<sub>1</sub>) &gt; f(x<sub>2</sub>)</span></td><td class="">[a, x<sub>1</sub>]</td></tr><tr><td class="c">3</td><td class=""><span class='sym'>f(x<sub>1</sub>) = f(x<sub>2</sub>)</span></td><td class="">兩邊都淘汰 [a, x<sub>1</sub>] 同 [x<sub>2</sub>, b]（罕見 — 通常唔理）</td></tr></tbody></table></div>
 
-<div class="formula"><span class="formula__lbl">每一種方法嘅輸出</span><div class="formula__body">
+<div class="formula"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Output of Every Method</span><span class="termlbl__zh">每一種方法嘅輸出</span></span></span><div class="formula__body">
 或者<br>
 &nbsp;&nbsp;1. 最終嘅不確定區間 <span class="sym">[a<sub>N</sub>, b<sub>N</sub>]</span>，或者<br>
 &nbsp;&nbsp;2. <strong>假設極小點</strong> <span class="sym">x* = ½(a<sub>N</sub> + b<sub>N</sub>)</span>，同埋<br>
@@ -106,9 +107,9 @@ Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
 一定要寫假設極小點同最大誤差。
 </div></div>
 
-<div class="rule">六種方法</div>
+<div class="rule">六種方法（Six Line Search Methods）</div>
 
-<div class="subhead"><span class="subhead__n">4.2</span><h2>窮舉搜索</h2></div>
+<div class="subhead"><span class="subhead__n">4.2</span><h2>窮舉搜索（Exhaustive Search）</h2></div>
 
 <p>
   喺 <span class="sym">N</span> 個等距點求值，揀最好嗰個，保留佢左右兩個鄰居。
@@ -134,7 +135,7 @@ Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
 </p>
 </aside>
 
-<div class="subhead"><span class="subhead__n">4.3</span><h2>二分搜索（Dichotomous）</h2></div>
+<div class="subhead"><span class="subhead__n">4.3</span><h2>二分搜索（Dichotomous Search）</h2></div>
 
 <p>
   喺中點左右各距離 <span class="sym">δ</span> 嘅兩個點求值，每次淘汰接近一半嘅區間。
@@ -172,7 +173,7 @@ Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
   </p>
 </div>
 
-<div class="subhead"><span class="subhead__n">4.4</span><h2>斐波那契搜索</h2></div>
+<div class="subhead"><span class="subhead__n">4.4</span><h2>斐波那契搜索（Fibonacci Search）</h2></div>
 
 <p>
   縮區間方法入面<strong>最快</strong>嘅一種。佢將每個新求值點嘅位置最優化，
@@ -212,7 +213,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
   <strong>缺點：</strong><span class="sym">N</span> 必須事先定好；要自己砌斐波那契數列。
 </p>
 
-<div class="subhead"><span class="subhead__n">4.5</span><h2>黃金分割搜索</h2></div>
+<div class="subhead"><span class="subhead__n">4.5</span><h2>黃金分割搜索（Golden Section Search）</h2></div>
 
 <p>
   斐波那契搜索要求事先知道 <span class="sym">N</span>。黃金分割搜索用一個常數
@@ -243,7 +244,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
   <span class="sym">x* = 0.66312</span>，<span class="sym">E = 0.04508</span>。
 </p>
 
-<div class="subhead"><span class="subhead__n">4.6</span><h2>平分法 — 用一階導數</h2></div>
+<div class="subhead"><span class="subhead__n">4.6</span><h2>平分法（Bisection Method）— 用一階導數</h2></div>
 
 <p>
   呢種方法要 <span class="sym">f′</span>，唔係 <span class="sym">f</span>。
@@ -271,7 +272,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
   同埋要知 <span class="sym">g(a)</span> 同 <span class="sym">g(b)</span> 嘅符號。
 </p>
 
-<div class="subhead"><span class="subhead__n">4.7</span><h2>牛頓法（一維，用曲線配搭）</h2></div>
+<div class="subhead"><span class="subhead__n">4.7</span><h2>牛頓法（Newton-Raphson Method，一維）</h2></div>
 
 <div class="formula"><span class="formula__lbl">公式</span><div class="formula__body">
 <span class="sym">x<sub>k+1</sub> = x<sub>k</sub> − f′(x<sub>k</sub>) / f″(x<sub>k</sub>)</span>
@@ -294,7 +295,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
   <span class="sym">x<sub>0</sub></span> 必須夠近 <span class="sym">x<sup>*</sup></span>。
 </p>
 
-<div class="subhead"><span class="subhead__n">4.8</span><h2>假位置法</h2></div>
+<div class="subhead"><span class="subhead__n">4.8</span><h2>假位置法（False Position Method）</h2></div>
 
 <div class="formula"><span class="formula__lbl">公式</span><div class="formula__body">
 <span class="sym">x<sub>k+1</sub> = x<sub>k</sub> − [ (x<sub>k−1</sub> − x<sub>k</sub>) / (f′(x<sub>k−1</sub>) − f′(x<sub>k</sub>)) ] · f′(x<sub>k</sub>)</span>
@@ -343,23 +344,23 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
 <div class="rule">答題流程 — 睇一條線搜索題</div>
 
 <ol class="steps">
-<li><h4>第一步：計 L₀</h4><span class="sym">L<sub>0</sub> = b − a</span>。呢個係之後所有計算嘅基礎。</li>
+<li><h4>第一步：計 L₀（Initial Interval）</h4><span class="sym">L<sub>0</sub> = b − a</span>。呢個係之後所有計算嘅基礎。</li>
 <li><h4>第二步：如果要求，就由容差求 N</h4>黃金分割：<span class="sym">N ≥ log(ε/L<sub>0</sub>)/log(τ) + 1</span>。<br>斐波那契：揀 <span class="sym">N</span> 使 <span class="sym">L<sub>0</sub>/F<sub>N</sub> ≤ 2ε</span>。</li>
-<li><h4>第三步：砌表逐次迭代</h4>表格欄位：<span class="sym">k</span>、<span class="sym">a<sub>k−1</sub></span>、兩個求值點、<span class="sym">b<sub>k−1</sub></span>、<span class="sym">L<sub>k</sub>/2</span>、同埋函數值。砌一張表好過寫散數。</li>
-<li><h4>第四步：寫淘汰結論</h4>每次都寫明保留邊個區間（例如“f(x₁) < f(x₂) ⇒ keep [a, x₂]”）。</li>
-<li><h4>第五步：報答案</h4>最終區間、假設極小點（中點）、最大誤差。三樣都要寫。</li>
+<li><h4>第三步：砌表逐次迭代（Iteration Table）</h4>表格欄位：<span class="sym">k</span>、<span class="sym">a<sub>k−1</sub></span>、兩個求值點、<span class="sym">b<sub>k−1</sub></span>、<span class="sym">L<sub>k</sub>/2</span>、同埋函數值。砌一張表好過寫散數。</li>
+<li><h4>第四步：寫淘汰結論（Elimination Rule）</h4>每次都寫明保留邊個區間（例如“f(x₁) < f(x₂) ⇒ keep [a, x₂]”）。</li>
+<li><h4>第五步：報答案（Final Answer）</h4>最終區間、假設極小點（中點）、最大誤差。三樣都要寫。</li>
 </ol>
 
 <div class="rule">一頁總結 — 考前淨係記呢啲就得</div>
 
 <div class="kgrid"><div class="kcard"><p class="kcard__t">① 先計 L₀</p><p class="kcard__b"><strong>L₀ = b − a</strong>。所有後續計算嘅地基，唔計就全錯。</p></div>
-<div class="kcard kcard--teal"><p class="kcard__t">② 淘汰法只有三種情況</p><p class="kcard__b">f(x₁) &lt; f(x₂) → 留 [a, x₂]；f(x₁) &gt; f(x₂) → 留 [x₁, b]；相等 → 兩邊都留（罕見）。</p></div>
-<div class="kcard kcard--teal"><p class="kcard__t">③ 每次迭代只需一次求值</p><p class="kcard__b">斐波那契同黃金分割都係。答案要寫明重用咗上一個點。</p></div>
+<div class="kcard kcard--teal"><p class="kcard__t">② 淘汰法只有三種情況（Elimination）</p><p class="kcard__b">f(x₁) &lt; f(x₂) → 留 [a, x₂]；f(x₁) &gt; f(x₂) → 留 [x₁, b]；相等 → 兩邊都留（罕見）。</p></div>
+<div class="kcard kcard--teal"><p class="kcard__t">③ 每次迭代只需一次求值（One Evaluation per Iteration）</p><p class="kcard__b">斐波那契同黃金分割都係。答案要寫明重用咗上一個點。</p></div>
 <div class="kcard kcard--moss"><p class="kcard__t">④ 斐波那契要 N</p><p class="kcard__b">L<sub>N</sub> = L₀/F<sub>N</sub>。F₀ = F₁ = 1，之後加前兩個。</p></div>
-<div class="kcard kcard--moss"><p class="kcard__t">⑤ 黃金分割唔使 N</p><p class="kcard__b">τ = 0.618，L<sub>k</sub> = τL<sub>k−1</sub>。用 τ 唔用 0.618034 答案都啱。</p></div>
-<div class="kcard kcard--amber"><p class="kcard__t">⑥ 二分要加 δ/2</p><p class="kcard__b">兩個求值點喺中點<em>左右各 δ/2</em>，唔係各 δ。</p></div>
+<div class="kcard kcard--moss"><p class="kcard__t">⑤ 黃金分割唔使 N（Golden Ratio）</p><p class="kcard__b">τ = 0.618，L<sub>k</sub> = τL<sub>k−1</sub>。用 τ 唔用 0.618034 答案都啱。</p></div>
+<div class="kcard kcard--amber"><p class="kcard__t">⑥ 二分要加 δ/2（Dichotomous）</p><p class="kcard__b">兩個求值點喺中點<em>左右各 δ/2</em>，唔係各 δ。</p></div>
 <div class="kcard kcard--err"><p class="kcard__t">⑦ 報答案要三樣</p><p class="kcard__b">最終區間、假設極小點 x* = ½(a+b)、最大誤差 E = ½(b−a)。</p></div>
-<div class="kcard kcard--amber"><p class="kcard__t">⑧ 收斂階</p><p class="kcard__b">牛頓法 2（二次）、假位置法 1.618、平分法 1。</p></div></div>
+<div class="kcard kcard--amber"><p class="kcard__t">⑧ 收斂階（Rate of Convergence）</p><p class="kcard__b">牛頓法 2（二次）、假位置法 1.618、平分法 1。</p></div></div>
 
 <div class="rule">呢一章點樣出現喺考試</div>
 

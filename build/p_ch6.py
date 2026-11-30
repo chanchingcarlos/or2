@@ -3,7 +3,10 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import (page, docs, note, table, eq, formula, ans, trap, steps, rule, subhead,
-                   tool, kkt_helper, kcards)
+                   tool, kkt_helper, kcards, term, term_first, term_label, term_note,
+                   reset_terms)
+
+reset_terms()
 
 BODY = r"""
 <div class="masthead">
@@ -20,14 +23,14 @@ BODY = r"""
   </p>
 </div>
 
-<div class="rule">§6.1 — 等式約束</div>
+<div class="rule">§6.1 — 等式約束（Equality Constraints）</div>
 
 """ + eq("問題", """
 Min f(x) &nbsp; s.t. &nbsp; h(x) = 0<br><br>
 其中 f, h<sub>1</sub>,…,h<sub>m</sub> : ℝ<sup>n</sup> ↦ ℝ
 """) + r"""
 
-""" + formula("拉格朗日定理 — 一階必要條件", """
+""" + formula("{{lbl:Lagrange Theorem — First-order Necessary Conditions|拉格朗日定理 — 一階必要條件}}", """
 假設 f, h<sub>1</sub>,…,h<sub>m</sub> ∈ C¹，<span class="sym">x<sup>*</sup></span> 係
 f 喺 <span class="sym">h(x) = 0</span> 之下嘅局部極值點，並滿足正則性條件。
 咁存在唯一 <span class="sym">λ<sup>*</sup> ∈ ℝ<sup>m</sup></span> 使得<br><br>
@@ -73,7 +76,7 @@ f 喺 <span class="sym">h(x) = 0</span> 之下嘅局部極值點，並滿足正�
 
 """ + subhead("6.1", "二階必要條件") + r"""
 
-""" + eq("條件", """
+""" + eq("{{lbl:Second-order Necessary Conditions|二階必要條件}}", """
 假設 f, h<sub>1</sub>,…,h<sub>m</sub> ∈ C²，<span class="sym">x<sup>*</sup></span> 係
 f 喺 <span class="sym">h(x) = 0</span> 之下嘅局部極小點，咁存在唯一
 <span class="sym">λ<sup>*</sup></span> 使得：<br><br>
@@ -85,7 +88,7 @@ f 喺 <span class="sym">h(x) = 0</span> 之下嘅局部極小點，咁存在唯�
 <span class="sym">∇h<sub>i</sub>(x<sup>*</sup>)<sup>T</sup>y = 0</span> for i = 1,…,m
 """) + r"""
 
-""" + eq("二階充分條件", """
+""" + eq("{{lbl:Second-order Sufficient Conditions|二階充分條件}}", """
 假設 f, h<sub>1</sub>,…,h<sub>m</sub> ∈ C²。如果存在 <span class="sym">λ<sup>*</sup> ∈ ℝ<sup>m</sup></span> 使得<br><br>
 &nbsp;&nbsp;1. <span class="sym">∇L(x<sup>*</sup>, λ<sup>*</sup>) = 0</span><br>
 &nbsp;&nbsp;2. <span class="sym">y<sup>T</sup>∇²<sub>xx</sub>L(x<sup>*</sup>, λ<sup>*</sup>)y &gt; 0</span><br><br>
@@ -93,13 +96,13 @@ f 喺 <span class="sym">h(x) = 0</span> 之下嘅局部極小點，咁存在唯�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a) <span class="sym">y ≠ 0</span>, &nbsp;(b)
 <span class="sym">∇h<sub>i</sub>(x<sup>*</sup>)<sup>T</sup>y = 0</span> for i = 1,…,m<br><br>
 咁 <span class="sym">x<sup>*</sup></span> 係 f 喺 <span class="sym">h(x) = 0</span> 之下嘅
-<strong>嚴格局部極小點</strong>。
+<strong>{{t:strict_local_minimizer}}</strong>。
 """) + r"""
 
 """ + trap("""
 <p style="margin:0">
 二階測試<strong>唔係</strong>對所有方向做 —— 只可以對
-<strong>臨界（切）方向</strong>做，即係滿足
+<strong>臨界（切）方向</strong>做（{{t:critical_direction}}），即係滿足
 <span class="sym">∇h(x<sup>*</sup>)<sup>T</sup>y = 0</span> 嘅方向。
 如果將 Hessian <em>成體</em>去測就錯咗：
 Lagrangian 嘅 Hessian 喺解度點經常係不定，甚至負定，
@@ -107,17 +110,18 @@ Lagrangian 嘅 Hessian 喺解度點經常係不定，甚至負定，
 </p>
 """) + r"""
 
-""" + subhead("6.2", "點樣寫出臨界方向") + r"""
+""" + subhead("6.2", "點樣寫出臨界方向（Critical Direction / Tangent Space）") + r"""
 
 <p>
   喺 <span class="sym">n</span> 維度有 <span class="sym">m</span> 個等式約束，
-  臨界方向構成一個 <span class="sym">(n − m)</span> 維子空間。
+  臨界方向構成一個 <span class="sym">(n − m)</span> 維子空間 ——
+  呢個就係 {{t:tangent_space}}（切空間）。
   喺考試用嘅二維一約束情況，條件
   <span class="sym">∇h(x<sup>*</sup>)<sup>T</sup>y = 0</span> 簡化成一個線性關係，
   直接參數化就得。
 </p>
 
-""" + formula("考試模式 — 2526 第 5 題", """
+""" + formula("{{lbl:Exam Pattern — 2526 Q5|考試模式 — 2526 第 5 題}}", """
 <span class="sym">∇h(x<sup>*</sup>) = [−2x<sup>*</sup><sub>1</sub>, 1]<sup>T</sup></span><br><br>
 對 <span class="sym">(x<sup>*</sup><sub>1</sub>, x<sup>*</sup><sub>2</sub>) = (1, 0)</span>：&nbsp;
 <span class="sym">∇h = [−2, 1]<sup>T</sup></span><br>
@@ -149,14 +153,14 @@ L(x, λ) = x<sub>1</sub>² + x<sub>2</sub>² + λ(x<sub>1</sub> + x<sub>2</sub> 
 ⇒ <span class="sym">x<sup>*</sup> = [0.5, 0.5]<sup>T</sup></span> 係嚴格局部極小點。
 """, "Example 6.1") + r"""
 
-<div class="rule">§6.2 — 不等式約束（KKT）</div>
+<div class="rule">§6.2 — 不等式約束（Inequality Constraints / KKT Conditions）</div>
 
 """ + eq("問題", """
 Min f(x) &nbsp; s.t. &nbsp; h(x) = 0 &nbsp; 同埋 g(x) ≤ 0<br><br>
 其中 f, h<sub>1</sub>,…,h<sub>m</sub>, g<sub>1</sub>,…,g<sub>r</sub> ∈ C¹
 """) + r"""
 
-""" + eq("KKT 一階必要條件", """
+""" + eq("{{lbl:KKT First-order Necessary Conditions|KKT 一階必要條件}}", """
 假設 <span class="sym">x<sup>*</sup></span> 係滿足正則性條件嘅局部極值點。
 咁存在唯一 <span class="sym">λ<sup>*</sup> ∈ ℝ<sup>m</sup></span> 同
 <span class="sym">μ<sup>*</sup> ∈ ℝ<sup>r</sup></span> 使得：<br><br>
@@ -167,17 +171,17 @@ Min f(x) &nbsp; s.t. &nbsp; h(x) = 0 &nbsp; 同埋 g(x) ≤ 0<br><br>
 咁 <span class="sym">μ<sup>*</sup><sub>j</sub> = 0</span>。
 """) + r"""
 
-""" + eq("Lagrangian", """
+""" + eq("{{lbl:The Lagrangian|拉格朗日函數}}", """
 L(x, λ, μ) = f(x) + Σ<sub>i</sub> λ<sub>i</sub>h<sub>i</sub>(x) + Σ<sub>j</sub> μ<sub>j</sub>g<sub>j</sub>(x)
 """) + r"""
 
 <p>
-  互補條件 <span class="sym">μ<sub>j</sub>g<sub>j</sub>(x) = 0</span> 係 KKT 嘅核心：
+  {{t:complementary_slackness}} <span class="sym">μ<sub>j</sub>g<sub>j</sub>(x) = 0</span> 係 KKT 嘅核心：
   佢話一個約束鬆嘅時候乘子係<em>零</em>，
   而乘子只可以喺約束<em>剛好綁住</em>嗰陣先可能非零。
 </p>
 
-""" + eq("二階必要條件（KKT）", """
+""" + eq("{{lbl:Second-order Necessary Conditions (KKT)|二階必要條件（KKT）}}", """
 令 <span class="sym">A(x<sup>*</sup>) = { j : g<sub>j</sub>(x<sup>*</sup>) = 0</span> 為
 <strong>起作用</strong>約束嘅集合。咁存在 <span class="sym">λ<sup>*</sup></span>,
 <span class="sym">μ<sup>*</sup></span> 使得：<br>
@@ -192,7 +196,7 @@ L(x, λ, μ) = f(x) + Σ<sub>i</sub> λ<sub>i</sub>h<sub>i</sub>(x) + Σ<sub>j</
 <span class="sym">j ∈ A(x<sup>*</sup>)</span>
 """) + r"""
 
-""" + eq("二階充分條件（KKT）", """
+""" + eq("{{lbl:Second-order Sufficient Conditions (KKT)|二階充分條件（KKT）}}", """
 同上，但改成：<br><br>
 &nbsp;&nbsp;5. <span class="sym">μ<sup>*</sup><sub>j</sub> &gt; 0</span> for
 <span class="sym">j ∈ A(x<sup>*</sup>)</span>, &nbsp;
@@ -215,7 +219,7 @@ L(x, λ, μ) = f(x) + Σ<sub>i</sub> λ<sub>i</sub>h<sub>i</sub>(x) + Σ<sub>j</
 </p>
 """) + r"""
 
-""" + subhead("6.4", "做過嘅例子 — 約束唔起作用嘅 KKT") + r"""
+""" + subhead("6.4", "做過嘅例子 — 約束唔起作用嘅 KKT（Inactive Constraint）") + r"""
 
 <p>
   呢個係你作業 3 同作業 5 解答用過嘅模式，值得照抄。
@@ -273,7 +277,7 @@ L(x, μ) = x<sub>1</sub>² + x<sub>2</sub>²[ln x<sub>2</sub>]² + μ(2x<sub>1</
 <div class="rule">答題流程 — 可以寫喺手背嗰個決策程序</div>
 
 """ + steps([
-    ("第一步：寫 Lagrangian",
+    ("第一步：寫 Lagrangian（Lagrangian Function）",
      "明確寫出 <span class=\"sym\">L(x, λ, μ) = f(x) + Σλ<sub>i</sub>h<sub>i</sub>(x) + Σμ<sub>j</sub>g<sub>j</sub>(x)</span>。"),
     ("第二步：微分",
      "計 <span class=\"sym\">∇<sub>x</sub>L</span> 同 <span class=\"sym\">∇²<sub>xx</sub>L</span>。"
@@ -281,20 +285,20 @@ L(x, μ) = x<sub>1</sub>² + x<sub>2</sub>²[ln x<sub>2</sub>]² + μ(2x<sub>1</
     ("第三步：寫低條件",
      "等式：<span class=\"sym\">∇L = 0</span> 加 <span class=\"sym\">h(x) = 0</span>。"
      "不等式：再加 <span class=\"sym\">g ≤ 0</span>、<span class=\"sym\">μg = 0</span>、<span class=\"sym\">μ ≥ 0</span>。"),
-    ("第四步：搵所有候選點",
+    ("第四步：搵所有候選點（Candidate Solutions）",
      "解方程組。<strong>按每條不等式約束起唔起作用拆情況</strong> —— "
      "<span class=\"sym\">μ = 0</span>（唔起作用）定 <span class=\"sym\">g = 0</span>（起作用）。"
      "每個候選點都要驗證是否符合約束。"),
-    ("第五步：搵臨界方向",
+    ("第五步：搵臨界方向（Critical Direction）",
      "計 <span class=\"sym\">∇h(x<sup>*</sup>)</span>（同起作用不等式嘅 "
      "<span class=\"sym\">∇g<sub>j</sub>(x<sup>*</sup>)</span>）。"
      "臨界方向 y 滿足 <span class=\"sym\">∇h(x<sup>*</sup>)<sup>T</sup>y = 0</span>。"),
-    ("第六步：計二次型",
+    ("第六步：計二次型（Quadratic Form）",
      "只喺臨界方向上代入 <span class=\"sym\">y<sup>T</sup>∇²<sub>xx</sub>L y</span>。"
      "到處都正 ⇒ 嚴格局部極小；有某處負 ⇒ 唔係局部極小點。"),
 ]) + r"""
 
-<div class="rule">一頁總結 — 呢五步就夠應付全章</div>
+<div class="rule">一頁總結 — 呢五步就夠應付全章（One-page Summary）</div>
 
 """ + kcards([
     ("① 符號慣例", "呢門課用 <strong>+λh(x)</strong>。用一套就一路用落去，唔好中途轉。", "err"),

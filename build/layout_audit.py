@@ -93,7 +93,8 @@ AUDIT_JS = r"""
 
   // ---- font resolution ----
   const probes = [
-    ['body', 'p'],
+    ['body', 'body'],
+    ['prose', '.page > p, .note__body, .chap p'],
     ['serif', '.formula__body, .sym, .eq, .ans__body'],
     ['sans', '.rail__nav a, .card p, .index-list__d'],
     ['mono', '.num, .stat__v, .index-list__no'],

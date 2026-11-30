@@ -35,7 +35,7 @@
 <div class="rail__group">參考</div>
 <a href="formulas.html">公式速查表<span class="n">必背</span></a>
 <a href="glossary.html">術語對照表<span class="n">EN＋中</span></a>
-<a href="quiz.html">自測測驗<span class="n">20 題</span></a>
+<a href="quiz.html">自測測驗<span class="n">31 題</span></a>
 <a href="library.html">PDF 資料庫<span class="n">121 份</span></a>
 <div class="rail__group">習題詳解</div>
 <a href="hw-guide.html">五份作業逐步解<span class="n">手算</span></a>
@@ -66,29 +66,31 @@
   </p>
 </div>
 
-<div class="rule">最優性條件</div>
+<div class="rule">最優性條件（Optimality Conditions）</div>
 
-<div class="tbl-wrap"><table class=""><thead><tr><th class="">條件</th><th class="">陳述</th></tr></thead><tbody><tr><td class=""><strong>一階必要</strong></td><td class="">如果 <span class='sym'>x<sup>*</sup></span> 係局部極小點且 <span class='sym'>f ∈ C¹(S)</span>，咁 <span class='sym'>∇f(x<sup>*</sup>) = 0</span>。</td></tr><tr><td class=""><strong>二階必要</strong></td><td class="">如果 <span class='sym'>x<sup>*</sup></span> 係局部極小點且 <span class='sym'>f ∈ C²(S)</span>，咁 <span class='sym'>∇f(x<sup>*</sup>) = 0</span> 同 <span class='sym'>∇²f(x<sup>*</sup>)</span> 半正定。</td></tr><tr><td class=""><strong>二階充分</strong></td><td class="">如果 <span class='sym'>∇f(x<sup>*</sup>) = 0</span> 且 <span class='sym'>∇²f(x<sup>*</sup>)</span> 正定，咁 <span class='sym'>x<sup>*</sup></span> 係嚴格局部極小點。</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><thead><tr><th class="">條件</th><th class="">陳述</th></tr></thead><tbody><tr><td class=""><strong>一階必要</strong>（First-order Necessary）</td><td class="">如果 <span class='sym'>x<sup>*</sup></span> 係局部極小點且 <span class='sym'>f ∈ C¹(S)</span>，咁 <span class='sym'>∇f(x<sup>*</sup>) = 0</span>。</td></tr><tr><td class=""><strong>二階必要</strong>（Second-order Necessary）</td><td class="">如果 <span class='sym'>x<sup>*</sup></span> 係局部極小點且 <span class='sym'>f ∈ C²(S)</span>，咁 <span class='sym'>∇f(x<sup>*</sup>) = 0</span> 同 <span class='sym'>∇²f(x<sup>*</sup>)</span> 半正定。</td></tr><tr><td class=""><strong>二階充分</strong>（Second-order Sufficient）</td><td class="">如果 <span class='sym'>∇f(x<sup>*</sup>) = 0</span> 且 <span class='sym'>∇²f(x<sup>*</sup>)</span> 正定，咁 <span class='sym'>x<sup>*</sup></span> 係嚴格局部極小點。</td></tr></tbody></table></div>
 
 <p>
-  滿足 <span class="sym">∇f(x̄) = 0</span> 嘅點叫做<strong>駐點</strong>。
+  滿足 <span class="sym">∇f(x̄) = 0</span> 嘅點叫做<strong><span class="term"><span class="term__en">Stationary Point</span><span class="term__zh">駐點</span></span>（駐點）</strong>。
   凸性喺呢度好重要：如果 <span class="sym">f</span> 係凸嘅，
   每個駐點都係全域極小點。
 </p>
 
-<div class="rule">§5.3 — 最陡下降法</div>
+<div class="rule">§5.3 — 最陡下降法（Steepest Descent Method）</div>
 
 <p>
-  梯度係最陡上升嘅方向，所以 <span class="sym">−∇f(x)</span> 係最陡下降嘅方向。
-  呢個方法沿住負梯度行，直到搵到 <span class="sym">f</span> 喺嗰條線上嘅最小值，然後重複。
+  梯度係最陡上升嘅方向，所以 <span class="sym">−∇f(x)</span> 係最陡下降方向
+  （<span class="term"><span class="term__en">Descent Direction</span><span class="term__zh">下降方向</span></span>）。
+  呢個方法沿住負梯度行，直到搵到 <span class="sym">f</span> 喺嗰條線上嘅最小值
+  （即係做一個 <span class="term"><span class="term__en">Line Search</span><span class="term__zh">線搜索</span></span>），然後重複。
 </p>
 
-<div class="eq"><span class="eq__lbl">演算法</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Algorithm</span><span class="termlbl__zh">演算法</span></span></span>
 <b>步驟 0。</b>輸入 <span class="sym">x<sup>(0)</sup></span>；令 <span class="sym">k := 0</span><br><br>
 <b>步驟 1。</b>重複至 <span class="sym">‖∇f(x<sup>(k)</sup>)‖ ≤ ε</span>：<br>
 &nbsp;&nbsp;(a) <span class="sym">d<sup>(k)</sup><sub>S</sub> = −∇f(x<sup>(k)</sup>)</span> &nbsp;<span style="color:var(--ink-ghost)">— 最陡下降方向</span><br>
 &nbsp;&nbsp;(b) <span class="sym">φ<sup>(k)</sup>(α<sup>(k)</sup>) := f(x<sup>(k)</sup> + α<sup>(k)</sup>d<sup>(k)</sup><sub>S</sub>)</span>, &nbsp; <span class="sym">α<sup>(k)</sup> &gt; 0</span><br>
-&nbsp;&nbsp;(c) 用任何一種一維搜索法搵 <span class="sym">φ<sup>(k)</sup></span> 嘅極小值 <span class="sym">α<sup>*</sup><sup>(k)</sup></span><br>
+&nbsp;&nbsp;(c) 用任何一種一維搜索法（Line Search）搵 <span class="sym">φ<sup>(k)</sup></span> 嘅極小值 <span class="sym">α<sup>*</sup><sup>(k)</sup></span><br>
 &nbsp;&nbsp;(d) <span class="sym">x<sup>(k+1)</sup> := x<sup>(k)</sup> + α<sup>*</sup><sup>(k)</sup>d<sup>(k)</sup><sub>S</sub></span><br>
 &nbsp;&nbsp;(e) <span class="sym">k := k + 1</span><br><br>
 <b>步驟 2。</b>輸出 <span class="sym">x<sup>*</sup></span> 同 <span class="sym">f(x<sup>*</sup>)</span>
@@ -117,14 +119,14 @@
   亦係佢收斂慢嘅原因。
 </p>
 
-<div class="rule">§5.4 — 牛頓法</div>
+<div class="rule">§5.4 — 牛頓法（Newton-Raphson Method）</div>
 
 <p>
   想法：將 <span class="sym">f</span> 局部近似成佢嘅二階泰勒展開（一個二次函數），
   然後準確咁最小化嗰個二次函數。
 </p>
 
-<div class="formula"><span class="formula__lbl">方法</span><div class="formula__body">
+<div class="formula"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Method</span><span class="termlbl__zh">方法</span></span></span><div class="formula__body">
 <span class="sym">q(x) = f(x<sup>(k)</sup>) + ∇f(x<sup>(k)</sup>)<sup>T</sup>(x − x<sup>(k)</sup>) + ½(x − x<sup>(k)</sup>)<sup>T</sup>∇²f(x<sup>(k)</sup>)(x − x<sup>(k)</sup>)</span><br><br>
 <span class="sym">x<sup>(k+1)</sup> = x<sup>(k)</sup> − [∇²f(x<sup>(k)</sup>)]<sup>−1</sup> ∇f(x<sup>(k)</sup>)</span>
 </div><div class="formula__note">
@@ -169,16 +171,16 @@
 
 <div class="tbl-wrap"><table class=""><thead><tr><th class="c">k</th><th class="num">x<sup>(k)</sup><sub>1</sub></th><th class="num">x<sup>(k)</sup><sub>2</sub></th><th class="num">f(x<sup>(k)</sup>)</th><th class="num">‖∇f(x<sup>(k)</sup>)‖</th></tr></thead><tbody><tr><td class="c">0</td><td class="num">2.00000000</td><td class="num">2.00000000</td><td class="num">5.0</td><td class="num">18.4</td></tr><tr><td class="c">1</td><td class="num">1.80000000</td><td class="num">3.20000000</td><td class="num">6.4e−1</td><td class="num">1.9</td></tr><tr><td class="c">2</td><td class="num">1.05925926</td><td class="num">0.57333333</td><td class="num">3.0e−1</td><td class="num">2.7</td></tr><tr><td class="c">3</td><td class="num">1.03100550</td><td class="num">1.06217406</td><td class="num">9.6e−4</td><td class="num">6.5e−2</td></tr><tr><td class="c">4</td><td class="num">1.00004942</td><td class="num">0.99914057</td><td class="num">9.2e−7</td><td class="num">4.4e−3</td></tr><tr><td class="c">5</td><td class="num">1.00000009</td><td class="num">1.00000019</td><td class="num">8.9e−15</td><td class="num">2.0e−7</td></tr><tr><td class="c">6</td><td class="num">1.00000000</td><td class="num">1.00000000</td><td class="num">8.1e−29</td><td class="num">4.1e−14</td></tr></tbody></table></div>
 
-<div class="rule">§5.5 — 兩個補救方法</div>
+<div class="rule">§5.5 — 兩個補救方法（Two Remedies）</div>
 
-<div class="subhead"><span class="subhead__n">5.1</span><h2>牛頓法 + 線搜索</h2></div>
+<div class="subhead"><span class="subhead__n">5.1</span><h2>牛頓法 + 線搜索（Newton + Line Search）</h2></div>
 
 <p>
-  加入搜索參數 <span class="sym">α<sup>*</sup><sub>k</sub></span>，
+  加入 <span class="term"><span class="term__en">Step Length</span><span class="term__zh">步長</span></span> <span class="sym">α<sup>*</sup><sub>k</sub></span>，
   應付因為非二次項而導致函數沿牛頓方向上升嘅情況。呢個就係步驟 (c) 嘅補救。
 </p>
 
-<div class="formula"><span class="formula__lbl">形式</span><div class="formula__body">
+<div class="formula"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Form</span><span class="termlbl__zh">形式</span></span></span><div class="formula__body">
 <span class="sym">x<sup>(k+1)</sup> = x<sup>(k)</sup> + α<sup>*</sup><sub>k</sub> d<sup>(k)</sup><sub>N</sub></span><br><br>
 其中 <span class="sym">α<sup>*</sup><sub>k</sub> ∈ (0, 1]</span> 由任何一種一維線搜索法求得，令<br>
 &nbsp;&nbsp;<span class="sym">f(x<sup>(k)</sup> + α<sup>*</sup><sub>k</sub> d<sup>(k)</sup><sub>N</sub>) &lt; f(x<sup>(k)</sup>)</span>
@@ -189,10 +191,10 @@
 <span class="sym">α</span> 同對應嘅函數值。
 </div></div>
 
-<div class="subhead"><span class="subhead__n">5.2</span><h2>牛頓法 + 線搜索 + 修正 Hessian</h2></div>
+<div class="subhead"><span class="subhead__n">5.2</span><h2>牛頓法 + 線搜索 + 修正 Hessian（Modified Hessian）</h2></div>
 
 <p>
-  完整嘅補救。如果 <span class="sym">∇²f(x<sup>(k)</sup>)</span> 唔正定（或奇異），
+  完整嘅補救（<span class="term"><span class="term__en">Modified Hessian Matrix</span><span class="term__zh">修正海森矩陣</span></span>）。如果 <span class="sym">∇²f(x<sup>(k)</sup>)</span> 唔正定（或奇異），
   就用 <span class="sym">∇²f(x<sup>(k)</sup>) + β<sub>k</sub>I</span> 取代，
   其中 <span class="sym">β<sub>k</sub></span> 係非負數。
 </p>
@@ -245,10 +247,10 @@
 
 <ol class="steps">
 <li><h4>第一步：計 f、∇f、∇²f</h4>三個都要明確寫出嚟。考官就係喺度核你啱唔啱。</li>
-<li><h4>第二步：測試 Hessian 正唔正定</h4>計首領主子式。如果 <span class="sym">Δ₁ &gt; 0</span> 同 <span class="sym">Δ₂ &gt; 0</span> 就係正定。二維情況：<span class="sym">Δ₁ = a₁₁</span>，<span class="sym">Δ₂ = a₁₁a₂₂ − a₁₂²</span>。</li>
-<li><h4>第三步：如果唔正定，揀 β</h4>取 <span class="sym">β = 1</span>（或者令修正後正定嘅最小非負整數），砌 <span class="sym">∇²f + βI</span>，再測一次首領主子式。</li>
-<li><h4>第四步：計方向 d</h4><span class="sym">d = −[∇²f + βI]<sup>−1</sup>∇f</span>。<strong>要將反矩陣明確寫出嚟</strong> —— 官方解答就係咁寫，你都應該咁。</li>
-<li><h4>第五步：測試函數有冇下降</h4>比較 <span class="sym">f(x<sup>(0)</sup> + d)</span> 同 <span class="sym">f(x<sup>(0)</sup>)</span>。如果下降，<span class="sym">α* = 1</span>，<span class="sym">x<sup>(1)</sup> = x<sup>(0)</sup> + d</span>；如果唔係，就將 <span class="sym">α</span> 減半直到下降為止。</li>
+<li><h4>第二步：測試 Hessian 正唔正定（Positive Definiteness Test）</h4>計首領主子式。如果 <span class="sym">Δ₁ &gt; 0</span> 同 <span class="sym">Δ₂ &gt; 0</span> 就係正定。二維情況：<span class="sym">Δ₁ = a₁₁</span>，<span class="sym">Δ₂ = a₁₁a₂₂ − a₁₂²</span>。</li>
+<li><h4>第三步：如果唔正定，揀 β（Modified Hessian）</h4>取 <span class="sym">β = 1</span>（或者令修正後正定嘅最小非負整數），砌 <span class="sym">∇²f + βI</span>，再測一次首領主子式。</li>
+<li><h4>第四步：計方向 d（Newton Direction）</h4><span class="sym">d = −[∇²f + βI]<sup>−1</sup>∇f</span>。<strong>要將反矩陣明確寫出嚟</strong> —— 官方解答就係咁寫，你都應該咁。</li>
+<li><h4>第五步：測試函數有冇下降（Step Length Test）</h4>比較 <span class="sym">f(x<sup>(0)</sup> + d)</span> 同 <span class="sym">f(x<sup>(0)</sup>)</span>。如果下降，<span class="sym">α* = 1</span>，<span class="sym">x<sup>(1)</sup> = x<sup>(0)</sup> + d</span>；如果唔係，就將 <span class="sym">α</span> 減半直到下降為止。</li>
 <li><h4>第六步：寫答案</h4>寫出 <span class="sym">x<sup>(1)</sup></span>，同埋你用咗嘅 <span class="sym">α<sup>*</sup><sub>0</sub></span>。</li>
 </ol>
 
@@ -271,7 +273,7 @@
   </p>
 </div>
 
-<div class="rule">最陡下降 vs 牛頓 — 一定要分清楚</div>
+<div class="rule">最陡下降 vs 牛頓 — 一定要分清楚（Steepest Descent vs Newton）</div>
 
 <div class="tbl-wrap"><table class=""><thead><tr><th class=""></th><th class="">最陡下降</th><th class="">牛頓法</th></tr></thead><tbody><tr><td class="">方向</td><td class=""><span class='sym'>d = −∇f(x)</span></td><td class=""><span class='sym'>d = −[∇²f(x)]<sup>−1</sup>∇f(x)</span></td></tr><tr><td class="">要計啲咩</td><td class="">只有梯度</td><td class="">梯度 <em>加</em> Hessian</td></tr><tr><td class="">收斂</td><td class="">慢（之字形）</td><td class="">快（二次）</td></tr><tr><td class="">會唔會崩</td><td class="">唔會</td><td class="">會（Hessian 唔正定或者步長太大）</td></tr><tr><td class="">保證</td><td class="">全域收斂</td><td class="">起點夠近先保證</td></tr></tbody></table></div>
 

@@ -688,6 +688,8 @@ table.mini th { font-size: 0.68rem; }
 .kcard--amber .kcard__t { color: var(--warn); }
 .kcard--err { border-top-color: var(--no); }
 .kcard--err .kcard__t { color: var(--no); }
+.kcard--copper { border-top-color: var(--copper); }
+.kcard--copper .kcard__t { color: var(--copper-dk); }
 
 /* ============================================================
    13. 時間軸
@@ -777,6 +779,8 @@ table.mini th { font-size: 0.68rem; }
 .badge--amber { background: var(--warn-wash); color: var(--warn); border: 1px solid #e2d4ae; }
 .badge--err { background: var(--no-wash); color: var(--no); border: 1px solid #e8ccc7; }
 .badge--ink { background: var(--ink); color: #f7f4ed; }
+
+.qz__list { display: grid; gap: 1.1rem; }
 
 /* ============================================================
    16. 頁尾導航
@@ -1056,6 +1060,7 @@ table.mini th { font-size: 0.68rem; }
   text-decoration: none;
 }
 .glo__page a:hover { border-bottom-color: var(--copper); }
+.glo__chaprow td { padding: 0; }
 .glo__chap {
   font-family: var(--sans);
   font-size: 0.72rem;
@@ -1066,4 +1071,129 @@ table.mini th { font-size: 0.68rem; }
   padding: 0.7rem 0.6rem 0.3rem;
   border-bottom: 1px solid var(--rule);
   background: var(--paper-2);
+}
+
+/* ============================================================
+   試卷題目原文（英文原文 ＋ 中文翻譯）
+   ============================================================ */
+.qtext {
+  background: var(--paper-hi);
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--copper);
+  padding: 0.95rem 1.2rem;
+  margin: var(--s-5) 0;
+  max-width: var(--measure);
+}
+.qtext__lbl {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.13em;
+  font-weight: 700;
+  color: var(--copper-dk);
+  margin: 0 0 0.6rem;
+  text-transform: uppercase;
+}
+.qtext__part + .qtext__part {
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--rule-soft);
+}
+.qtext__en {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--ink);
+  margin: 0 0 0.35rem;
+}
+.qtext__n {
+  font-weight: 700;
+  margin-right: 0.15rem;
+}
+.qtext__zh {
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: var(--ink-3);
+  margin: 0;
+}
+
+/* 題目標題：中文一行、英文原文一行 */
+.qtitle__zh {
+  display: inline;
+}
+.qtitle__en {
+  display: inline;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.qtitle__en::before {
+  content: " · ";
+  color: var(--ink-5);
+  font-style: normal;
+}
+
+/* ============================================================
+   試卷題目原文框（英文原題 ＋ 中文翻譯）
+   ============================================================ */
+.qtext {
+  background: var(--paper-hi);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ink-4);
+  padding: 0.85rem 1.1rem 0.9rem;
+  margin: var(--s-5) 0 var(--s-4);
+  max-width: var(--measure);
+}
+.qtext__lbl {
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--ink-4);
+  margin: 0 0 0.6rem;
+}
+.qtext__part + .qtext__part {
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--rule-soft);
+}
+.qtext__en {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--ink);
+  margin: 0 0 0.3rem;
+}
+.qtext__n {
+  font-weight: 700;
+  color: var(--copper-dk);
+}
+.qtext__zh {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  line-height: 1.72;
+  color: var(--ink-3);
+  margin: 0;
+}
+
+/* 題目標題：中文＋英文原文 */
+.qtitle__zh {
+  display: inline;
+  font-weight: 700;
+}
+.qtitle__en {
+  display: inline;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.92em;
+  color: var(--ink-3);
+}
+.qtitle__zh::after {
+  content: " · ";
+  color: var(--ink-5);
+  font-family: var(--sans);
+  font-style: normal;
 }

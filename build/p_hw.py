@@ -8,7 +8,8 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import (page, note, table, eq, formula, ans, trap, steps, rule, subhead,
-                    kcards, tabs, fold, filter_bar, badge, enum_table, docs)
+                    kcards, tabs, fold, filter_bar, badge, enum_table, docs,
+                    tool, toc_list)
 
 HW1 = r"""
 
@@ -55,7 +56,7 @@ HW1 = r"""
 """ + note("點解要寫低上界", """
 <p style="margin:0">
 窮舉列舉最易畀人扣嘅唔係計錯，係<strong>唔講點解個範圍係咁</strong>。
-寫「<span class="sym">x₁ ∈ {0,1,2,3}</span>」冇交代，等於話你喺度亂估。
+寫「<span class='sym'>x₁ ∈ {0,1,2,3}</span>」冇交代，等於話你喺度亂估。
 </p>
 """, "warn") + r"""
 
@@ -105,9 +106,9 @@ HW1 = r"""
 
 """ + ans("""
 <p style="margin:0"><strong>(a)</strong> 最優解
-<span class="sym">x* = (x₁, x₂) = (2, 1)</span>，
-最優值 <span class="sym">z* = 6.5(2) + 5(1) = 13 + 5 = 18</span>（唯一解）。
-搜索盒 <span class="sym">x₁ ∈ {0,1,2}</span>、<span class="sym">x₂ ∈ {0,1,2,3}</span>，
+<span class='sym'>x* = (x₁, x₂) = (2, 1)</span>，
+最優值 <span class='sym'>z* = 6.5(2) + 5(1) = 13 + 5 = 18</span>（唯一解）。
+搜索盒 <span class='sym'>x₁ ∈ {0,1,2}</span>、<span class='sym'>x₂ ∈ {0,1,2,3}</span>，
 共 12 個候選點，其中 8 個可行。</p>
 """) + r"""
 
@@ -127,7 +128,7 @@ HW1 = r"""
   <li>比例尺 <strong>2 厘米 = 1 單位</strong>，兩條軸都要標名同單位。</li>
   <li>約束邊界線同目標函數線要<strong>用尺畫</strong>（直線用直尺、斜線用三角尺）。</li>
   <li>目標函數線要<strong>註明其 Z 值</strong>，例如「Z = 18」。</li>
-  <li>每張圖要標出 LP 最優點坐標同 <span class="sym">z̄</span> 值。</li>
+  <li>每張圖要標出 LP 最優點坐標同 <span class='sym'>z̄</span> 值。</li>
 </ul>
 """, "warn") + r"""
 
@@ -167,8 +168,8 @@ HW1 = r"""
 
 """ + trap("""
 <p style="margin:0">
-LP0 嘅最優解 <span class="sym">x₁ = 1.5</span> 係<strong>分數</strong> —— 呢個正正就係要分支定界嘅理由。
-如果你畫嘅圖讀出 <span class="sym">x₁ = 2</span>（即係搵咗整數點），
+LP0 嘅最優解 <span class='sym'>x₁ = 1.5</span> 係<strong>分數</strong> —— 呢個正正就係要分支定界嘅理由。
+如果你畫嘅圖讀出 <span class='sym'>x₁ = 2</span>（即係搵咗整數點），
 即係你畫錯咗，或者你做咗枚舉而唔係做咗 LP 鬆弛。
 </p>
 """) + r"""
@@ -243,22 +244,22 @@ LP0 嘅最優解 <span class="sym">x₁ = 1.5</span> 係<strong>分數</strong> 
 
 """ + ans("""
 <p style="margin:0"><strong>(b)</strong> 分支定界樹：</p>
-<p class="sym" style="margin:.4rem 0">LP0 (1.5, 2; z̄=19.75)
+<p class='sym' style="margin:.4rem 0">LP0 (1.5, 2; z̄=19.75)
 &nbsp;├─ LP1 (x₁≤1): (1, 2.5; z̄=19) → 分支 x₂
 │&nbsp;&nbsp;├─ LP3 (x₂≤2): (1, 2; z̄=16.5) → 整數，≤18，fathom
 │&nbsp;&nbsp;└─ LP4 (x₂≥3): (0.5, 3; z̄=18.25) → 分支 x₁
 │&nbsp;&nbsp;&nbsp;&nbsp;├─ LP5 (x₁≤0): (0, 3.5; z̄=17.5) → 整數，≤18，fathom
 │&nbsp;&nbsp;&nbsp;&nbsp;└─ LP6 (x₁≥1): 不可行，fathom
 └─ LP2 (x₁≥2): (2, 1; z̄=18) → 整數，incumbent z* = 18</p>
-<p style="margin:.4rem 0 0">最優解 <span class="sym">x* = (2, 1)</span>，
-最優值 <span class="sym">z* = 18</span> —— 同 (a) 一致。</p>
+<p style="margin:.4rem 0 0">最優解 <span class='sym'>x* = (2, 1)</span>，
+最優值 <span class='sym'>z* = 18</span> —— 同 (a) 一致。</p>
 """) + r"""
 
 """ + subhead("1.3", "第 2 題（50 分）— BIP 窮舉列舉與分支定界") + r"""
 
 """ + note("題目", """
 <p style="margin:0 0 .4rem">考慮二元整數規劃問題 (BIP₀)：</p>
-<p class="sym" style="margin:0 0 .4rem">
+<p class='sym' style="margin:0 0 .4rem">
 Max z = 3x₁ + 3x₂ + 5x₃ − 2x₄ − x₅<br>
 s.t.&nbsp; (1) x₁ + 2x₂ − 3x₄ − x₅ ≤ 0<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (2) −15x₁ + 30x₂ − 35x₃ + 45x₄ + 45x₅ ≥ 50<br>
@@ -335,8 +336,8 @@ s.t.&nbsp; (1) x₁ + 2x₂ − 3x₄ − x₅ ≤ 0<br>
 
 """ + ans("""
 <p style="margin:0"><strong>Q2(a)</strong> 最優解
-<span class="sym">(x₁,x₂,x₃,x₄,x₅) = (1,1,1,1,1)</span>，
-最優值 <span class="sym">z* = 8</span>（唯一解）。32 個候選點，其中 9 個可行。</p>
+<span class='sym'>(x₁,x₂,x₃,x₄,x₅) = (1,1,1,1,1)</span>，
+最優值 <span class='sym'>z* = 8</span>（唯一解）。32 個候選點，其中 9 個可行。</p>
 """) + r"""
 
 """ + trap("""
@@ -349,8 +350,8 @@ s.t.&nbsp; (1) x₁ + 2x₂ − 3x₄ − x₅ ≤ 0<br>
 
 """ + steps([
     ("第三步：(b) 分支定界 —— 每個節點用 LP 求解器解（附電腦輸出）",
-     "<p>因為 (b) 明確講明「solve its LP relaxation by any LP solver
-     (Show the computer printouts)」，所以<strong>唔使畫圖</strong> —— "
+     "<p>因為 (b) 明確講明「solve its LP relaxation by any LP solver "
+     "(Show the computer printouts)」，所以<strong>唔使畫圖</strong> —— "
      "直接貼求解器輸出就得。但<strong>樹嘅結構同 fathoming 理由仍然要寫清楚</strong>。</p>"
      "<p>BIP 嘅 LP 鬆弛：把所有 <span class='sym'>xⱼ ∈ {0,1}</span> 放寬成 "
      "<span class='sym'>0 ≤ xⱼ ≤ 1</span>，其餘照舊。</p>"),
@@ -387,9 +388,9 @@ s.t.&nbsp; (1) x₁ + 2x₂ − 3x₄ − x₅ ≤ 0<br>
 
 """ + ans("""
 <p style="margin:0"><strong>Q2(b)</strong> 分支定界樹：
-<span class="sym">BIP0 → {BIP1 (x₄=0), BIP2 (x₄=1)}</span>；
-<span class="sym">BIP2 → {BIP3 (x₅=0), BIP4 (x₅=1)}</span>。
-最優解 <span class="sym">(1,1,1,1,1)</span>，<span class="sym">z* = 8</span>，
+<span class='sym'>BIP0 → {BIP1 (x₄=0), BIP2 (x₄=1)}</span>；
+<span class='sym'>BIP2 → {BIP3 (x₅=0), BIP4 (x₅=1)}</span>。
+最優解 <span class='sym'>(1,1,1,1,1)</span>，<span class='sym'>z* = 8</span>，
 同 (a) 一致。附 LP 求解器輸出（printouts）。</p>
 """) + r"""
 
@@ -397,8 +398,8 @@ s.t.&nbsp; (1) x₁ + 2x₂ − 3x₄ − x₅ ≤ 0<br>
 
 """ + note("交稿前逐格打勾", """
 <ul class="check" style="margin-bottom:0">
-  <li><strong>(a) 上界寫清楚</strong>：由邊條約束推到 <span class="sym">x₁ ≤ 2.5</span>、
-      <span class="sym">x₂ ≤ 3.5</span>，並寫出搜索盒有幾多個點。</li>
+  <li><strong>(a) 上界寫清楚</strong>：由邊條約束推到 <span class='sym'>x₁ ≤ 2.5</span>、
+      <span class='sym'>x₂ ≤ 3.5</span>，並寫出搜索盒有幾多個點。</li>
   <li><strong>(a) 表格完整</strong>：每一個候選點都有一行；唔可行嘅點寫明違反邊條約束。</li>
   <li><strong>(a) 答案三樣齊</strong>：最優點、最優值、係咪唯一解。</li>
   <li><strong>(b) 每個節點一整張方格紙</strong>，比例尺 <strong>2 cm = 1 單位</strong>。</li>
@@ -419,13 +420,13 @@ HW2 = r"""
 
 <div class="spec">
   <p class="spec__t">題目原文（中文重述）</p>
-  <p class="sym" style="margin:0.2rem 0 0.4rem">
+  <p class='sym' style="margin:0.2rem 0 0.4rem">
     已知 f(x) ≡ f(x₁, x₂) = x₁² + x₁ cos(x₂)，其中 x = [x₁, x₂]<sup>T</sup>，
     x₁ ∈ ℝ，−2 &lt; x₂ &lt; 2（弧度）。
   </p>
   <dl>
-    <dt>(a) 25 分</dt><dd>求梯度向量 <span class="sym">∇f(x)</span>，並由此求 f(x) 嘅<strong>三個</strong>靜止點。</dd>
-    <dt>(b) 25 分</dt><dd>求 Hessian 矩陣 <span class="sym">∇²f(x)</span>，並由此判斷 (a) 嘅三個靜止點係咪嚴格局部極小點。</dd>
+    <dt>(a) 25 分</dt><dd>求梯度向量 <span class='sym'>∇f(x)</span>，並由此求 f(x) 嘅<strong>三個</strong>靜止點。</dd>
+    <dt>(b) 25 分</dt><dd>求 Hessian 矩陣 <span class='sym'>∇²f(x)</span>，並由此判斷 (a) 嘅三個靜止點係咪嚴格局部極小點。</dd>
   </dl>
 </div>
 
@@ -464,46 +465,46 @@ HW2 = r"""
 
 """ + tabs([
     ("情況 A：x₁ = 0", r"""
-<p>代返 (1)：<span class="sym">2(0) + cos(x₂) = 0 ⇒ cos(x₂) = 0</span></p>
-<p>所以 <span class="sym">x₂ = π/2 + kπ</span>。要揀啲喺 <span class="sym">(−2, 2)</span> 入面嘅：</p>
+<p>代返 (1)：<span class='sym'>2(0) + cos(x₂) = 0 ⇒ cos(x₂) = 0</span></p>
+<p>所以 <span class='sym'>x₂ = π/2 + kπ</span>。要揀啲喺 <span class='sym'>(−2, 2)</span> 入面嘅：</p>
 <ul style="margin:.4rem 0">
-<li><span class="sym">k = 0</span> → <span class="sym">x₂ = π/2 ≈ 1.5708</span> ✓（喺 (−2, 2) 入面）</li>
-<li><span class="sym">k = −1</span> → <span class="sym">x₂ = −π/2 ≈ −1.5708</span> ✓</li>
-<li><span class="sym">k = 1</span> → <span class="sym">x₂ = 3π/2 ≈ 4.712</span> ✗（超出 2）</li>
-<li><span class="sym">k = −2</span> → <span class="sym">x₂ = −3π/2 ≈ −4.712</span> ✗</li>
+<li><span class='sym'>k = 0</span> → <span class='sym'>x₂ = π/2 ≈ 1.5708</span> ✓（喺 (−2, 2) 入面）</li>
+<li><span class='sym'>k = −1</span> → <span class='sym'>x₂ = −π/2 ≈ −1.5708</span> ✓</li>
+<li><span class='sym'>k = 1</span> → <span class='sym'>x₂ = 3π/2 ≈ 4.712</span> ✗（超出 2）</li>
+<li><span class='sym'>k = −2</span> → <span class='sym'>x₂ = −3π/2 ≈ −4.712</span> ✗</li>
 </ul>
 <p><strong>所以情況 A 得出兩個點：</strong>
-<span class="sym">(0, π/2)</span> 同 <span class="sym">(0, −π/2)</span>。</p>
-<p class="sym" style="margin:.5rem 0">✓ 檢查 π/2 ≈ 1.5708 &lt; 2，所以兩個都合法。</p>
+<span class='sym'>(0, π/2)</span> 同 <span class='sym'>(0, −π/2)</span>。</p>
+<p class='sym' style="margin:.5rem 0">✓ 檢查 π/2 ≈ 1.5708 &lt; 2，所以兩個都合法。</p>
 """),
     ("情況 B：sin(x₂) = 0", r"""
-<p>即 <span class="sym">x₂ = kπ</span>。喺 <span class="sym">(−2, 2)</span> 入面只有
-<span class="sym">k = 0</span>，即 <span class="sym">x₂ = 0</span>
-（<span class="sym">k = ±1</span> 會係 <span class="sym">±π ≈ ±3.1416</span>，超出範圍）。</p>
-<p>代返 (1)：<span class="sym">2x₁ + cos(0) = 0 ⇒ 2x₁ + 1 = 0 ⇒ x₁ = −1/2</span></p>
-<p><strong>所以情況 B 得出一個點：</strong><span class="sym">(−1/2, 0)</span>。</p>
-<p class="sym" style="margin:.5rem 0">✓ 檢查：2(−1/2) + cos(0) = −1 + 1 = 0 ✓；
+<p>即 <span class='sym'>x₂ = kπ</span>。喺 <span class='sym'>(−2, 2)</span> 入面只有
+<span class='sym'>k = 0</span>，即 <span class='sym'>x₂ = 0</span>
+（<span class='sym'>k = ±1</span> 會係 <span class='sym'>±π ≈ ±3.1416</span>，超出範圍）。</p>
+<p>代返 (1)：<span class='sym'>2x₁ + cos(0) = 0 ⇒ 2x₁ + 1 = 0 ⇒ x₁ = −1/2</span></p>
+<p><strong>所以情況 B 得出一個點：</strong><span class='sym'>(−1/2, 0)</span>。</p>
+<p class='sym' style="margin:.5rem 0">✓ 檢查：2(−1/2) + cos(0) = −1 + 1 = 0 ✓；
 −(−1/2)sin(0) = 0 ✓</p>
 """),
     ("點解只有三個？", r"""
 <p>兩個情況合埋：</p>
 <ul style="margin:.4rem 0">
-<li>情況 A（<span class="sym">x₁ = 0</span>）：<span class="sym">(0, π/2)</span>、<span class="sym">(0, −π/2)</span></li>
-<li>情況 B（<span class="sym">sin x₂ = 0</span>）：<span class="sym">(−1/2, 0)</span></li>
+<li>情況 A（<span class='sym'>x₁ = 0</span>）：<span class='sym'>(0, π/2)</span>、<span class='sym'>(0, −π/2)</span></li>
+<li>情況 B（<span class='sym'>sin x₂ = 0</span>）：<span class='sym'>(−1/2, 0)</span></li>
 </ul>
 <p>共 <strong>三個</strong>靜止點 —— 啱啱好同題目講嘅「three stationary points」對得上。
 <strong>呢個係一個好嘅自查</strong>：如果自己計出嚟唔係三個，就一定有錯。</p>
-<p>提提：兩個情況有重疊嘅可能（<span class="sym">x₁ = 0</span> 同時
-<span class="sym">sin x₂ = 0</span>），但嗰時 <span class="sym">x₂ = 0</span> 代入 (1) 得
-<span class="sym">1 = 0</span>，矛盾，所以冇重疊。</p>
+<p>提提：兩個情況有重疊嘅可能（<span class='sym'>x₁ = 0</span> 同時
+<span class='sym'>sin x₂ = 0</span>），但嗰時 <span class='sym'>x₂ = 0</span> 代入 (1) 得
+<span class='sym'>1 = 0</span>，矛盾，所以冇重疊。</p>
 """),
 ]) + r"""
 
 """ + ans("""
-<p style="margin:0">(a) <span class="sym">∇f(x) = [2x₁ + cos(x₂), −x₁ sin(x₂)]<sup>T</sup></span>。
-三個靜止點：<span class="sym">x<sup>a</sup> = (0, π/2)</span>、
-<span class="sym">x<sup>b</sup> = (0, −π/2)</span>、
-<span class="sym">x<sup>c</sup> = (−1/2, 0)</span>。</p>
+<p style="margin:0">(a) <span class='sym'>∇f(x) = [2x₁ + cos(x₂), −x₁ sin(x₂)]<sup>T</sup></span>。
+三個靜止點：<span class='sym'>x<sup>a</sup> = (0, π/2)</span>、
+<span class='sym'>x<sup>b</sup> = (0, −π/2)</span>、
+<span class='sym'>x<sup>c</sup> = (−1/2, 0)</span>。</p>
 """) + r"""
 
 """ + subhead("2.2", "(b) 25 分 — Hessian 與嚴格局部極小點判別") + r"""
@@ -523,32 +524,32 @@ HW2 = r"""
 ∇²f(x) = [ 2 , −sin(x₂) ; −sin(x₂) , −x₁ cos(x₂) ]
 """, """
 用 Sylvester 準則判斷 2×2 對稱矩陣係咪正定（PD）：
-<span class="sym">Δ₁ = a₁₁ &gt; 0</span> 同 <span class="sym">Δ₂ = det(A) &gt; 0</span>。
+<span class='sym'>Δ₁ = a₁₁ &gt; 0</span> 同 <span class='sym'>Δ₂ = det(A) &gt; 0</span>。
 """) + r"""
 
 """ + note("Sylvester 準則（要背）", """
-<p style="margin:0">實對稱矩陣 <span class="sym">A</span> 正定 ⟺ 所有<strong>首領主子式</strong>全正。
+<p style="margin:0">實對稱矩陣 <span class='sym'>A</span> 正定 ⟺ 所有<strong>首領主子式</strong>全正。
 2×2 嘅話就兩個條件：</p>
-<p class="sym" style="margin:.4rem 0">Δ₁ = a₁₁ &gt; 0 &nbsp;&nbsp;且&nbsp;&nbsp; Δ₂ = a₁₁a₂₂ − a₁₂² &gt; 0</p>
+<p class='sym' style="margin:.4rem 0">Δ₁ = a₁₁ &gt; 0 &nbsp;&nbsp;且&nbsp;&nbsp; Δ₂ = a₁₁a₂₂ − a₁₂² &gt; 0</p>
 <p style="margin:.4rem 0 0">再配合：<strong>∇f = 0 且 Hessian 正定 ⇒ 嚴格局部極小點</strong>。</p>
 """) + r"""
 
 """ + steps([
     ("第二步：逐個靜止點做 Sylvester 測試",
-     "<p><strong>點 1：</strong><span class="sym">x<sup>a</sup> = (0, π/2)</span></p>"
+     "<p><strong>點 1：</strong><span class='sym'>x<sup>a</sup> = (0, π/2)</span></p>"
      "<p class='sym' style='margin:.4rem 0'>sin(π/2) = 1, cos(π/2) = 0<br>"
      "∇²f(x<sup>a</sup>) = [ 2 , −1 ; −1 , 0 ]</p>"
      "<p class='sym' style='margin:.4rem 0'>Δ₁ = 2 &gt; 0 ✓<br>"
      "Δ₂ = (2)(0) − (−1)² = −1 &lt; 0 ✗</p>"
      "<p><strong>唔正定</strong>（其實係<strong>不改定</strong>，因為 determinant 為負）→ "
      "<strong>唔係嚴格局部極小點</strong>。</p>"
-     "<p><strong>點 2：</strong><span class="sym">x<sup>b</sup> = (0, −π/2)</span></p>"
+     "<p><strong>點 2：</strong><span class='sym'>x<sup>b</sup> = (0, −π/2)</span></p>"
      "<p class='sym' style='margin:.4rem 0'>sin(−π/2) = −1, cos(−π/2) = 0<br>"
      "∇²f(x<sup>b</sup>) = [ 2 , 1 ; 1 , 0 ]</p>"
      "<p class='sym' style='margin:.4rem 0'>Δ₁ = 2 &gt; 0 ✓<br>"
      "Δ₂ = (2)(0) − (1)² = −1 &lt; 0 ✗</p>"
      "<p><strong>唔正定 → 唔係嚴格局部極小點</strong>。</p>"
-     "<p><strong>點 3：</strong><span class="sym">x<sup>c</sup> = (−1/2, 0)</span></p>"
+     "<p><strong>點 3：</strong><span class='sym'>x<sup>c</sup> = (−1/2, 0)</span></p>"
      "<p class='sym' style='margin:.4rem 0'>sin(0) = 0, cos(0) = 1<br>"
      "∇²f(x<sup>c</sup>) = [ 2 , 0 ; 0 , −(−1/2)(1) ] = [ 2 , 0 ; 0 , 1/2 ]</p>"
      "<p class='sym' style='margin:.4rem 0'>Δ₁ = 2 &gt; 0 ✓<br>"
@@ -565,14 +566,14 @@ HW2 = r"""
 """) + r"""
 
 """ + ans("""
-<p style="margin:0">(b) <span class="sym">∇²f(x) = [2, −sin(x₂); −sin(x₂), −x₁cos(x₂)]</span>。
+<p style="margin:0">(b) <span class='sym'>∇²f(x) = [2, −sin(x₂); −sin(x₂), −x₁cos(x₂)]</span>。
 用 Sylvester 準則判斷：</p>
 <ul style="margin:.4rem 0 0">
-<li><span class="sym">(0, π/2)</span>：Δ₁ = 2 &gt; 0，Δ₂ = −1 &lt; 0 → 不定，<strong>唔係</strong>嚴格局部極小點。</li>
-<li><span class="sym">(0, −π/2)</span>：Δ₁ = 2 &gt; 0，Δ₂ = −1 &lt; 0 → 不定，<strong>唔係</strong>嚴格局部極小點。</li>
-<li><span class="sym">(−1/2, 0)</span>：Δ₁ = 2 &gt; 0，Δ₂ = 1 &gt; 0 → 正定，<strong>係</strong>嚴格局部極小點。</li>
+<li><span class='sym'>(0, π/2)</span>：Δ₁ = 2 &gt; 0，Δ₂ = −1 &lt; 0 → 不定，<strong>唔係</strong>嚴格局部極小點。</li>
+<li><span class='sym'>(0, −π/2)</span>：Δ₁ = 2 &gt; 0，Δ₂ = −1 &lt; 0 → 不定，<strong>唔係</strong>嚴格局部極小點。</li>
+<li><span class='sym'>(−1/2, 0)</span>：Δ₁ = 2 &gt; 0，Δ₂ = 1 &gt; 0 → 正定，<strong>係</strong>嚴格局部極小點。</li>
 </ul>
-<p style="margin:.4rem 0 0"><strong>結論：只有 <span class="sym">x* = (−1/2, 0)<sup>T</sup></span>
+<p style="margin:.4rem 0 0"><strong>結論：只有 <span class='sym'>x* = (−1/2, 0)<sup>T</sup></span>
 係嚴格局部極小點。</strong></p>
 """) + r"""
 
@@ -581,13 +582,13 @@ HW2 = r"""
 """ + note("題目", """
 <p style="margin:0 0 .4rem">已知 f(x) ≡ f(x₁, x₂) = (x₁² + 1)x₂ − ln(x₂)，
 其中 x₁ ∈ ℝ，x₂ &gt; 0；並令 f(x) = +∞ 若 x₂ ≤ 0。
-用<strong>牛頓法</strong>求潛在極小點 x*，初始點 <span class="sym">x⁽⁰⁾ = [0.5, 0.5]<sup>T</sup></span>，
-停止準則 <span class="sym">‖∇f(x)‖ ≤ 0.1</span>。</p>
+用<strong>牛頓法</strong>求潛在極小點 x*，初始點 <span class='sym'>x⁽⁰⁾ = [0.5, 0.5]<sup>T</sup></span>，
+停止準則 <span class='sym'>‖∇f(x)‖ ≤ 0.1</span>。</p>
 <p style="margin:0"><strong>題目要求</strong>：每一迭代 k 要列
-<span class="sym">x⁽ᵏ⁾</span>、<span class="sym">f(x⁽ᵏ⁾)</span>、
-<span class="sym">∇f(x⁽ᵏ⁾)</span>、<span class="sym">‖∇f(x⁽ᵏ⁾)‖</span>、
-<span class="sym">∇²f(x⁽ᵏ⁾)</span>、<strong>首領主子式</strong>、
-<span class="sym">[∇²f(x⁽ᵏ⁾)]⁻¹</span> 同 <span class="sym">d<sub>N</sub>⁽ᵏ⁾</span>。
+<span class='sym'>x⁽ᵏ⁾</span>、<span class='sym'>f(x⁽ᵏ⁾)</span>、
+<span class='sym'>∇f(x⁽ᵏ⁾)</span>、<span class='sym'>‖∇f(x⁽ᵏ⁾)‖</span>、
+<span class='sym'>∇²f(x⁽ᵏ⁾)</span>、<strong>首領主子式</strong>、
+<span class='sym'>[∇²f(x⁽ᵏ⁾)]⁻¹</span> 同 <span class='sym'>d<sub>N</sub>⁽ᵏ⁾</span>。
 （計算過程唔使寫。）</p>
 """) + r"""
 
@@ -609,7 +610,7 @@ HW2 = r"""
 """ + formula("牛頓法迭代式", """
 d<sub>N</sub>⁽ᵏ⁾ = − [∇²f(x⁽ᵏ⁾)]<sup>−1</sup> ∇f(x⁽ᵏ⁾) &nbsp;&nbsp;&nbsp; x⁽ᵏ⁺¹⁾ = x⁽ᵏ⁾ + d<sub>N</sub>⁽ᵏ⁾
 """, """
-步長 <span class="sym">α</span> 取 1 就算（呢度唔需要線搜索）。
+步長 <span class='sym'>α</span> 取 1 就算（呢度唔需要線搜索）。
 每步都要檢查 Hessian 係咪正定 —— 唔正定就牛頓方向唔下降，要加修正。
 """) + r"""
 
@@ -666,9 +667,9 @@ d<sub>N</sub>⁽ᵏ⁾ = − [∇²f(x⁽ᵏ⁾)]<sup>−1</sup> ∇f(x⁽ᵏ⁾
 """ + trap("""
 <p style="margin:0">
 <strong>停止準則要檢查「之前」定「之後」。</strong>題目係用
-<span class="sym">x⁽ᵏ⁾</span> 計 <span class="sym">‖∇f(x⁽ᵏ⁾)‖</span> 判斷，
+<span class='sym'>x⁽ᵏ⁾</span> 計 <span class='sym'>‖∇f(x⁽ᵏ⁾)‖</span> 判斷，
 所以應該<strong>先計 k = 3 嘅 ‖∇f‖ 發現 0.0767 ≤ 0.1，然後就停喺 x⁽³⁾</strong>，
-<strong>唔好再計 x⁽⁴⁾</strong>。另外要寫低 <span class="sym">d<sub>N</sub>⁽³⁾</span>
+<strong>唔好再計 x⁽⁴⁾</strong>。另外要寫低 <span class='sym'>d<sub>N</sub>⁽³⁾</span>
 （就算唔會用到），因為題目逐項列明要交。
 </p>
 """) + r"""
@@ -676,20 +677,20 @@ d<sub>N</sub>⁽ᵏ⁾ = − [∇²f(x⁽ᵏ⁾)]<sup>−1</sup> ∇f(x⁽ᵏ⁾
 """ + ans("""
 <p style="margin:0"><strong>Q2</strong> 迭代 <strong>4 次</strong>（k = 0, 1, 2, 3）後停止。
 潛在極小點
-<span class="sym">x* = x⁽³⁾ ≈ [0.0338, 0.9596]<sup>T</sup></span>，
-<span class="sym">f(x*) ≈ 1.0019</span>，
-<span class="sym">‖∇f(x⁽³⁾)‖ = 0.0767 ≤ 0.1</span>。
-（真正嘅極小點係 <span class="sym">(0, 1)</span>，<span class="sym">f = 1</span>，
-但按題目要求用停止準則，答案係 <span class="sym">x⁽³⁾</span>。）</p>
+<span class='sym'>x* = x⁽³⁾ ≈ [0.0338, 0.9596]<sup>T</sup></span>，
+<span class='sym'>f(x*) ≈ 1.0019</span>，
+<span class='sym'>‖∇f(x⁽³⁾)‖ = 0.0767 ≤ 0.1</span>。
+（真正嘅極小點係 <span class='sym'>(0, 1)</span>，<span class='sym'>f = 1</span>，
+但按題目要求用停止準則，答案係 <span class='sym'>x⁽³⁾</span>。）</p>
 """) + r"""
 
 """ + rule("作業二 · 點樣攞分 checklist") + r"""
 
 """ + note("交稿前逐格打勾", """
 <ul class="check" style="margin-bottom:0">
-  <li><strong>(a) 梯度兩個分量都對</strong>，特別係 ∂f/∂x₂ 有 <span class="sym">x₁</span> 因子。</li>
+  <li><strong>(a) 梯度兩個分量都對</strong>，特別係 ∂f/∂x₂ 有 <span class='sym'>x₁</span> 因子。</li>
   <li><strong>(a) 聯立方程組用「乘積為零」拆開</strong>，兩個情況都做齊。</li>
-  <li><strong>(a) 記得檢查定義域</strong> <span class="sym">−2 &lt; x₂ &lt; 2</span> —— 呢個係點解得三個點而唔係無限多個。</li>
+  <li><strong>(a) 記得檢查定義域</strong> <span class='sym'>−2 &lt; x₂ &lt; 2</span> —— 呢個係點解得三個點而唔係無限多個。</li>
   <li><strong>(a) 答案數目同題目對得上</strong>（三個）—— 唔對就一定有錯。</li>
   <li><strong>(b) Hessian 四格全部寫出</strong>，包括對角線同非對角線。</li>
   <li><strong>(b) Sylvester 準則兩個判別都做</strong>（Δ₁ 同 Δ₂）。</li>
@@ -707,7 +708,7 @@ HW3 = r"""
 
 <div class="spec">
   <p class="spec__t">題目原文（中文重述）</p>
-  <p class="sym" style="margin:0.2rem 0 0.4rem">
+  <p class='sym' style="margin:0.2rem 0 0.4rem">
     考慮等式約束最優化問題：<br>
     &nbsp;&nbsp;Minimize f(x) = x₁³/3 + x₂²/2 − x₁x₂<br>
     &nbsp;&nbsp;subject to h(x) = x₁ + x₂ − 5 = 0, &nbsp; x = [x₁, x₂]<sup>T</sup> ∈ ℝ²
@@ -720,12 +721,12 @@ HW3 = r"""
 
 """ + note("★ 呢一頁最重要嘅一件事：拉格朗日函數嘅正負號", """
 <p style="margin:0 0 .6rem">呢門課（SEEM3440）用嘅慣例係
-<span class="sym"><strong>L(x, λ) = f(x) + λ·h(x)</strong></span> ——
+<span class='sym'><strong>L(x, λ) = f(x) + λ·h(x)</strong></span> ——
 <strong>加號</strong>。2526 終期試官方解答亦係咁：</p>
-<p class="sym" style="margin:.4rem 0;padding:.5rem .8rem;background:rgba(180,83,42,.07);border-left:3px solid var(--copper)">
+<p class='sym' style="margin:.4rem 0;padding:.5rem .8rem;background:rgba(180,83,42,.07);border-left:3px solid var(--copper)">
 L(x, λ) = x₁² + e<sup>x₂</sup>x₂/(x₂+1) + λ(−x₁² + x₂ + 1)</p>
-<p style="margin:0">如果你寫 <span class="sym">L = f − λh</span>，符號會全部掉轉，
-計出嚟 <span class="sym">λ* = −1</span>（應該係 +1），
+<p style="margin:0">如果你寫 <span class='sym'>L = f − λh</span>，符號會全部掉轉，
+計出嚟 <span class='sym'>λ* = −1</span>（應該係 +1），
 <strong>分就會冇晒</strong> —— 就算個點啱都一樣扣分。
 所以第一步永遠係<strong>寫清楚你用嘅符號慣例</strong>。</p>
 """, "warn") + r"""
@@ -735,11 +736,11 @@ L(x, λ) = x₁² + e<sup>x₂</sup>x₂/(x₂+1) + λ(−x₁² + x₂ + 1)</p>
 """ + steps([
     ("第一步：寫出拉格朗日函數（用加號慣例）",
      "<p class='sym' style='margin:.4rem 0'>L(x, λ) = f(x) + λ·h(x) = x₁³/3 + x₂²/2 − x₁x₂ + λ(x₁ + x₂ − 5)</p>"
-     "<p><strong>檢查點</strong>：<span class="sym">λ</span> 嘅係數要<strong>逐項對應</strong> "
-     "<span class="sym">h(x)</span> 嘅每一項，唔好漏乘。"
-     "呢度 <span class="sym">h</span> 有三項，所以 <span class="sym">λ</span> 就要乘 "
-     "<span class="sym">x₁ + x₂ − 5</span> 全部三項。</p>"
-     "<p><strong>正則性</strong>：寫低 <span class="sym">∇h(x) = [1, 1]<sup>T</sup> ≠ 0</span>，"
+     "<p><strong>檢查點</strong>：<span class='sym'>λ</span> 嘅係數要<strong>逐項對應</strong> "
+     "<span class='sym'>h(x)</span> 嘅每一項，唔好漏乘。"
+     "呢度 <span class='sym'>h</span> 有三項，所以 <span class='sym'>λ</span> 就要乘 "
+     "<span class='sym'>x₁ + x₂ − 5</span> 全部三項。</p>"
+     "<p><strong>正則性</strong>：寫低 <span class='sym'>∇h(x) = [1, 1]<sup>T</sup> ≠ 0</span>，"
      "所以 LICQ（線性獨立約束資格）成立，"
      "<strong>拉格朗日乘子係有效嘅</strong>。呢句係評分點，官方批改亦都提。</p>"),
 ]) + r"""
@@ -795,8 +796,8 @@ L(x, λ) = x₁² + e<sup>x₂</sup>x₂/(x₂+1) + λ(−x₁² + x₂ + 1)</p>
      "<p><strong>驗算（一定要寫）</strong>：將兩個點代返 (1)：</p>"
      "<p class='sym' style='margin:.4rem 0'>點 1：(2)² − 3 + (−1) = 4 − 3 − 1 = 0 ✓<br>"
      "點 2：(−5)² − 10 + (−15) = 25 − 10 − 15 = 0 ✓</p>"
-     "<p>而且 <span class="sym">x₁ + x₂ = 2 + 3 = 5</span> ✓；"
-     "<span class="sym">−5 + 10 = 5</span> ✓。</p>"),
+     "<p>而且 <span class='sym'>x₁ + x₂ = 2 + 3 = 5</span> ✓；"
+     "<span class='sym'>−5 + 10 = 5</span> ✓。</p>"),
 ]) + r"""
 
 """ + table("所有候選局部極值點",
@@ -809,9 +810,9 @@ L(x, λ) = x₁² + e<sup>x₂</sup>x₂/(x₂+1) + λ(−x₁² + x₂ + 1)</p>
 
 """ + ans("""
 <p style="margin:0">(a) 兩個局部極值點：
-<span class="sym">x<sup>a</sup> = [2, 3]<sup>T</sup>，λ<sup>a</sup> = −1</span>；
-<span class="sym">x<sup>b</sup> = [−5, 10]<sup>T</sup>，λ<sup>b</sup> = −15</span>。
-（用 <span class="sym">L = f + λh</span> 慣例。）</p>
+<span class='sym'>x<sup>a</sup> = [2, 3]<sup>T</sup>，λ<sup>a</sup> = −1</span>；
+<span class='sym'>x<sup>b</sup> = [−5, 10]<sup>T</sup>，λ<sup>b</sup> = −15</span>。
+（用 <span class='sym'>L = f + λh</span> 慣例。）</p>
 """) + r"""
 
 """ + subhead("3.2", "(b) 25 分 — 二階條件驗證") + r"""
@@ -874,28 +875,28 @@ L(x, λ) = x₁² + e<sup>x₂</sup>x₂/(x₂+1) + λ(−x₁² + x₂ + 1)</p>
 """ + trap("""
 <p style="margin:0">
 <strong>官方批改特別點名呢個錯：</strong>點 2 嗰行你應該寫
-「二階<strong>必要</strong>條件 <span class="sym">y<sup>T</sup>∇²L y ≥ 0</span> <strong>不成立</strong>」，
+「二階<strong>必要</strong>條件 <span class='sym'>y<sup>T</sup>∇²L y ≥ 0</span> <strong>不成立</strong>」，
 <strong>唔係</strong>寫「二階充分條件不成立」。</p>
 <p style="margin:.5rem 0 0">記法：
-<span class="sym">≥ 0</span> 係<strong>必要</strong>（SONC），
-<span class="sym">&gt; 0</span> 係<strong>充分</strong>（SOSC）。
+<span class='sym'>≥ 0</span> 係<strong>必要</strong>（SONC），
+<span class='sym'>&gt; 0</span> 係<strong>充分</strong>（SOSC）。
 如果值係負，<strong>必要</strong>條件被推翻 —— 咁就肯定唔係極小點。</p>
 """) + r"""
 
 """ + ans("""
-<p style="margin:0">(b) <span class="sym">x<sup>a</sup> = [2, 3]<sup>T</sup></span>：
-<span class="sym">y<sup>T</sup>∇²<sub>xx</sub>L y = 7t² &gt; 0</span> → <strong>嚴格局部極小點</strong>。<br>
-<span class="sym">x<sup>b</sup> = [−5, 10]<sup>T</sup></span>：
-<span class="sym">y<sup>T</sup>∇²<sub>xx</sub>L y = −7t² &lt; 0</span> →
+<p style="margin:0">(b) <span class='sym'>x<sup>a</sup> = [2, 3]<sup>T</sup></span>：
+<span class='sym'>y<sup>T</sup>∇²<sub>xx</sub>L y = 7t² &gt; 0</span> → <strong>嚴格局部極小點</strong>。<br>
+<span class='sym'>x<sup>b</sup> = [−5, 10]<sup>T</sup></span>：
+<span class='sym'>y<sup>T</sup>∇²<sub>xx</sub>L y = −7t² &lt; 0</span> →
 二階<strong>必要</strong>條件不成立 → <strong>唔係</strong>局部極小點（實為嚴格局部極大點）。<br>
-<strong>結論：只有 <span class="sym">[2, 3]<sup>T</sup></span> 係局部極小（嚴格）點。</strong></p>
+<strong>結論：只有 <span class='sym'>[2, 3]<sup>T</sup></span> 係局部極小（嚴格）點。</strong></p>
 """) + r"""
 
 """ + rule("作業三 · 第 2 題（50 分）— 不等式約束：KKT 條件") + r"""
 
 """ + note("題目", """
 <p style="margin:0 0 .4rem">考慮不等式約束最優化問題：</p>
-<p class="sym" style="margin:0 0 .4rem">
+<p class='sym' style="margin:0 0 .4rem">
 Minimize f(x) = x₁² + x₂²[ln(x₂)]²<br>
 subject to g(x) = 2x₁² + 4x₂² − 1 ≤ 0<br>
 x ∈ S = { [x₁, x₂]<sup>T</sup> : x₁ ∈ ℝ, x₂ &gt; 0 }
@@ -932,54 +933,54 @@ x ∈ S = { [x₁, x₂]<sup>T</sup> : x₁ ∈ ℝ, x₂ &gt; 0 }
 
 """ + tabs([
     ("情況 A：μ* = 0（約束唔起作用）", r"""
-<p>由 (4)：<span class="sym">2x₁(1 + 2·0) = 2x₁ = 0 ⇒ x₁ = 0</span></p>
-<p>由 (5)：<span class="sym">2x₂ln(x₂)[ln(x₂)+1] + 0 = 0</span></p>
-<p class="sym" style="margin:.4rem 0">2x₂ln(x₂)[ln(x₂)+1] = 0</p>
-<p>因為 <span class="sym">x₂ &gt; 0</span>，所以 <span class="sym">x₂ ≠ 0</span>，可以除以 <span class="sym">2x₂</span>：</p>
-<p class="sym" style="margin:.4rem 0">ln(x₂)[ln(x₂) + 1] = 0</p>
+<p>由 (4)：<span class='sym'>2x₁(1 + 2·0) = 2x₁ = 0 ⇒ x₁ = 0</span></p>
+<p>由 (5)：<span class='sym'>2x₂ln(x₂)[ln(x₂)+1] + 0 = 0</span></p>
+<p class='sym' style="margin:.4rem 0">2x₂ln(x₂)[ln(x₂)+1] = 0</p>
+<p>因為 <span class='sym'>x₂ &gt; 0</span>，所以 <span class='sym'>x₂ ≠ 0</span>，可以除以 <span class='sym'>2x₂</span>：</p>
+<p class='sym' style="margin:.4rem 0">ln(x₂)[ln(x₂) + 1] = 0</p>
 <p>兩個因式：</p>
 <ul style="margin:.4rem 0">
-<li><span class="sym">ln(x₂) = 0 ⇒ x₂ = 1</span></li>
-<li><span class="sym">ln(x₂) + 1 = 0 ⇒ x₂ = e⁻¹ ≈ 0.3679</span></li>
+<li><span class='sym'>ln(x₂) = 0 ⇒ x₂ = 1</span></li>
+<li><span class='sym'>ln(x₂) + 1 = 0 ⇒ x₂ = e⁻¹ ≈ 0.3679</span></li>
 </ul>
 <p><strong>可行性檢查（唔好漏！）：</strong></p>
 <ul style="margin:.4rem 0">
-<li><span class="sym">(0, 1)</span>：<span class="sym">g = 2(0) + 4(1) − 1 = 3 &gt; 0</span> → <strong>違反 (1)，不可行，剔走</strong>。</li>
-<li><span class="sym">(0, e⁻¹)</span>：<span class="sym">g = 4e⁻² − 1 = 4(0.1353) − 1 = 0.5413 − 1 = −0.4587 ≤ 0</span> → <strong>可行</strong> ✓</li>
+<li><span class='sym'>(0, 1)</span>：<span class='sym'>g = 2(0) + 4(1) − 1 = 3 &gt; 0</span> → <strong>違反 (1)，不可行，剔走</strong>。</li>
+<li><span class='sym'>(0, e⁻¹)</span>：<span class='sym'>g = 4e⁻² − 1 = 4(0.1353) − 1 = 0.5413 − 1 = −0.4587 ≤ 0</span> → <strong>可行</strong> ✓</li>
 </ul>
 <p>所以情況 A 得一個候選點：</p>
-<p class="sym" style="margin:.4rem 0">x<sup>a</sup> = [0, e⁻¹]<sup>T</sup>，μ<sup>a</sup> = 0</p>
+<p class='sym' style="margin:.4rem 0">x<sup>a</sup> = [0, e⁻¹]<sup>T</sup>，μ<sup>a</sup> = 0</p>
 """),
     ("情況 B：g(x*) = 0（約束起作用）", r"""
-<p>由 (1) 同 (3)：既然 <span class="sym">g(x*) = 0</span>，我哋要搵 <span class="sym">x₁, x₂</span> 令
-<span class="sym">2x₁² + 4x₂² = 1</span>，並且滿足 (4)(5) 同 <span class="sym">μ ≥ 0</span>。</p>
-<p>由 (4)：<span class="sym">2x₁(1 + 2μ) = 0</span></p>
-<p><strong>關鍵一步</strong>：因為 <span class="sym">μ ≥ 0</span>（條件 (2)），所以
-<span class="sym">1 + 2μ ≥ 1 &gt; 0</span>，<strong>唔可能係零</strong>。
-因此一定要 <span class="sym">x₁ = 0</span>。</p>
-<p>代返 (1) <span class="sym">g(x*) = 0</span>：</p>
-<p class="sym" style="margin:.4rem 0">2(0) + 4x₂² − 1 = 0 ⇒ 4x₂² = 1 ⇒ x₂ = 1/2</p>
-<p>（<span class="sym">x₂ &gt; 0</span>，所以淨係正根。）</p>
+<p>由 (1) 同 (3)：既然 <span class='sym'>g(x*) = 0</span>，我哋要搵 <span class='sym'>x₁, x₂</span> 令
+<span class='sym'>2x₁² + 4x₂² = 1</span>，並且滿足 (4)(5) 同 <span class='sym'>μ ≥ 0</span>。</p>
+<p>由 (4)：<span class='sym'>2x₁(1 + 2μ) = 0</span></p>
+<p><strong>關鍵一步</strong>：因為 <span class='sym'>μ ≥ 0</span>（條件 (2)），所以
+<span class='sym'>1 + 2μ ≥ 1 &gt; 0</span>，<strong>唔可能係零</strong>。
+因此一定要 <span class='sym'>x₁ = 0</span>。</p>
+<p>代返 (1) <span class='sym'>g(x*) = 0</span>：</p>
+<p class='sym' style="margin:.4rem 0">2(0) + 4x₂² − 1 = 0 ⇒ 4x₂² = 1 ⇒ x₂ = 1/2</p>
+<p>（<span class='sym'>x₂ &gt; 0</span>，所以淨係正根。）</p>
 <p>代返 (5) 求 μ：</p>
-<p class="sym" style="margin:.4rem 0">2(1/2)ln(1/2)[ln(1/2)+1] + 8μ(1/2) = 0<br>
+<p class='sym' style="margin:.4rem 0">2(1/2)ln(1/2)[ln(1/2)+1] + 8μ(1/2) = 0<br>
 ln(1/2)[ln(1/2)+1] + 4μ = 0<br>
 4μ = −ln(1/2)[ln(1/2)+1]</p>
-<p>用 <span class="sym">ln(1/2) = −ln2 ≈ −0.6931</span>：</p>
-<p class="sym" style="margin:.4rem 0">4μ = −(−0.6931)(−0.6931 + 1) = −(−0.6931)(0.3069) = 0.2127<br>
+<p>用 <span class='sym'>ln(1/2) = −ln2 ≈ −0.6931</span>：</p>
+<p class='sym' style="margin:.4rem 0">4μ = −(−0.6931)(−0.6931 + 1) = −(−0.6931)(0.3069) = 0.2127<br>
 μ = 0.0532</p>
 <p><strong>精確形式</strong>：</p>
-<p class="sym" style="margin:.4rem 0">μ = −ln(1/2)[ln(1/2)+1]/4 = (ln2)(1 − ln2)/4 ≈ 0.0532 &gt; 0 ✓</p>
+<p class='sym' style="margin:.4rem 0">μ = −ln(1/2)[ln(1/2)+1]/4 = (ln2)(1 − ln2)/4 ≈ 0.0532 &gt; 0 ✓</p>
 <p>所以情況 B 得：</p>
-<p class="sym" style="margin:.4rem 0">x<sup>b</sup> = [0, 1/2]<sup>T</sup>，μ<sup>b</sup> = (ln2)(1−ln2)/4 ≈ 0.0532</p>
-<p><strong>檢查 μ ≥ 0</strong>：<span class="sym">ln2 ≈ 0.6931 ∈ (0,1)</span>，所以
-<span class="sym">(1−ln2) &gt; 0</span>，<span class="sym">μ &gt; 0</span> ✓ 符合對偶可行性。</p>
+<p class='sym' style="margin:.4rem 0">x<sup>b</sup> = [0, 1/2]<sup>T</sup>，μ<sup>b</sup> = (ln2)(1−ln2)/4 ≈ 0.0532</p>
+<p><strong>檢查 μ ≥ 0</strong>：<span class='sym'>ln2 ≈ 0.6931 ∈ (0,1)</span>，所以
+<span class='sym'>(1−ln2) &gt; 0</span>，<span class='sym'>μ &gt; 0</span> ✓ 符合對偶可行性。</p>
 """),
 ]) + r"""
 
 """ + ans("""
 <p style="margin:0">(a) 兩個局部極值點：
-<span class="sym">x<sup>a</sup> = [0, e⁻¹]<sup>T</sup>，μ<sup>a</sup> = 0</span>；
-<span class="sym">x<sup>b</sup> = [0, 1/2]<sup>T</sup>，μ<sup>b</sup> = (ln2)(1−ln2)/4 ≈ 0.0532</span>。</p>
+<span class='sym'>x<sup>a</sup> = [0, e⁻¹]<sup>T</sup>，μ<sup>a</sup> = 0</span>；
+<span class='sym'>x<sup>b</sup> = [0, 1/2]<sup>T</sup>，μ<sup>b</sup> = (ln2)(1−ln2)/4 ≈ 0.0532</span>。</p>
 """) + r"""
 
 """ + subhead("3.3", "(b) 25 分 — 二階驗證") + r"""
@@ -1025,26 +1026,26 @@ ln(1/2)[ln(1/2)+1] + 4μ = 0<br>
 
 """ + trap("""
 <p style="margin:0">
-<strong>點 a 嘅 Hessian 有個負數，唔代表有問題。</strong>"
+<strong>點 a 嘅 Hessian 有個負數，唔代表有問題。</strong>
 因為點 a 嘅約束唔起作用，臨界方向空間係<strong>全空間</strong>（2 維），
 所以個負嘅 (2,2) entry 有份數 —— 結果係唔係極小點。
 但點 b 嘅 (2,2) entry 雖然都係負（−0.7726），<strong>但無關痛癢</strong>，
-因為切方向被迫 <span class="sym">y₂ = 0</span>，個負數永遠乘唔到。
+因為切方向被迫 <span class='sym'>y₂ = 0</span>，個負數永遠乘唔到。
 官方批改都明講呢點：「The negative (2,2) entry is harmless because y₂ = 0.」</p>
 <p style="margin:.5rem 0 0"><strong>呢個就係點解二階測試只喺切方向做</strong> ——
 如果將 Hessian 成體嚟測，會得出錯誤結論。</p>
 """) + r"""
 
 """ + ans("""
-<p style="margin:0">(b) <span class="sym">x<sup>a</sup> = [0, e⁻¹]<sup>T</sup></span>：
-約束唔起作用，取 <span class="sym">y = [0,1]<sup>T</sup></span> 得
-<span class="sym">y<sup>T</sup>∇²L y = −2 &lt; 0</span> → 二階必要條件不成立，
+<p style="margin:0">(b) <span class='sym'>x<sup>a</sup> = [0, e⁻¹]<sup>T</sup></span>：
+約束唔起作用，取 <span class='sym'>y = [0,1]<sup>T</sup></span> 得
+<span class='sym'>y<sup>T</sup>∇²L y = −2 &lt; 0</span> → 二階必要條件不成立，
 <strong>唔係</strong>局部極小點。<br>
-<span class="sym">x<sup>b</sup> = [0, 1/2]<sup>T</sup></span>：
-切方向 <span class="sym">y = [t, 0]<sup>T</sup></span>，
-<span class="sym">y<sup>T</sup>∇²L y = 2.2127t² &gt; 0</span> → 二階充分條件成立，
+<span class='sym'>x<sup>b</sup> = [0, 1/2]<sup>T</sup></span>：
+切方向 <span class='sym'>y = [t, 0]<sup>T</sup></span>，
+<span class='sym'>y<sup>T</sup>∇²L y = 2.2127t² &gt; 0</span> → 二階充分條件成立，
 <strong>係嚴格局部極小點</strong>。<br>
-<strong>結論：只有 <span class="sym">[0, 1/2]<sup>T</sup></span> 係局部極小（嚴格）點。</strong></p>
+<strong>結論：只有 <span class='sym'>[0, 1/2]<sup>T</sup></span> 係局部極小（嚴格）點。</strong></p>
 """) + r"""
 
 """ + rule("作業三 · 點樣攞分 checklist") + r"""
@@ -1052,18 +1053,18 @@ ln(1/2)[ln(1/2)+1] + 4μ = 0<br>
 """ + note("交稿前逐格打勾", """
 <ul class="check" style="margin-bottom:0">
   <li><strong>寫明 L = f + λh（加號）</strong> —— 呢門課嘅慣例。</li>
-  <li><strong>寫低正則性</strong>：<span class="sym">∇h = [1,1]<sup>T</sup> ≠ 0</span>（LICQ 成立）。</li>
+  <li><strong>寫低正則性</strong>：<span class='sym'>∇h = [1,1]<sup>T</sup> ≠ 0</span>（LICQ 成立）。</li>
   <li><strong>三條一階條件都寫</strong>：∂L/∂x₁、∂L/∂x₂、∂L/∂λ。</li>
   <li><strong>逐步微分過程</strong>（唔好只寫結果）。</li>
   <li><strong>消元步驟完整</strong>：點解 (1) 減 (2)？點解代 (3)？點解因式分解？</li>
   <li><strong>λ 都要算出嚟</strong>，唔淨係 x。</li>
   <li><strong>候選點代返驗算</strong>。</li>
-  <li><strong>二階：先搵切方向</strong> <span class="sym">y</span>（由 <span class="sym">∇h(x*)<sup>T</sup>y = 0</span>），再計二次型。</li>
-  <li><strong>「必要」同「充分」用啱</strong>：<span class="sym">≥ 0</span> = 必要，<span class="sym">&gt; 0</span> = 充分。</li>
+  <li><strong>二階：先搵切方向</strong> <span class='sym'>y</span>（由 <span class='sym'>∇h(x*)<sup>T</sup>y = 0</span>），再計二次型。</li>
+  <li><strong>「必要」同「充分」用啱</strong>：<span class='sym'>≥ 0</span> = 必要，<span class='sym'>&gt; 0</span> = 充分。</li>
   <li><strong>Q2：KKT 五條條件全寫</strong>，包括原始可行性、對偶可行性、互補鬆弛。</li>
   <li><strong>Q2：用互補鬆弛分兩個情況</strong>（μ = 0 / g = 0），兩個都要做。</li>
-  <li><strong>Q2：可行性檢查唔好漏</strong>（<span class="sym">(0,1)</span> 要剔走）。</li>
-  <li><strong>Q2：記得檢查 μ ≥ 0</strong>，同 <span class="sym">x₂ &gt; 0</span>。</li>
+  <li><strong>Q2：可行性檢查唔好漏</strong>（<span class='sym'>(0,1)</span> 要剔走）。</li>
+  <li><strong>Q2：記得檢查 μ ≥ 0</strong>，同 <span class='sym'>x₂ &gt; 0</span>。</li>
   <li><strong>Q2：約束唔起作用時用全空間做二階測試</strong>；起作用時用切方向。</li>
 </ul>
 """, "key") + r"""
@@ -1077,8 +1078,8 @@ HW4 = r"""
   <p style="margin:0.2rem 0 0.4rem">某連鎖店老闆買咗 <strong>5 箱</strong>新鮮士多。三間分店嘅預期銷售利潤分佈唔同，
   所以老闆想知點樣分配呢 5 箱去 3 間分店，令<strong>總期望利潤最大</strong>。
   行政上唔想拆箱（即每間分店分配到嘅箱數必須係整數），但可以一分都唔派。</p>
-  <p style="margin:0 0 .4rem">下表係第 <span class="sym">j</span> 間分店分配 <span class="sym">x<sub>j</sub></span> 箱時嘅估計期望利潤
-  <span class="sym">p<sub>j</sub>(x<sub>j</sub>)</span>：</p>
+  <p style="margin:0 0 .4rem">下表係第 <span class='sym'>j</span> 間分店分配 <span class='sym'>x<sub>j</sub></span> 箱時嘅估計期望利潤
+  <span class='sym'>p<sub>j</sub>(x<sub>j</sub>)</span>：</p>
 </div>
 
 """ + table("期望利潤表 p<sub>j</sub>(x<sub>j</sub>)",
@@ -1097,7 +1098,7 @@ HW4 = r"""
 
 """ + note("DP 六要素（課本 Ch.4 框架）", """
 <p style="margin:0 0 .4rem">每一條 DP 題都要寫齊呢六樣，缺一樣都會扣分：</p>
-<p class="sym" style="margin:.3rem 0"><strong>階段 (Stage)、狀態 (State)、決策 (Decision)、
+<p class='sym' style="margin:.3rem 0"><strong>階段 (Stage)、狀態 (State)、決策 (Decision)、
 轉移方程 (Transition)、遞推關係 (Recursive relation)、邊界條件 (Boundary condition)、目標 (Goal)</strong></p>
 """) + r"""
 
@@ -1225,7 +1226,7 @@ HW4 = r"""
 ]) + r"""
 
 """ + ans("""
-<p style="margin:0">最大總期望利潤 <span class="sym">f*<sub>1</sub>(5) = 25</span>。
+<p style="margin:0">最大總期望利潤 <span class='sym'>f*<sub>1</sub>(5) = 25</span>。
 分配：<strong>分店 1 → 1 箱，分店 2 → 2 箱，分店 3 → 2 箱</strong>
 （另一最優解：3 / 2 / 0）。</p>
 """) + r"""
@@ -1234,11 +1235,11 @@ HW4 = r"""
 <p style="margin:0">
 <strong>三個常見錯誤：</strong></p>
 <ul style="margin:.4rem 0 0">
-<li>遞推關係寫成 <span class="sym">min</span>（最大化問題寫 min）。</li>
-<li>階段 3 嘅 <span class="sym">f*₃(0)</span> 寫成 <span class="sym">p₃(0) = 0</span> 咁就啱，
-  但 <span class="sym">x*₃</span> 唔好漏寫 —— 評分會睇策略表。</li>
+<li>遞推關係寫成 <span class='sym'>min</span>（最大化問題寫 min）。</li>
+<li>階段 3 嘅 <span class='sym'>f*₃(0)</span> 寫成 <span class='sym'>p₃(0) = 0</span> 咁就啱，
+  但 <span class='sym'>x*₃</span> 唔好漏寫 —— 評分會睇策略表。</li>
 <li>只寫「最大利潤 = 25」而<strong>冇寫實際分配</strong>。題目問嘅係「幾多箱分配去每間分店」，
-  所以一定要跟住表格回溯出 <span class="sym">(x₁, x₂, x₃)</span>。</li>
+  所以一定要跟住表格回溯出 <span class='sym'>(x₁, x₂, x₃)</span>。</li>
 </ul>
 """) + r"""
 
@@ -1248,10 +1249,10 @@ HW4 = r"""
 <p style="margin:0 0 .4rem">你有 <strong>1 萬美元</strong>可投資，未來 3 年每年年初最多可以將
 <strong>其中 1 萬美元</strong>投喺 A 或 B 其中一個投資（或者唔投資）。</p>
 <ul style="margin:.3rem 0 .5rem">
-<li><strong>投資 A</strong>：以機率 <span class="sym">0.25</span> 全數蝕晒；以機率 <span class="sym">0.75</span>
+<li><strong>投資 A</strong>：以機率 <span class='sym'>0.25</span> 全數蝕晒；以機率 <span class='sym'>0.75</span>
 年尾拎返 <strong>2 萬美元</strong>（即賺 1 萬）。</li>
-<li><strong>投資 B</strong>：以機率 <span class="sym">0.9</span> 年尾拎返 <strong>1 萬美元</strong>（打和）；
-以機率 <span class="sym">0.1</span> 年尾拎返 <strong>2 萬美元</strong>。</li>
+<li><strong>投資 B</strong>：以機率 <span class='sym'>0.9</span> 年尾拎返 <strong>1 萬美元</strong>（打和）；
+以機率 <span class='sym'>0.1</span> 年尾拎返 <strong>2 萬美元</strong>。</li>
 </ul>
 <p style="margin:0">多出嚟嘅錢閒置。用 DP 搵出令「3 年後至少有 2 萬美元」嘅機率最大嘅投資策略。</p>
 """) + r"""
@@ -1290,8 +1291,8 @@ HW4 = r"""
      "f<sub>t</sub>(y<sub>t</sub>, B) = 0.10 f*<sub>t+1</sub>(y<sub>t</sub> + 1) + 0.90 f*<sub>t+1</sub>(y<sub>t</sub>)<br>"
      "f<sub>t</sub>(y<sub>t</sub>, N) = f*<sub>t+1</sub>(y<sub>t</sub>)<br>"
      "f*<sub>t</sub>(y<sub>t</sub>) = max<sub>x<sub>t</sub></sub> f<sub>t</sub>(y<sub>t</sub>, x<sub>t</sub>)</p>"
-     "<p><strong>邊界條件</strong>：目標係「3 年後至少有 2 萬」，即
-     <span class='sym'>y₄ ≥ 2</span>：</p>"
+     "<p><strong>邊界條件</strong>：目標係「3 年後至少有 2 萬」，即 "
+     "<span class='sym'>y₄ ≥ 2</span>：</p>"
      "<p class='sym' style='margin:.4rem 0'>f*<sub>4</sub>(y<sub>4</sub>) = 1（若 y₄ ≥ 2）；0（若 y₄ &lt; 2）</p>"
      "<p><strong>目標</strong>：<span class='sym'>f*<sub>1</sub>(1)</span>。</p>"),
 ]) + r"""
@@ -1373,7 +1374,7 @@ HW4 = r"""
 
 """ + ans("""
 <p style="margin:0">3 年後至少有 2 萬美元嘅最大機率
-<span class="sym">f*<sub>1</sub>(1) = 0.7975</span>（≈ 79.75%），第一年投 <strong>B</strong>。
+<span class='sym'>f*<sub>1</sub>(1) = 0.7975</span>（≈ 79.75%），第一年投 <strong>B</strong>。
 最優策略：持有 1 萬 → 投 B；持有 2 萬或以上 → 唔投（或投 B）；
 第 3 年持有 1 萬 → 投 A。</p>
 """) + r"""
@@ -1388,8 +1389,8 @@ HW4 = r"""
   <li><strong>每一格都寫計數過程</strong>（至少示範一兩格），唔好只填表。</li>
   <li><strong>回溯出實際策略</strong>（Q1 分配表 / Q2 投資策略表）。</li>
   <li><strong>Q2：隨機轉移概率要啱</strong> —— A 係 0.75/0.25，B 係 0.1/0.9。</li>
-  <li><strong>Q2：<span class="sym">y = 0</span> 時 A、B 唔可行</strong>（表裡寫「–」）。</li>
-  <li><strong>Q2：邊界條件 <span class="sym">f*₄(y₄)</span> 係 0/1 指示函數</strong>，唔係機率。</li>
+  <li><strong>Q2：<span class='sym'>y = 0</span> 時 A、B 唔可行</strong>（表裡寫「–」）。</li>
+  <li><strong>Q2：邊界條件 <span class='sym'>f*₄(y₄)</span> 係 0/1 指示函數</strong>，唔係機率。</li>
   <li><strong>Q2：用獨立方法驗算</strong> 0.7975，加分位。</li>
   <li><strong>兩題都要答</strong>。</li>
 </ul>
@@ -1402,12 +1403,12 @@ HW5 = r"""
 <div class="spec">
   <p class="spec__t">題目原文（中文重述）</p>
   <p style="margin:0.2rem 0 0.4rem">某製造商有一部機台，喺一日之始運作時，
-  有機率 <span class="sym">0.1</span> 喺日間某個時候故障。故障之後，<strong>第二日維修，並喺該日日終完成維修</strong>。</p>
+  有機率 <span class='sym'>0.1</span> 喺日間某個時候故障。故障之後，<strong>第二日維修，並喺該日日終完成維修</strong>。</p>
   <dl>
     <dt>(a) 10 分</dt><dd>用 Markov chain 描述機台狀態嘅演變：識別每日日終嘅<strong>三個可能狀態</strong>，並構造 one-step transition matrix。</dd>
     <dt>(b) 10 分</dt><dd>求所有狀態嘅穩態概率（steady-state probabilities）。</dd>
     <dt>(c) 20 分</dt><dd>求<strong>所有 i, j</strong> 嘅期望首次到達時間（expected first passage time）
-      <span class="sym">μ<sub>ij</sub></span>，並用結果指出「維修完成之後，機台距離下次故障仲可以運作幾多個full day」嘅期望值。</dd>
+      <span class='sym'>μ<sub>ij</sub></span>，並用結果指出「維修完成之後，機台距離下次故障仲可以運作幾多個full day」嘅期望值。</dd>
     <dt>(d) 10 分</dt><dd>假設機台自上次維修完成之後已經連續運作咗 20 個 full day 而冇故障。
       咁之後距離下次故障仲可以運作幾多個 full day？同 (c)（維修啱啱完成嗰陣）嘅答案相比點？請解釋。</dd>
   </dl>
@@ -1469,8 +1470,8 @@ P = [ 0.9 , 0.1 , 0 ]<br>
 """) + r"""
 
 """ + note("點解係 Markov chain？", """
-<p style="margin:0">因為 <span class="sym">X<sub>t</sub></span> 已經記錄咗「機台係咪可用、壞咗未、啱啱修好未」。
-已知 <span class="sym">X<sub>t</sub></span>，下一個狀態嘅分佈就完全決定咗
+<p style="margin:0">因為 <span class='sym'>X<sub>t</sub></span> 已經記錄咗「機台係咪可用、壞咗未、啱啱修好未」。
+已知 <span class='sym'>X<sub>t</sub></span>，下一個狀態嘅分佈就完全決定咗
 （每個運作日獨立地以機率 0.1 故障；故障之後一定跟住一日維修）。
 佢<strong>唔依賴更早嘅歷史</strong> ⟹ Markov 性質成立，而且轉移概率<strong>常數</strong>（齊次）。</p>
 """) + r"""
@@ -1479,7 +1480,7 @@ P = [ 0.9 , 0.1 , 0 ]<br>
 
 """ + steps([
     ("第一步：寫穩態方程組",
-     "<p>穩態概率向量 <span class="sym">π</span> 滿足 <span class='sym'>π = πP</span> 同 "
+     "<p>穩態概率向量 <span class='sym'>π</span> 滿足 <span class='sym'>π = πP</span> 同 "
      "<span class='sym'>π₀ + π₁ + π₂ = 1</span>。逐條寫出：</p>"
      "<p class='sym' style='margin:.4rem 0'>"
      "(1) π₀ = 0.9π₀ + 0.9π₂ &nbsp;&nbsp;&nbsp;&nbsp;（由 πP 嘅第一個分量）<br>"
@@ -1504,18 +1505,18 @@ P = [ 0.9 , 0.1 , 0 ]<br>
 ]) + r"""
 
 """ + ans("""
-<p style="margin:0">(b) <span class="sym">π = (9/11, 1/11, 1/11) ≈ (0.8182, 0.0909, 0.0909)</span>。
+<p style="margin:0">(b) <span class='sym'>π = (9/11, 1/11, 1/11) ≈ (0.8182, 0.0909, 0.0909)</span>。
 長遠嚟講，機台 11 日入面有 9 日運作中、1 日故障等維修、1 日啱啱維修好。</p>
 """) + r"""
 
 """ + subhead("5.3", "(c) 20 分 — 期望首次到達時間 μᵢⱼ") + r"""
 
 """ + note("兩條公式（課本 §5.6.4）", """
-<p class="sym" style="margin:.4rem 0">μ<sub>ij</sub> = 1 + Σ<sub>k≠j</sub> p<sub>ik</sub> μ<sub>kj</sub> &nbsp;&nbsp;&nbsp;(i ≠ j)<br>"
-"μ<sub>ii</sub> = 1 / π<sub>i</sub> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(返回時間)</p>
-<p style="margin:.4rem 0 0"><strong>點解？</strong>由 <span class="sym">i</span> 出發，<strong>行一步</strong>（用咗 1 個時間單位），
-然後如果唔係 <span class="sym">j</span>，就繼續由 <span class="sym">k</span> 出發等 <span class="sym">μ<sub>kj</sub></span>。
-<strong>記住「k ≠ j」</strong> —— 一到 <span class="sym">j</span> 就停，唔再數。</p>
+<p class='sym' style="margin:.4rem 0">μ<sub>ij</sub> = 1 + Σ<sub>k≠j</sub> p<sub>ik</sub> μ<sub>kj</sub> &nbsp;&nbsp;&nbsp;(i ≠ j)<br>
+μ<sub>ii</sub> = 1 / π<sub>i</sub> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(返回時間)</p>
+<p style="margin:.4rem 0 0"><strong>點解？</strong>由 <span class='sym'>i</span> 出發，<strong>行一步</strong>（用咗 1 個時間單位），
+然後如果唔係 <span class='sym'>j</span>，就繼續由 <span class='sym'>k</span> 出發等 <span class='sym'>μ<sub>kj</sub></span>。
+<strong>記住「k ≠ j」</strong> —— 一到 <span class='sym'>j</span> 就停，唔再數。</p>
 """) + r"""
 
 """ + tabs([
@@ -1525,7 +1526,7 @@ P = [ 0.9 , 0.1 , 0 ]<br>
 <p>代：</p>
 <p class='sym' style='margin:.4rem 0'>μ₁₀ = 1 + (1 + 0.1μ₁₀) = 2 + 0.1μ₁₀<br>
 0.9μ₁₀ = 2 ⟹ <strong>μ₁₀ = 20/9 ≈ 2.2222</strong></p>
-<p>再代返：<span class="sym">μ₂₀ = 1 + 0.1(20/9) = 1 + 2/9 = <strong>11/9 ≈ 1.2222</strong></span></p>
+<p>再代返：<span class='sym'>μ₂₀ = 1 + 0.1(20/9) = 1 + 2/9 = <strong>11/9 ≈ 1.2222</strong></span></p>
 <p class='sym' style='margin:.5rem 0'>返回時間：μ₀₀ = 1/π₀ = 11/9 ≈ 1.2222</p>
 """),
     ("目標 j = 1（故障）", r"""
@@ -1533,7 +1534,7 @@ P = [ 0.9 , 0.1 , 0 ]<br>
 0.1μ₀₁ = 1 ⟹ <strong>μ₀₁ = 10</strong></p>
 <p class='sym' style='margin:.4rem 0'>μ₂₁ = 1 + p₂₀μ₀₁ = 1 + 0.9(10) = <strong>10</strong></p>
 <p class='sym' style='margin:.5rem 0'>返回時間：μ₁₁ = 1/π₁ = 11</p>
-<p><strong>檢查</strong>：<span class="sym">μ₁₁ = 1 + p₁₀μ₀₁ + p₁₂μ₂₁ = 1 + 0 + 10 = 11</span> ✓</p>
+<p><strong>檢查</strong>：<span class='sym'>μ₁₁ = 1 + p₁₀μ₀₁ + p₁₂μ₂₁ = 1 + 0 + 10 = 11</span> ✓</p>
 """),
     ("目標 j = 2（維修完成）", r"""
 <p class='sym' style='margin:.4rem 0'>μ₁₂ = 1 + p₁₀μ₀₂ + p₁₁μ₁₂ = 1 ⟹ <strong>μ₁₂ = 1</strong></p>
@@ -1541,8 +1542,8 @@ P = [ 0.9 , 0.1 , 0 ]<br>
 <p class='sym' style='margin:.4rem 0'>μ₀₂ = 1 + p₀₀μ₀₂ + p₀₁μ₁₂ = 1 + 0.9μ₀₂ + 0.1(1)<br>
 0.1μ₀₂ = 1.1 ⟹ <strong>μ₀₂ = 11</strong></p>
 <p class='sym' style='margin:.5rem 0'>返回時間：μ₂₂ = 1/π₂ = 11</p>
-<p><strong>檢查</strong>：<span class="sym">μ₂₂ = 1 + p₂₀μ₀₂ = 1 + 0.9(11) = 10.9</span>……</p>
-<p>更嚴謹啲：<span class="sym">μ₂₂ = 1 + p₂₀μ₀₂ + p₂₁μ₁₂ = 1 + 0.9(11) + 0.1(1) = 1 + 9.9 + 0.1 = 11</span> ✓</p>
+<p><strong>檢查</strong>：<span class='sym'>μ₂₂ = 1 + p₂₀μ₀₂ = 1 + 0.9(11) = 10.9</span>……</p>
+<p>更嚴謹啲：<span class='sym'>μ₂₂ = 1 + p₂₀μ₀₂ + p₂₁μ₁₂ = 1 + 0.9(11) + 0.1(1) = 1 + 9.9 + 0.1 = 11</span> ✓</p>
 """),
 ]) + r"""
 
@@ -1568,7 +1569,7 @@ P = [ 0.9 , 0.1 , 0 ]<br>
 
 """ + ans("""
 <p style="margin:0">(c) 期望首次到達時間見上表。
-維修完成之後，機台距離下次故障仲期望運作 <strong>10 個 full day</strong>（<span class="sym">μ₂₁ = 10</span>）。</p>
+維修完成之後，機台距離下次故障仲期望運作 <strong>10 個 full day</strong>（<span class='sym'>μ₂₁ = 10</span>）。</p>
 """) + r"""
 
 """ + subhead("5.4", "(d) 10 分 — 已經連續運作 20 日之後") + r"""
@@ -1592,8 +1593,8 @@ P = [ 0.9 , 0.1 , 0 ]<br>
 <strong>唔係「20 − 10」或者「20 日之後仲有 10 日」</strong> —— 咁就錯咗。
 之前嗰 20 日<strong>唔會「用咗」任何嘢</strong>，因為幾何分布係<strong>無記憶</strong>（memoryless）嘅。
 另外，題目 (d) 寫「compare with the corresponding result from (b)」，但實際上要比較嘅數字
-<span class="sym">μ₂₁ = 10</span> 係喺 (c) 度計出嚟嘅；如果你嚴格跟 (b) 比較，就要指出
-如果連<strong>維修嗰一日</strong>都計埋，就係 <span class="sym">μ₂₂ = 11</span>。
+<span class='sym'>μ₂₁ = 10</span> 係喺 (c) 度計出嚟嘅；如果你嚴格跟 (b) 比較，就要指出
+如果連<strong>維修嗰一日</strong>都計埋，就係 <span class='sym'>μ₂₂ = 11</span>。
 </p>
 """) + r"""
 
@@ -1606,10 +1607,10 @@ P = [ 0.9 , 0.1 , 0 ]<br>
 """ + rule("作業五 · 第 2 題（50 分）— 賭徒破產") + r"""
 
 """ + note("題目", """
-<p style="margin:0 0 .4rem">賭徒每次下注 <strong>$1</strong>。每局贏嘅機率 <span class="sym">0.3</span>，
-輸嘅機率 <span class="sym">0.7</span>。一直玩到<strong>破產（$0）</strong>或者<strong>累積到 $3</strong> 為止。
-<span class="sym">X<sub>t</sub></span> = 第 <span class="sym">t</span> 局之後嘅身家（以元計），
-<span class="sym">0 &lt; X₀ &lt; 3</span>。</p>
+<p style="margin:0 0 .4rem">賭徒每次下注 <strong>$1</strong>。每局贏嘅機率 <span class='sym'>0.3</span>，
+輸嘅機率 <span class='sym'>0.7</span>。一直玩到<strong>破產（$0）</strong>或者<strong>累積到 $3</strong> 為止。
+<span class='sym'>X<sub>t</sub></span> = 第 <span class='sym'>t</span> 局之後嘅身家（以元計），
+<span class='sym'>0 &lt; X₀ &lt; 3</span>。</p>
 """) + r"""
 
 """ + subhead("5.5", "(a) 20 分 — 狀態空間與轉移矩陣") + r"""
@@ -1617,9 +1618,9 @@ P = [ 0.9 , 0.1 , 0 ]<br>
 """ + steps([
     ("第一步：狀態空間",
      "<p class='sym' style='margin:.4rem 0'>S = { 0, 1, 2, 3 }</p>"
-     "<p>狀態 = 賭徒身家（元）。<span class="sym">0</span> 同 <span class="sym">3</span> 都要包括在內，"
+     "<p>狀態 = 賭徒身家（元）。<span class='sym'>0</span> 同 <span class='sym'>3</span> 都要包括在內，"
      "因為遊戲喺呢兩個狀態<strong>結束</strong>。</p>"
-     "<p>中間狀態 <span class="sym">i = 1, 2</span>：每局下注 $1，"
+     "<p>中間狀態 <span class='sym'>i = 1, 2</span>：每局下注 $1，"
      "贏咗變 <span class='sym'>i + 1</span>（機率 0.3），輸咗變 <span class='sym'>i − 1</span>（機率 0.7）。</p>"
      "<p><strong>吸收狀態</strong>：<span class='sym'>p₀₀ = 1</span>，<span class='sym'>p₃₃ = 1</span> —— "
      "破產或者贏到 $3 之後遊戲停止。</p>"),
@@ -1662,9 +1663,9 @@ P = [ 1 , &nbsp;&nbsp;0 , &nbsp;&nbsp;0 , &nbsp;&nbsp;0 ]<br>
 """ + subhead("5.7", "(c) 10 分 — 吸收概率 a₁₀, a₂₀, a₁₃, a₂₃") + r"""
 
 """ + note("公式與邊界條件", """
-<p class="sym" style="margin:.4rem 0">a<sub>ij</sub> = Σ<sub>k</sub> p<sub>ik</sub> a<sub>kj</sub></p>
-<p style="margin:.4rem 0">邊界：<span class="sym">a<sub>jj</sub> = 1</span>；"
-"如果 <span class="sym">i</span> 係 recurrent 而 <span class="sym">i ≠ j</span>，則 <span class="sym">a<sub>ij</sub> = 0</span>。</p>
+<p class='sym' style="margin:.4rem 0">a<sub>ij</sub> = Σ<sub>k</sub> p<sub>ik</sub> a<sub>kj</sub></p>
+<p style="margin:.4rem 0">邊界：<span class='sym'>a<sub>jj</sub> = 1</span>；
+如果 <span class='sym'>i</span> 係 recurrent 而 <span class='sym'>i ≠ j</span>，則 <span class='sym'>a<sub>ij</sub> = 0</span>。</p>
 """) + r"""
 
 """ + steps([
@@ -1692,25 +1693,25 @@ P = [ 1 , &nbsp;&nbsp;0 , &nbsp;&nbsp;0 , &nbsp;&nbsp;0 ]<br>
 ]) + r"""
 
 """ + note("自查：概率總和要等於 1", """
-<p class="sym" style="margin:.4rem 0">a₁₀ + a₁₃ = (70 + 9)/79 = 79/79 = 1 ✓<br>"
-"a₂₀ + a₂₃ = (49 + 30)/79 = 79/79 = 1 ✓</p>
-<p style="margin:0">每一個出發狀態，最後必定被 0 或者 3 吸收，所以兩個概率加埋必為 1。"
-"<strong>呢個係最好嘅自查</strong>。</p>
+<p class='sym' style="margin:.4rem 0">a₁₀ + a₁₃ = (70 + 9)/79 = 79/79 = 1 ✓<br>
+a₂₀ + a₂₃ = (49 + 30)/79 = 79/79 = 1 ✓</p>
+<p style="margin:0">每一個出發狀態，最後必定被 0 或者 3 吸收，所以兩個概率加埋必為 1。
+<strong>呢個係最好嘅自查</strong>。</p>
 """) + r"""
 
 """ + ans("""
-<p style="margin:0">(c) <span class="sym">a₁₀ = 70/79 ≈ 0.8861</span>、
-<span class="sym">a₂₀ = 49/79 ≈ 0.6203</span>、
-<span class="sym">a₁₃ = 9/79 ≈ 0.1139</span>、
-<span class="sym">a₂₃ = 30/79 ≈ 0.3797</span>。</p>
+<p style="margin:0">(c) <span class='sym'>a₁₀ = 70/79 ≈ 0.8861</span>、
+<span class='sym'>a₂₀ = 49/79 ≈ 0.6203</span>、
+<span class='sym'>a₁₃ = 9/79 ≈ 0.1139</span>、
+<span class='sym'>a₂₃ = 30/79 ≈ 0.3797</span>。</p>
 """) + r"""
 
 """ + subhead("5.8", "(d) 10 分 — X₀ = 2 嘅期望局數") + r"""
 
 """ + steps([
     ("第一步：寫期望方程",
-     "<p>令 <span class="sym">m<sub>i</sub></span> = 由狀態 <span class="sym">i</span> 出發直到遊戲結束嘅期望局數。"
-     "吸收狀態唔再玩，所以 <span class="sym'>m₀ = 0</span>，<span class="sym'>m₃ = 0</span>。</p>"
+     "<p>令 <span class='sym'>m<sub>i</sub></span> = 由狀態 <span class='sym'>i</span> 出發直到遊戲結束嘅期望局數。"
+     "吸收狀態唔再玩，所以 <span class='sym'>m₀ = 0</span>，<span class='sym'>m₃ = 0</span>。</p>"
      "<p class='sym' style='margin:.4rem 0'>"
      "m₁ = 1 + 0.7m₀ + 0.3m₂ = 1 + 0.3m₂<br>"
      "m₂ = 1 + 0.7m₁ + 0.3m₃ = 1 + 0.7m₁</p>"
@@ -1728,7 +1729,7 @@ P = [ 1 , &nbsp;&nbsp;0 , &nbsp;&nbsp;0 , &nbsp;&nbsp;0 ]<br>
 
 """ + steps([
     ("第三步：用基本矩陣 N 獨立驗算",
-     "<p>暫態狀態 <span class="sym">{1, 2}</span>，吸收狀態 <span class="sym">{0, 3}</span>。"
+     "<p>暫態狀態 <span class='sym'>{1, 2}</span>，吸收狀態 <span class='sym'>{0, 3}</span>。"
      "暫態部分嘅 one-step 矩陣 N：</p>"
      "<p class='sym' style='margin:.4rem 0'>N = [ 0 , 0.3 ; 0.7 , 0 ]<br>"
      "I − N = [ 1 , −0.3 ; −0.7 , 1 ]<br>"
@@ -1738,12 +1739,12 @@ P = [ 1 , &nbsp;&nbsp;0 , &nbsp;&nbsp;0 , &nbsp;&nbsp;0 ]<br>
      "<p class='sym' style='margin:.4rem 0'>"
      "(I − N)<sup>−1</sup>·<strong>1</strong> = (1/0.79)·[ 1 + 0.3 , 0.7 + 1 ] = (1/0.79)·[ 1.3 , 1.7 ]<br>"
      "&nbsp;&nbsp;&nbsp;&nbsp;= [ 130/79 , 170/79 ] = [ 1.6456 , 2.1519 ]</p>"
-     "<p>由狀態 2 出發 = <span class='sym">170/79 ≈ 2.15</span> 局 ✓ 同上面一致。</p>"),
+     "<p>由狀態 2 出發 = <span class='sym'>170/79 ≈ 2.15</span> 局 ✓ 同上面一致。</p>"),
 ]) + r"""
 
 """ + ans("""
-<p style="margin:0">(d) 由 <span class="sym">X₀ = 2</span> 出發，期望局數
-<span class="sym">m₂ = 170/79 ≈ 2.1519</span> 局。</p>
+<p style="margin:0">(d) 由 <span class='sym'>X₀ = 2</span> 出發，期望局數
+<span class='sym'>m₂ = 170/79 ≈ 2.1519</span> 局。</p>
 """) + r"""
 
 """ + rule("作業五 · 點樣攞分 checklist") + r"""
@@ -1752,15 +1753,15 @@ P = [ 1 , &nbsp;&nbsp;0 , &nbsp;&nbsp;0 , &nbsp;&nbsp;0 ]<br>
 <ul class="check" style="margin-bottom:0">
   <li><strong>狀態定義要有物理意義</strong>，並解釋點解要三個（唔兩個）狀態。</li>
   <li><strong>轉移矩陣每一行加埋 = 1</strong>，列行方向寫清楚（列 = 由，行 = 去）。</li>
-  <li><strong>穩態方程要逐條寫出</strong> <span class="sym">π = πP</span> 嘅每個分量，再逐步化簡。</li>
-  <li><strong>用 <span class="sym">πᵢ</span> 驗算</strong>（<span class="sym">πP = π</span>）。</li>
-  <li><strong>μᵢⱼ：i ≠ j 用 <span class="sym">1 + Σ<sub>k≠j</sub></span>，i = j 用 <span class="sym">1/π<sub>i</sub></span></strong>。</li>
+  <li><strong>穩態方程要逐條寫出</strong> <span class='sym'>π = πP</span> 嘅每個分量，再逐步化簡。</li>
+  <li><strong>用 <span class='sym'>πᵢ</span> 驗算</strong>（<span class='sym'>πP = π</span>）。</li>
+  <li><strong>μᵢⱼ：i ≠ j 用 <span class='sym'>1 + Σ<sub>k≠j</sub></span>，i = j 用 <span class='sym'>1/π<sub>i</sub></span></strong>。</li>
   <li><strong>9 個 μ 值全部要列</strong>（3×3 表）。</li>
-  <li><strong>(c) 講清楚對應邊個 μ</strong>：「維修完成」= 狀態 2，「下次故障」= 狀態 1，所以係 <span class="sym">μ₂₁</span>。</li>
+  <li><strong>(c) 講清楚對應邊個 μ</strong>：「維修完成」= 狀態 2，「下次故障」= 狀態 1，所以係 <span class='sym'>μ₂₁</span>。</li>
   <li><strong>(d) 用 Markov / 幾何無記憶解釋</strong>，唔係「20 − 10」。</li>
   <li><strong>Q2：類別要分清 recurrent / transient</strong>，並指出 {1,2} 唔封閉。</li>
   <li><strong>Q2：吸收概率要自查加埋 = 1</strong>。</li>
-  <li><strong>Q2(d)：吸收狀態 <span class="sym">m₀ = m₃ = 0</span></strong> 唔好漏寫。</li>
+  <li><strong>Q2(d)：吸收狀態 <span class='sym'>m₀ = m₃ = 0</span></strong> 唔好漏寫。</li>
   <li><strong>兩題都要答</strong>。</li>
 </ul>
 """, "key") + r"""
@@ -1789,7 +1790,7 @@ INTRO = r"""
     <li>每題分四塊：<strong>題目</strong>（中文重述，標明分數）→
         <strong>逐步手算</strong>（照住做）→ <strong>答案</strong>（綠框）→
         <strong>易錯位</strong>（橙色框）。</li>
-    <li>所有數字都用 <span class="sym">sympy</span> 逐個驗算過，可以直接抄落答題簿。</li>
+    <li>所有數字都用 <span class='sym'>sympy</span> 逐個驗算過，可以直接抄落答題簿。</li>
     <li>每份作業尾有一張<strong>「點樣攞分」checklist</strong>，交稿前逐格打勾。</li>
     <li>每頁頂部嘅搜尋列可以搵任何一步（輸入「拉格朗日」、「穩態」、「不可行」⋯⋯）。</li>
   </ul>
@@ -1802,6 +1803,8 @@ INTRO = r"""
     ("作業四 · 100 分", "動態規劃：資源分配 + 概率投資策略。", "amber"),
     ("作業五 · 100 分", "馬可夫鏈：穩態分佈、首次到達時間、吸收概率。", "teal"),
 ]) + r"""
+
+""" + filter_bar("搜尋步驟、公式、易錯位…（例如「拉格朗日」、「穩態」、「不可行」）") + r"""
 
 <div class="rule">全站導覽</div>
 
@@ -1837,8 +1840,15 @@ SECTIONS = [
 
 def build_body():
     parts = [INTRO]
+    ff = {
+        "hw1": "作業一 整數規劃 窮舉列舉 分支定界 B&B 方格紙 尺 LP 鬆弛 big-M 二元 BIP",
+        "hw2": "作業二 梯度 Hessian 賽爾維斯特 Sylvester 牛頓法 Newton 靜止點 駐點 牛頓 迭代",
+        "hw3": "作業三 拉格朗日 Lagrange 乘子 KKT 互補 等式約束 不等式約束 二次型 切方向 二階",
+        "hw4": "作業四 動態規劃 DP 階段 狀態 決策 遞推 邊界 士多 投資 概率",
+        "hw5": "作業五 馬可夫 Markov 鏈 轉移矩陣 穩態 首次到達 吸收 賭徒破產 機台故障",
+    }
     for sid, name, html in SECTIONS:
-        parts.append(f'<section id="{sid}" class="hwsec">')
+        parts.append(f'<section id="{sid}" class="hwsec" data-ff="{ff[sid]}">')
         parts.append(html)
         parts.append("</section>")
     return "\n".join(parts)

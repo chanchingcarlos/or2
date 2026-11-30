@@ -3,11 +3,14 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import (page, docs, note, table, eq, formula, ans, trap, steps, rule, subhead,
-                   tool, definite_checker, kcards)
+                   tool, definite_checker, kcards, term, term_first, term_label,
+                   term_note, reset_terms)
+
+reset_terms()
 
 BODY = r"""
 <div class="masthead">
-  <p class="masthead__eyebrow">第 3 章 · 非線性規劃嘅數學地基</p>
+  <p class="masthead__eyebrow">第 3 章 · 非線性規劃嘅數學基礎</p>
   <h1>數學基礎</h1>
   <p class="masthead__lede">
     集合、凸性、微積分、泰勒定理，同埋判斷矩陣正定嘅三個方法。
@@ -64,7 +67,7 @@ BODY = r"""
 
 """ + subhead("3.2", "凸函數與凹函數") + r"""
 
-""" + formula("定義（單變數）", """
+""" + formula("{{lbl:Definition (univariate)|定義（單變數）}}", """
 <span class="sym">f</span> 係<strong>凸</strong> ⟺
 <span class="sym">f(λx̄ + (1−λ)x̂) ≤ λf(x̄) + (1−λ)f(x̂)</span>，對所有 <span class="sym">0 &lt; λ &lt; 1</span><br>
 <span class="sym">f</span> 係<strong>嚴格凸</strong> ⟺ 將 <span class="sym">≤</span> 換成 <span class="sym">&lt;</span><br>
@@ -75,7 +78,7 @@ BODY = r"""
 for all <span class="sym">x</span>”。呢句照抄就得。
 """) + r"""
 
-""" + formula("要記嘅測試", """
+""" + formula("{{lbl:Tests to Remember|要記嘅測試}}", """
 <b>單變數</b>（如果 <span class="sym">f″</span> 處處存在）：<br>
 &nbsp;&nbsp;凸 ⟺ <span class="sym">f″(x) ≥ 0</span> &nbsp;·&nbsp;
 嚴格凸如果 <span class="sym">f″(x) &gt; 0</span>（充分但非必要）<br>
@@ -98,10 +101,11 @@ for all <span class="sym">x</span>”。呢句照抄就得。
   <span class="sym">f(x) = |x|</span> 係凸嘅，但<em>唔係</em>嚴格凸。
 </p>
 
-<div class="rule">§3.4 — 對稱矩陣嘅定性</div>
+<div class="rule">§3.4 — 對稱矩陣嘅定性（Definiteness of Symmetric Matrices）</div>
 
 <p>
-  呢個係第二部分最多被用到嘅工具。總共有三個測試。
+  呢個係第二部分最多被用到嘅工具。總共有三個測試：
+  {{t:positive_definite}}、{{t:positive_semidefinite}}、{{t:indefinite}}。
   最重要嘅係知道每條題目要求邊一個，同埋每個測試究竟要求啲咩。
 </p>
 
@@ -110,7 +114,7 @@ for all <span class="sym">x</span>”。呢句照抄就得。
      "所有特徵值都係實而且正",
      "所有特徵值都係實而且非負",
      "要計特徵多項式"],
-    ["<strong>首領主子式</strong><br>（Sylvester 準則）",
+    ["<strong>首領主子式</strong><br>（Sylvester's Criterion）",
      "所有<em>首領</em>主子式都為正：<br>a<sub>11</sub> &gt; 0，左上 2×2 行列式 &gt; 0，…",
      "—（一般情況唔適用）",
      "<strong>最易用</strong> —— 唔使計特徵值"],
@@ -120,7 +124,7 @@ for all <span class="sym">x</span>”。呢句照抄就得。
      "指數級；很少用"],
 ], aligns=["l", "l", "l", "l"]) + r"""
 
-""" + formula("首領主子式測試（詳細）", """
+""" + formula("{{lbl:Leading Principal Minors Test|首領主子式測試}}", """
 A（實對稱）係<strong>正定</strong> ⟺<br>
 &nbsp;&nbsp; a<sub>11</sub> &gt; 0,&nbsp;&nbsp;
 det[[a<sub>11</sub>, a<sub>12</sub>],[a<sub>21</sub>, a<sub>22</sub>]] &gt; 0,&nbsp;&nbsp;… ,&nbsp;&nbsp;
@@ -142,13 +146,13 @@ det[[a<sub>11</sub>,…,a<sub>1n</sub>],[…, …], […, a<sub>nn</sub>]] &gt; 
 <strong>首領</strong>主子式（左上角 <span class="sym">k×k</span> 子矩陣，按次序嘅行列式）
 測試正定；<strong>所有</strong>主子式（刪走對應行列得到嘅任何子矩陣）
 測試半正定。常見錯誤係引用“all principal minors”去答一條要求
-Sylvester 準則嘅題目 —— 亦都常見有個矩陣通得過一個測試但通唔過另一個。
+{{t:sylvesters_criterion}} 嘅題目 —— 亦都常見有個矩陣通得過一個測試但通唔過另一個。
 </p>
 """) + r"""
 
 <p>
   <strong>負定</strong>用將正定測試套落 <span class="sym">−A</span> 嚟測試。
-  如果一個矩陣既唔係半正定又唔係半負定，就係<strong>不定</strong>。
+  如果一個矩陣既唔係半正定又唔係半負定，就係 <strong>{{t:indefinite}}（不定）</strong>。
 </p>
 
 """ + eq("做過嘅例子 — 不定", """
@@ -161,7 +165,7 @@ f(x) = x<sub>1</sub>x<sub>2</sub> − x<sub>2</sub><sup>2</sup> − 2x<sub>2</su
 係 ℝ<sup>2</sup> 上嘅<em>嚴格凹</em>函數
 """, "Example 3.16") + r"""
 
-<div class="rule">§3.2 — 微積分溫習</div>
+<div class="rule">§3.2 — 微積分溫習（Calculus Revision）</div>
 
 <p>講義嘅微分表，按你會用到嘅次序排：</p>
 
@@ -192,7 +196,7 @@ d/dx [f(g(x))·h(x)] = f(g(x))·[f′(g(x))·g′(x) + ln(f(x))·h′(x)]
 
 """ + subhead("3.3", "泰勒定理") + r"""
 
-""" + formula("二階展開", """
+""" + formula("{{lbl:Taylor Expansion|泰勒展開（二階）}}", """
 <span class="sym">f(x) = P<sub>k</sub>(x) + R<sub>k</sub>(x)</span><br><br>
 <span class="sym">P<sub>k</sub>(x) = f(c) + f′(c)(x−c) + f″(c)/2! · (x−c)² + … + f<sup>(k)</sup>(c)/k! · (x−c)<sup>k</sup></span><br>
 <span class="sym">R<sub>k</sub>(x) = f<sup>(k+1)</sup>(h(x))/(k+1)! · (x−c)<sup>k+1</sup></span>
@@ -225,15 +229,15 @@ P<sub>2</sub>(x) = −20 + [15, −10][x<sub>1</sub>+2, x<sub>2</sub>−3]<sup>T
   考試要求嘅正正就係呢類比較，然後再答近似達到幾多個有效數字。
 </p>
 
-<div class="rule">§3.5 — 最優化概念</div>
+<div class="rule">§3.5 — 最優化概念（Optimality Concepts）</div>
 
-""" + eq("定義", """
+""" + eq("{{lbl:Definitions|定義}}", """
 <b>Weierstrass 定理。</b>連續 f 喺緊緻集合 S 上一定取到最小值。<br><br>
 <b>局部極小點。</b>存在 <span class="sym">ε &gt; 0</span> 使得對所有
 <span class="sym">x ∈ S ∩ N<sub>ε</sub>(x*)</span> 都有 <span class="sym">f(x) ≥ f(x*)</span>。<br>
-<b>嚴格局部極小點。</b>對所有 <span class="sym">x ∈ S ∩ N<sub>ε</sub>(x*)</span>、
+<b>{{t:strict_local_minimizer}}。</b>對所有 <span class="sym">x ∈ S ∩ N<sub>ε</sub>(x*)</span>、
 <span class="sym">x ≠ x*</span> 都有 <span class="sym">f(x) &gt; f(x*)</span>。<br>
-<b>全域極小點。</b>對所有 <span class="sym">x ∈ S</span> 都有 <span class="sym">f(x) ≥ f(x*)</span>。<br>
+<b>全域極小點（Global Minimizer）。</b>對所有 <span class="sym">x ∈ S</span> 都有 <span class="sym">f(x) ≥ f(x*)</span>。<br>
 <b>嚴格全域極小點。</b>全域兼嚴格局部。
 """) + r"""
 
@@ -276,7 +280,8 @@ P<sub>2</sub>(x) = −20 + [15, −10][x<sub>1</sub>+2, x<sub>2</sub>−3]<sup>T
      "“Its leading principal minors are 3 and 55. Both are positive, "
      "so ∇²f is positive definite by Sylvester's criterion.”"),
     ("第五步：連返去最優性",
-     "如果係二階充分性，寫埋“Hence x* is a strict local minimiser.”"),
+     "如果係二階充分性，寫埋“Hence x* is a "
+     "{{t:strict_local_minimizer}}.”"),
 ]) + r"""
 
 <div class="rule">出處</div>

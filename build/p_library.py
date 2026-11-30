@@ -3,8 +3,9 @@
 import sys, pathlib, json, re
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import page, note, filter_bar
+from pdfinfo import load as load_pdfinfo
 
-INFO = json.load(open("/tmp/pdfinfo.json"))
+INFO = load_pdfinfo()
 SEEN = set()
 
 

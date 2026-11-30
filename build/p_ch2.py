@@ -10,7 +10,7 @@ reset_terms()
 
 BODY = r"""
 <div class="masthead">
-  <p class="masthead__eyebrow">Chapter 2 · Integer Programming — Modelling</p>
+  <p class="masthead__eyebrow">第 2 章 · 整數規劃 — 建模</p>
   <h1>整數規劃 — 建模</h1>
   <p class="masthead__lede">
     將一個故事變成一個模型，係一件有固定次序嘅機械工作。次序學一次，分數就自然跟住嚟。
@@ -81,7 +81,7 @@ BODY = r"""
   </p>
 </div>
 
-<div class="rule">九種建模技巧</div>
+<div class="rule">九種建模技巧（Nine IP Modelling Techniques）</div>
 
 <p>
   九種技巧覆蓋咗課程會問嘅絕大部分建模題。每一種都有一個<strong>固定嘅要求句式</strong>、
@@ -233,7 +233,7 @@ s.t. &nbsp; 3x<sub>1</sub> + 2x<sub>2</sub> + 6x<sub>3</sub> ≤ 150 &nbsp;<span
   一個常見特例：某件產品要麼完全唔生產，要麼就生產一個有經濟意義嘅數量。
 </p>
 
-""" + formula("標準式", """
+""" + formula("{{lbl:Standard Form|標準式（Economic Quantity）}}", """
 <span class="sym">x = 0</span> 或 <span class="sym">x ≥ k > 0</span><br><br>
 <span class="sym">x ≤ My</span><br>
 <span class="sym">k − x ≤ M(1 − y)</span><br>

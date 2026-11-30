@@ -9,7 +9,7 @@ reset_terms()
 
 BODY = r"""
 <div class="masthead">
-  <p class="masthead__eyebrow">Chapter 2 · Integer Programming — Enumeration and Branch-and-Bound</p>
+  <p class="masthead__eyebrow">第 2 章 · 整數規劃 — 列舉法與分支定界</p>
   <h1>列舉法與分支定界</h1>
   <p class="masthead__lede">
     呢一章攞分最多，亦最死板。方法只有一個：窮舉列舉，或者分支定界。
@@ -32,12 +32,15 @@ BODY = r"""
   </ul>
 </div>
 
-<div class="rule">第一部分 — 窮舉列舉</div>
+<div class="rule">第一部分 — 窮舉列舉（Exhaustive Enumeration）</div>
 
 <p>
   方法：檢查<em>每一個</em>整數組合是否可行，可行嘅就計目標值。
   純 brute force，但完全機械化 ——
   如果你把表格砌得啱，考試嗰條題好易攞分。
+  2526 第 2 題嘅原題就寫住
+  <em>“Use exhaustive enumeration to determine the optimal solution(s)…”</em>，
+  呢個詞就係 {{t:exhaustive_enumeration}}。
 </p>
 
 """ + steps([
@@ -71,21 +74,22 @@ x<sub>3</sub> ≤ min{ ⌊4/3⌋, ⌊5/2⌋ } = 1
     有 <span class="sym">n</span> 個變數嘅 BIP 有 <span class="sym">2<sup>n</sup></span> 個候選點。
     一部 1000 核、10 GHz、每核每秒評估同比較 10<sup>10</sup> 個點嘅機器，
     要窮舉一個 80 個變數嘅 BIP 大約需要 <strong>3,830 年</strong>。
-    呢個就係分支定界存在嘅理由 —— 亦都係考試要求你砌樹而唔係只係寫答案嘅原因。
+    呢個就係 {{t:branch_and_bound}} 存在嘅理由 ——
+    亦都係考試要求你砌樹而唔係只係寫答案嘅原因。
   </p>
 </div>
 
-<div class="rule">第二部分 — 分支定界法</div>
+<div class="rule">第二部分 — 分支定界法（Branch-and-Bound）</div>
 
 <p>
-  第一個分支定界演算法由 A. Land 同 G. Doig 喺 1960 年提出。
+  第一個 {{t:branch_and_bound}} 演算法由 A. Land 同 G. Doig 喺 1960 年提出。
   概念係分治：原問題太大做唔到，就拆成細啲嘅子問題，
   直到每個都可以直接解決。
 </p>
 
-""" + subhead("2.1", "三個 ingredients") + r"""
+""" + subhead("2.1", "三個 ingredients（Branch / Bound / Fathom）") + r"""
 
-""" + formula("分支", """
+""" + formula("{{lbl:Branching|分支}}", """
 (P)&nbsp; Max z = c<sup>T</sup>x &nbsp;&nbsp; s.t. &nbsp; x ∈ X = X<sub>A</sub> ∪ X<sub>B</sub><br>
 (PA) Max z = c<sup>T</sup>x &nbsp;&nbsp; s.t. &nbsp; x ∈ X<sub>A</sub><br>
 (PB) Max z = c<sup>T</sup>x &nbsp;&nbsp; s.t. &nbsp; x ∈ X<sub>B</sub>
@@ -96,18 +100,18 @@ x<sub>3</sub> ≤ min{ ⌊4/3⌋, ⌊5/2⌋ } = 1
 就係 (P) 嘅最優值。
 """) + r"""
 
-""" + formula("界定", """
+""" + formula("{{lbl:Bounding|界定}}", """
 (P) &nbsp; Max z = c<sup>T</sup>x &nbsp;&nbsp; s.t. &nbsp; x ∈ Ω ∩ Z<br>
 (P̄) Max z = c<sup>T</sup>x &nbsp;&nbsp; s.t. &nbsp; x ∈ Ω
 """, """
 <strong>定理 2。</strong><span class="sym">z<sup>*</sup> ≤ z̄<sup>*</sup></span> ——
-鬆弛問題嘅值係一個上界。<br>
+{{t:lp_relaxation}} 嘅值係一個上界。<br>
 <strong>定理 3。</strong>如果鬆弛問題嘅最優解
 <span class="sym">x̄<sup>*</sup></span> 本身係整數，咁佢就係原問題嘅最優解，
 而且 <span class="sym">z<sup>*</sup> = z̄<sup>*</sup></span>。
 """) + r"""
 
-""" + subhead("2.2", "三個 fathom 測試") + r"""
+""" + subhead("2.2", "三個 fathom 測試（Fathoming Tests）") + r"""
 
 """ + table("", ["測試", "條件", "點解成立"], [
     ["<strong>1</strong>", "上界 ≤ 現有最佳解 <span class='sym'>z<sup>*</sup></span>",
@@ -115,7 +119,8 @@ x<sub>3</sub> ≤ min{ ⌊4/3⌋, ⌊5/2⌋ } = 1
     ["<strong>2</strong>", "LP 鬆弛冇可行解",
      "子問題不可行，冇嘢可搵。"],
     ["<strong>3</strong>", "LP 鬆弛嘅最優解喺所有整數變數上都係整數",
-     "我哋已經搵到呢個節點嘅最優解。"],
+     "我哋已經搵到呢個節點嘅最優解；"
+     "呢個解就係 {{t:assumed_integer_solution}}。"],
 ], aligns=["c", "l", "l"]) + r"""
 
 """ + trap("""
@@ -128,7 +133,7 @@ x<sub>3</sub> ≤ min{ ⌊4/3⌋, ⌊5/2⌋ } = 1
 
 """ + subhead("2.3", "演算法") + r"""
 
-""" + formula("初始化", """
+""" + formula("{{lbl:Initialization|初始化}}", """
 • Set z<sup>*</sup> = −∞（現有最佳解嘅目標值）<br>
 • 對原問題做界定、fathom 同最優性判斷<br>
 • 如果未被 fathom，就當佢係第一次完整迭代嘅唯一子問題
@@ -137,7 +142,7 @@ x<sub>3</sub> ≤ min{ ⌊4/3⌋, ⌊5/2⌋ } = 1
 <strong>分支 → 界定 → fathom</strong>。
 """) + r"""
 
-""" + formula("每一步迭代", """
+""" + formula("{{lbl:One Iteration|每一步迭代}}", """
 <b>步驟 1 — 分支</b><br>
 • 喺未 fathom 嘅子問題之中，揀上界最好嗰個，或者最近產生嗰個<br>
 • 喺 LP 鬆弛解<em>唔係整數</em>嘅整數限制變數之中，揀
@@ -272,7 +277,7 @@ LP5 將 <span class="sym">z<sup>*</sup></span> 設成 13.5 之後，
 </p>
 """) + r"""
 
-<div class="rule">點樣畫棵樹</div>
+<div class="rule">點樣畫棵樹（Drawing the B&B Tree）</div>
 
 <p>
   每個節點都必須帶住同樣三樣資料：<strong>LP 最優解</strong>、
@@ -340,8 +345,9 @@ LP5 將 <span class="sym">z<sup>*</sup></span> 設成 13.5 之後，
     ("逐個寫三個測試嘅結果",
      "寫“Test 1: bound 23.33 &gt; z* = 23 ⇒ failed”先有分。"
      "淨係寫個數字唔夠。"),
-    ("如果測試 3 通過，更新現有最佳解",
-     "寫明新嘅 <span class=\"sym\">x<sup>*</sup></span> 同 <span class=\"sym\">z<sup>*</sup></span>。"),
+    ("如果測試 3 通過，更新現有最佳解（Incumbent）",
+     "寫明新嘅 <span class=\"sym\">x<sup>*</sup></span> 同 <span class=\"sym\">z<sup>*</sup></span>。"
+     "呢個就係 {{t:incumbent}}。"),
     ("記住重新檢查",
      "現有最佳解一變大，就返去對其他活住嘅節點重新套測試 1。"),
     ("揀下一個分支變數",
