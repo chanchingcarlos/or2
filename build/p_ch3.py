@@ -48,7 +48,7 @@ BODY = r"""
      "在砌表<em>之前</em>，先由約束推導每個變數嘅上界。"),
 ]) + r"""
 
-""" + eq("上界", """
+""" + eq("{{lbl:Upper Bounds|上界}}", """
 x<sub>1</sub> ≤ min{ ⌊4/2⌋, ⌊5/3⌋ } = 1<br>
 x<sub>2</sub> ≤ min{ ⌊4/1⌋, ⌊5/2⌋ } = 2<br>
 x<sub>3</sub> ≤ min{ ⌊4/3⌋, ⌊5/2⌋ } = 1
@@ -64,7 +64,7 @@ x<sub>3</sub> ≤ min{ ⌊4/3⌋, ⌊5/2⌋ } = 1
 
 <p>
   2526 考卷嗰張完整嘅表喺
-  <a href="exam-final-2526.html#q2">逐題解</a>嗰頁。留意官方解答將
+  <a href="exam-final-2526.html#q2">逐題解</a> 嗰頁。留意官方解答將
   可行性欄<em>夾喺</em>目標值欄中間，唔係排喺最後 —— 咁樣睇起更順。
 </p>
 
@@ -113,7 +113,7 @@ x<sub>3</sub> ≤ min{ ⌊4/3⌋, ⌊5/2⌋ } = 1
 
 """ + subhead("2.2", "三個 fathom 測試（Fathoming Tests）") + r"""
 
-""" + table("", ["測試", "條件", "點解成立"], [
+""" + table("{{lbl:The Three Fathoming Tests|三個 fathom 測試}}", ["測試", "條件", "點解成立"], [
     ["<strong>1</strong>", "上界 ≤ 現有最佳解 <span class='sym'>z<sup>*</sup></span>",
      "呢個節點冇可能打敗我哋手上嘅解。"],
     ["<strong>2</strong>", "LP 鬆弛冇可行解",
@@ -175,7 +175,7 @@ x<sub>j</sub> ≥ ⌊x̄<sub>j</sub>⌋ + 1<br><br>
 
 """ + subhead("2.4", "做過嘅例子 1 — 講義嘅二維純整數問題") + r"""
 
-""" + eq("問題", """
+""" + eq("{{lbl:Problem|問題}}", """
 Max z = 5x<sub>1</sub> + 4x<sub>2</sub><br>
 s.t. &nbsp; x<sub>1</sub> + x<sub>2</sub> ≤ 5<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 10x<sub>1</sub> + 6x<sub>2</sub> ≤ 45<br>
@@ -183,7 +183,7 @@ s.t. &nbsp; x<sub>1</sub> + x<sub>2</sub> ≤ 5<br>
 """) + r"""
 
 """ + steps([
-    ("初始化",
+    ("初始化（Initialization）",
      "設 <span class=\"sym\">z<sup>*</sup> = −∞</span>。LP 鬆弛得"
      "<span class=\"sym\">(x<sub>1</sub>, x<sub>2</sub>) = (3.75, 1.25)</span>，"
      "<span class=\"sym\">z = 23.75</span>。<br>"
@@ -233,7 +233,7 @@ s.t. &nbsp; x<sub>1</sub> + x<sub>2</sub> ≤ 5<br>
   <span class="sym">9x<sub>1</sub> + 5x<sub>2</sub> ≤ 45</span>。
 </p>
 
-""" + table("", ["節點", "額外約束", "LP 最優解", "z", "結果"], [
+""" + table("{{lbl:Node Table|節點表}}", ["節點", "額外約束", "LP 最優解", "z", "結果"], [
     ["LP0", "—", "(3.75, 2.25)", "41.25", "喺 x₁ 上分支"],
     ["LP1", "x₁ ≤ 3", "(3, 3)", "39", "整數 ⇒ 測試 3；現有最佳解 → 39"],
     ["LP2", "x₁ ≥ 4", "(4, 1.8)", "41", "41 > 39 ⇒ 未 fathom；喺 x₂ 上分支"],
@@ -257,7 +257,7 @@ s.t. &nbsp; x<sub>1</sub> + x<sub>2</sub> ≤ 5<br>
   呢個逼使你要對另一個仲活住嘅節點重新套用測試 1。
 </p>
 
-""" + table("", ["節點", "額外約束", "LP 最優解", "z", "結果"], [
+""" + table("{{lbl:Node Table|節點表}}", ["節點", "額外約束", "LP 最優解", "z", "結果"], [
     ["LP0", "—", "(1.25, 1.5, 1.75, 0)", "14.25", "喺 x₁ 上分支"],
     ["LP1", "x₁ ≤ 1", "(1, 1.2, 1.8, 0)", "14.2", "未 fathom；喺 x₂ 上分支"],
     ["LP2", "x₁ ≥ 2", "—", "—", "不可行 ⇒ 測試 2"],
@@ -285,7 +285,7 @@ LP5 將 <span class="sym">z<sup>*</sup></span> 設成 13.5 之後，
   分支約束要寫喺連接邊上面。
 </p>
 
-""" + table("", ["節點標籤", "向考官傳達嘅訊息"], [
+""" + table("{{lbl:Node Labels|節點標籤}}", ["節點標籤", "向考官傳達嘅訊息"], [
     ["LP<i>k</i>", "該節點嘅 LP 鬆弛最優解：點同目標值。"],
     ["IP<i>k</i>", "該節點嘅整數規劃結論：現有最佳解，或者被 fathom 嘅原因。"],
     ["邊上標籤", "產生呢個子節點嘅分支約束 — 例如 <span class='sym'>x</span><sub>1</sub> ≤ 3。"],
@@ -299,13 +299,14 @@ LP5 將 <span class="sym">z<sup>*</sup></span> 設成 13.5 之後，
   <a href="assets/pdf/final-2122-solutions.pdf">打開佢</a>，模仿嗰個結構。
 </p>
 
-<div class="rule">2526 考卷實際問咗啲咩</div>
+<div class="rule">2526 考卷實際問咗啲咩（What 2526 Actually Asked）</div>
 
 <div class="grid grid--2">
   <div class="card">
     <p class="card__tag">第 2 題 · 16 分</p>
     <h3>窮舉列舉</h3>
-    <p>三個變數，上界細。先計上界，然後砌一張乾淨嘅列舉表，
+    <p>三個變數，上界細。先計 {{t:exhaustive_enumeration}} 嘅上界，
+      然後砌一張乾淨嘅列舉表，
       有可行性欄，最優嗰行加星。答案：
       <span class="sym">x<sup>*</sup> = (1, 1, 0)</span>，<span class="sym">z<sup>*</sup> = 8</span>。</p>
     <a class="card__link" href="exam-final-2526.html#q2">完整解答</a>
@@ -313,44 +314,45 @@ LP5 將 <span class="sym">z<sup>*</sup></span> 設成 13.5 之後，
   <div class="card">
     <p class="card__tag">作業 1 · 畫圖版</p>
     <h3>作業 1 第 1 題</h3>
-    <p>要求<em>用方格紙同尺手畫</em>出每個 LP 鬆弛，
+    <p>要求<em>用方格紙同尺手畫</em>出每個 {{t:lp_relaxation}}，
       再加埋二維 PIP 同五維 BIP 嘅分支定界樹（後者用電腦 LP 求解器）。</p>
     <a class="card__link" href="assets/pdf/hw-1.pdf">打開作業</a>
   </div>
   <div class="card">
     <p class="card__tag">2122 終期 · 第 1 題 · 26 分</p>
     <h3>純方格紙嗰條題</h3>
-    <p>一個二維 PIP 嘅完整分支定界樹，每個節點（包括不可行嗰啲）
+    <p>一個二維 {{t:pure_integer_programming}} 嘅完整 {{t:branch_and_bound}} 樹，
+      每個節點（包括不可行嗰啲）
       都要一張獨立嘅圖。值 26 分 —— 比過去三年任何一條單題都多。</p>
     <a class="card__link" href="assets/pdf/final-2122-solutions.pdf">打開解答</a>
   </div>
   <div class="card">
     <p class="card__tag">1718 期中 · 第 2 題 · 40 分</p>
     <h3>一棵樹 40 分</h3>
-    <p>同樣格式，問題改成有二維 IP 加一個 ≥ 約束 ——
+    <p>同樣格式，問題改成有二維 {{t:integer_programming}} 加一個 ≥ 約束 ——
       留意下界約束會改變可行域嘅形狀，圖上要畫出箭嘴方向。</p>
     <a class="card__link" href="assets/pdf/midterm-1718.pdf">打開試卷</a>
   </div>
 </div>
 
-<div class="rule">答題順序 — 分支定界題必做嘅 8 步</div>
+<div class="rule">答題順序 — 分支定界題必做嘅 8 步（Eight Steps for a B&B Question）</div>
 
 """ + steps([
-    ("寫出原問題同初始化",
+    ("寫出原問題同初始化（Formulation & Initialization）",
      "<span class=\"sym\">z<sup>*</sup> = −∞</span>。然後做第一次界定同 fathom。"),
-    ("每個新節點先寫束縛",
+    ("每個新節點先寫束縛（Node Constraints）",
      "將父節點嘅束縛同新加嗰條分支約束一齊寫出，唔好淨係寫新嗰條。"),
-    ("解 LP 鬆弛，寫出點同 z 值",
+    ("解 LP 鬆弛，寫出點同 z 值（LP Relaxation）",
      "兩個都要寫。z 值要寫成準確分數或足夠位數。"),
-    ("逐個寫三個測試嘅結果",
+    ("逐個寫三個測試嘅結果（Three Tests）",
      "寫“Test 1: bound 23.33 &gt; z* = 23 ⇒ failed”先有分。"
      "淨係寫個數字唔夠。"),
     ("如果測試 3 通過，更新現有最佳解（Incumbent）",
      "寫明新嘅 <span class=\"sym\">x<sup>*</sup></span> 同 <span class=\"sym\">z<sup>*</sup></span>。"
      "呢個就係 {{t:incumbent}}。"),
-    ("記住重新檢查",
+    ("記住重新檢查（Re-test other Nodes）",
      "現有最佳解一變大，就返去對其他活住嘅節點重新套測試 1。"),
-    ("揀下一個分支變數",
+    ("揀下一個分支變數（Branch Variable）",
      "自然次序下第一個非整數變數。記低你揀咗邊個同點解。"),
     ("最後寫結論",
      "“No subproblems remain, so the optimal solution is x* = (…), z* = …”。"),

@@ -1259,7 +1259,7 @@
           <td class="num">${fmt(r.z, 4)}${isBest ? " ★" : ""}</td></tr>`;
       });
       html += `</tbody></table></div>`;
-      html += `<p class="en__hint">★ = 最優解。<strong>「不可行 (n)」</strong> 括號入面係違反嘅約束編號，
+      html += `<p class="en__hint">★ = 最優解。<strong>“不可行 (n)”</strong> 括號入面係違反嘅約束編號，
         寫答案時要逐條講明點解唔可行。</p>`;
 
       out.innerHTML = html;

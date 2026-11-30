@@ -9,7 +9,7 @@ reset_terms()
 
 BODY = r"""
 <div class="masthead">
-  <p class="masthead__eyebrow">第 5 章 · 多維無約束最優化</p>
+  <p class="masthead__eyebrow">第 3 章 · 非線性規劃 — §3.3 多維無約束最優化</p>
   <h1>下降法</h1>
   <p class="masthead__lede">
     兩個演算法支撑晒成章：最陡下降法，慢但永遠work；牛頓法，快但起點太遠就會崩。
@@ -57,7 +57,7 @@ BODY = r"""
 """) + r"""
 
 <p>
-  一個演算法如果<strong>全域收斂</strong>，意思係：由任意起始點出發，
+  一個演算法如果<strong>全域收斂</strong>（globally convergent），意思係：由任意起始點出發，
   都保證會產生一個收斂到某個 <span class="sym">∇f(x̄) = 0</span> 點嘅序列。
   最陡下降法係全域收斂嘅 —— 佢係所有有效下降法入面最簡單嘅，
   亦係其他方法分析嘅基礎。
@@ -68,11 +68,12 @@ BODY = r"""
   (1 − x<sub>1</sub>)²</span>）：
 </p>
 
-""" + eq("導數", """
+""" + eq("{{lbl:Gradient|導數}}", """
 ∇f(x) = [ −4x<sub>1</sub>(x<sub>2</sub> − x<sub>1</sub>²) + 2(x<sub>1</sub> − 1), &nbsp; 2(x<sub>2</sub> − x<sub>1</sub>²) ]<sup>T</sup>
 """) + r"""
 
-""" + table("", ["k", "x<sup>(k)</sup><sub>1</sub>", "x<sup>(k)</sup><sub>2</sub>", "f(x<sup>(k)</sup>)", "∇f", "α<sup>*</sup><sub>k</sub>"], [
+""" + table("{{lbl:Steepest Descent Iteration Table|最陡下降迭代表}}",
+    ["k", "x<sup>(k)</sup><sub>1</sub>", "x<sup>(k)</sup><sub>2</sub>", "f(x<sup>(k)</sup>)", "∇f", "α<sup>*</sup><sub>k</sub>"], [
     ["0", "0.500000", "−0.250000", "0.500000", "[0, 1]<sup>T</sup>", "0.5000"],
     ["1", "0.500000", "0.250000", "0.250000", "[1, 0]<sup>T</sup>", "0.1894"],
     ["2", "0.689400", "0.250000", "0.147200", "…", "…"],
@@ -86,7 +87,8 @@ BODY = r"""
 <div class="rule">§5.4 — 牛頓法（Newton-Raphson Method）</div>
 
 <p>
-  想法：將 <span class="sym">f</span> 局部近似成佢嘅二階泰勒展開（一個二次函數），
+  想法：將 <span class="sym">f</span> 局部近似成佢嘅二階泰勒展開
+  （{{t:taylor_expansion}}，一個二次函數），
   然後準確咁最小化嗰個二次函數。
 </p>
 
@@ -94,7 +96,7 @@ BODY = r"""
 <span class="sym">q(x) = f(x<sup>(k)</sup>) + ∇f(x<sup>(k)</sup>)<sup>T</sup>(x − x<sup>(k)</sup>) + ½(x − x<sup>(k)</sup>)<sup>T</sup>∇²f(x<sup>(k)</sup>)(x − x<sup>(k)</sup>)</span><br><br>
 <span class="sym">x<sup>(k+1)</sup> = x<sup>(k)</sup> − [∇²f(x<sup>(k)</sup>)]<sup>−1</sup> ∇f(x<sup>(k)</sup>)</span>
 """, """
-<strong>方向公式要寫得 exacte：</strong>
+<strong>方向公式要寫得 exacte：</strong>（Newton Direction）
 <span class="sym">d<sub>N</sub> = −[∇²f]<sup>−1</sup>∇f</span>。
 注意係 <strong>Hessian 反乘梯度</strong>，唔係梯度 —— 呢個就係同最陡下降嘅分別。
 """) + r"""
@@ -107,7 +109,7 @@ BODY = r"""
   如果 <span class="sym">f</span> 係正定二次函數，牛頓法<em>一步</em>就到極小點。
 </p>
 
-""" + eq("演算法（純形）", """
+""" + eq("{{lbl:Algorithm (Pseudocode)|演算法（純形）}}", """
 <b>步驟 0。</b>輸入 <span class="sym">x<sup>(0)</sup></span>；令 <span class="sym">k := 0</span><br><br>
 <b>步驟 1。</b>重複至 <span class="sym">‖∇f(x<sup>(k)</sup>)‖ ≤ ε</span>：<br>
 &nbsp;&nbsp;(a) 如果 <span class="sym">∇²f(x<sup>(k)</sup>)</span> <strong>唔係</strong>正定 → <strong>停止</strong>（見 §5.5.2）<br>
@@ -133,7 +135,8 @@ BODY = r"""
   二次收斂：
 </p>
 
-""" + table("", ["k", "x<sup>(k)</sup><sub>1</sub>", "x<sup>(k)</sup><sub>2</sub>", "f(x<sup>(k)</sup>)", "‖∇f(x<sup>(k)</sup>)‖"], [
+""" + table("{{lbl:Newton Iteration Table|牛頓法迭代表}}",
+    ["k", "x<sup>(k)</sup><sub>1</sub>", "x<sup>(k)</sup><sub>2</sub>", "f(x<sup>(k)</sup>)", "‖∇f(x<sup>(k)</sup>)‖"], [
     ["0", "2.00000000", "2.00000000", "5.0", "18.4"],
     ["1", "1.80000000", "3.20000000", "6.4e−1", "1.9"],
     ["2", "1.05925926", "0.57333333", "3.0e−1", "2.7"],
@@ -178,7 +181,7 @@ BODY = r"""
 <span class="sym">β<sub>k</sub> = 0</span> 就變成純牛頓法。
 """) + r"""
 
-""" + eq("演算法", """
+""" + eq("{{lbl:Algorithm|演算法}}", """
 <b>步驟 0。</b>輸入 <span class="sym">x<sup>(0)</sup></span>；令 <span class="sym">k := 0</span><br><br>
 <b>步驟 1。</b>重複至 <span class="sym">‖∇f(x<sup>(k)</sup>)‖ ≤ ε</span>：<br>
 &nbsp;&nbsp;(a) 如果 <span class="sym">∇²f(x<sup>(k)</sup>)</span> 正定 → <span class="sym">β<sub>k</sub> := 0</span><br>
@@ -204,7 +207,7 @@ BODY = r"""
   <strong>原型</strong>（Example 5.7）。由 <span class="sym">x<sup>(0)</sup> = [−2, 5]<sup>T</sup></span> 開始：
 </p>
 
-""" + eq("一次迭代，完整過程", """
+""" + eq("{{lbl:One Iteration, Full Detail|一次迭代，完整過程}}", """
 ∇²f(x<sup>(0)</sup>) = [[30, 8],[8, 2]] &nbsp;&nbsp;·&nbsp;&nbsp; 首領主子式 30 同 −4 ⇒ <strong>唔係正定</strong><br><br>
 取 <span class="sym">β<sub>0</sub> = 1</span>：<br>
 ∇²f(x<sup>(0)</sup>) + β<sub>0</sub>I = [[31, 8],[8, 3]] &nbsp;&nbsp;·&nbsp;&nbsp; 主子式 31 同 29 ⇒ <strong>正定</strong><br><br>
@@ -213,7 +216,8 @@ BODY = r"""
 <span class="sym">x<sup>(1)</sup> = [−1.65517241, 3.41379310]<sup>T</sup></span>
 """, "Example 5.7") + r"""
 
-""" + table("", ["k", "x<sup>(k)</sup><sub>1</sub>", "x<sup>(k)</sup><sub>2</sub>", "f", "‖∇f‖", "β<sub>k</sub>", "α<sup>*</sup><sub>k</sub>"], [
+""" + table("{{lbl:Modified Hessian Iteration Table|修正 Hessian 迭代表}}",
+    ["k", "x<sup>(k)</sup><sub>1</sub>", "x<sup>(k)</sup><sub>2</sub>", "f", "‖∇f‖", "β<sub>k</sub>", "α<sup>*</sup><sub>k</sub>"], [
     ["0", "−2.00000000", "5.00000000", "10.0", "2.8", "1", "1"],
     ["1", "−1.65517241", "3.41379310", "7.5", "1.6", "1", "1"],
     ["2", "−1.15279866", "1.85564127", "4.9", "2.2", "1", "1"],
@@ -226,7 +230,7 @@ BODY = r"""
     ["9", "1.00000000", "1.00000000", "2.8e−27", "9.3e−14", "—", "—"],
 ], aligns=["c", "r", "r", "r", "r", "c", "c"]) + r"""
 
-<div class="rule">答題流程 — “做一次牛頓迭代”嗰種題</div>
+<div class="rule">答題流程 — “做一次牛頓迭代”嗰種題（One Newton Iteration）</div>
 
 """ + steps([
     ("第一步：計 f、∇f、∇²f",
@@ -272,9 +276,9 @@ BODY = r"""
 
 <div class="rule">最陡下降 vs 牛頓 — 一定要分清楚（Steepest Descent vs Newton）</div>
 
-""" + table("", ["", "最陡下降", "牛頓法"], [
-    ["方向", "<span class='sym'>d = −∇f(x)</span>", "<span class='sym'>d = −[∇²f(x)]<sup>−1</sup>∇f(x)</span>"],
-    ["要計啲咩", "只有梯度", "梯度 <em>加</em> Hessian"],
+""" + table("{{lbl:Steepest Descent vs Newton|最陡下降 vs 牛頓}}", ["", "最陡下降", "牛頓法"], [
+    ["方向（Direction）", "<span class='sym'>d = −∇f(x)</span>", "<span class='sym'>d = −[∇²f(x)]<sup>−1</sup>∇f(x)</span>"],
+    ["要計啲咩", "只有梯度（Gradient）", "梯度 <em>加</em> Hessian"],
     ["收斂", "慢（之字形）", "快（二次）"],
     ["會唔會崩", "唔會", "會（Hessian 唔正定或者步長太大）"],
     ["保證", "全域收斂", "起點夠近先保證"],
@@ -282,7 +286,7 @@ BODY = r"""
 
 <div class="rule">呢一章點樣出現喺考試</div>
 
-""" + table("", ["試卷", "題目", "內容"], [
+""" + table("{{lbl:Appearances in Past Papers|呢一章點樣出現喺考試}}", ["試卷", "題目", "內容"], [
     ["<strong>2526 終期</strong>", "第 4 題 · 34 分",
      "四個部分：梯度同 Hessian；最陡下降配黃金分割線搜索；一次牛頓迭代（檢查 Hessian、檢查步長、搵 α）；修正 Hessian。"],
     ["2122 終期", "第 3 題 · 37 分",

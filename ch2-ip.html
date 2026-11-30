@@ -24,14 +24,14 @@
 <a href="exam-day.html">考試日須知<span class="n">須知</span></a>
 <a href="exam-final-2526.html">2526 終期試逐題解<span class="n">5 題</span></a>
 <a href="past-papers.html">歷屆試卷<span class="n">3 份</span></a>
-<div class="rail__group">第一部 — 整數規劃</div>
-<a href="ch2-ip.html" aria-current="page">第2章 建模<span class="n">建模</span></a>
-<a href="ch3-bnb.html">第2章 列舉與分支定界<span class="n">B&B</span></a>
-<div class="rail__group">第二部 — 非線性規劃</div>
-<a href="ch0-background.html">第3章 數學基礎<span class="n">基礎</span></a>
-<a href="ch4-nlp-1d.html">第4章 一維無約束<span class="n">線搜索</span></a>
-<a href="ch5-nlp-nd.html">第5章 多維無約束<span class="n">下降法</span></a>
-<a href="ch6-constrained.html">第6章 約束最優化<span class="n">KKT</span></a>
+<div class="rail__group">講義第 2 章 — 整數規劃</div>
+<a href="ch2-ip.html" aria-current="page">§2 建模<span class="n">建模</span></a>
+<a href="ch3-bnb.html">§2 列舉與分支定界<span class="n">B&B</span></a>
+<div class="rail__group">講義第 3 章 — 非線性規劃</div>
+<a href="ch0-background.html">§3.1 數學基礎<span class="n">基礎</span></a>
+<a href="ch4-nlp-1d.html">§3.2 一維無約束<span class="n">線搜索</span></a>
+<a href="ch5-nlp-nd.html">§3.3 多維無約束<span class="n">下降法</span></a>
+<a href="ch6-constrained.html">§3.4–3.5 約束最優化<span class="n">KKT</span></a>
 <div class="rail__group">參考</div>
 <a href="formulas.html">公式速查表<span class="n">必背</span></a>
 <a href="glossary.html">術語對照表<span class="n">EN＋中</span></a>
@@ -53,7 +53,7 @@
     <main class="page">
 
 <div class="masthead">
-  <p class="masthead__eyebrow">第 2 章 · 整數規劃 — 建模</p>
+  <p class="masthead__eyebrow">第 2 章 · 整數規劃 — 建模<span class="masthead__eyebrow__en">Chapter 2 · Integer Programming — Modelling</span></p>
   <h1>整數規劃 — 建模</h1>
   <p class="masthead__lede">
     將一個故事變成一個模型，係一件有固定次序嘅機械工作。次序學一次，分數就自然跟住嚟。
@@ -76,7 +76,7 @@
       big-M constant, if any”——一個數字冇工作，零分。要寫
       <span class="sym">M<sub>1</sub></span> = min{480/8, 320/5, 150/3} = 50。</li>
     <li><strong>模型必須保持線性。</strong> 變數乘變數係唔准嘅 ——
-      正正係二元變數同 big-M 存在嘅理由。</li>
+      正正係二元變數同 <span class="term"><span class="term__en">Big-M Constant</span><span class="term__zh">大 M 常數</span></span> 存在嘅理由。</li>
   </ul>
 </div>
 
@@ -135,7 +135,8 @@
 <div class="subhead"><span class="subhead__n">2.1</span><h2>二元選擇 — 一切嘅基礎</h2></div>
 
 <p>
-  只要一個決策係“是”或“否”，就引入一個二元變數：
+  只要一個決策係“是”或“否”，就引入一個
+  <span class="term"><span class="term__en">Indicator Variable</span><span class="term__zh">二元變數</span></span>（Indicator Variable，二元變數）：
 </p>
 
 <div class="formula"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Binary Indicator Variable</span><span class="termlbl__zh">二元變數</span></span></span><div class="formula__body">
@@ -150,7 +151,7 @@
 
 <div class="subhead"><span class="subhead__n">2.2</span><h2>變數之間嘅關係</h2></div>
 
-<div class="tbl-wrap"><table class=""><thead><tr><th class="">要求</th><th class="">約束</th></tr></thead><tbody><tr><td class="">組入面最少有 <em>K</em> 個係“是”</td><td class=""><span class='sym'>Σ<sub>j=1</sub><sup>N</sup> y<sub>j</sub> ≥ K</span></td></tr><tr><td class="">組入面<em>剛好</em> <em>K</em> 個係“是”</td><td class=""><span class='sym'>Σ<sub>j=1</sub><sup>N</sup> y<sub>j</sub> = K</span></td></tr><tr><td class="">組入面最多 <em>K</em> 個可以係“是”</td><td class=""><span class='sym'>Σ<sub>j=1</sub><sup>N</sup> y<sub>j</sub> ≤ K</span></td></tr><tr><td class=""><span class='sym'>y</span><sub>2</sub> 只可以喺 <span class='sym'>y</span><sub>1</sub> 為“是”時出現</td><td class=""><span class='sym'>y</span><sub>2</sub> ≤ <span class='sym'>y</span><sub>1</sub></td></tr><tr><td class=""><span class='sym'>y</span><sub>1</sub> 為“是”就一定要 <span class='sym'>y</span><sub>2</sub></td><td class=""><span class='sym'>y</span><sub>1</sub> ≤ <span class='sym'>y</span><sub>2</sub></td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><caption><span class="termlbl"><span class="termlbl__en">Relations Between Variables</span><span class="termlbl__zh">變數之間嘅關係</span></span></caption><thead><tr><th class="">要求</th><th class="">約束</th></tr></thead><tbody><tr><td class="">組入面最少有 <em>K</em> 個係“是”</td><td class=""><span class='sym'>Σ<sub>j=1</sub><sup>N</sup> y<sub>j</sub> ≥ K</span></td></tr><tr><td class="">組入面<em>剛好</em> <em>K</em> 個係“是”</td><td class=""><span class='sym'>Σ<sub>j=1</sub><sup>N</sup> y<sub>j</sub> = K</span></td></tr><tr><td class="">組入面最多 <em>K</em> 個可以係“是”</td><td class=""><span class='sym'>Σ<sub>j=1</sub><sup>N</sup> y<sub>j</sub> ≤ K</span></td></tr><tr><td class=""><span class='sym'>y</span><sub>2</sub> 只可以喺 <span class='sym'>y</span><sub>1</sub> 為“是”時出現</td><td class=""><span class='sym'>y</span><sub>2</sub> ≤ <span class='sym'>y</span><sub>1</sub></td></tr><tr><td class=""><span class='sym'>y</span><sub>1</sub> 為“是”就一定要 <span class='sym'>y</span><sub>2</sub></td><td class=""><span class='sym'>y</span><sub>1</sub> ≤ <span class='sym'>y</span><sub>2</sub></td></tr></tbody></table></div>
 
 <p>
   <strong>做過嘅例子 — 帶地點依賴嘅資本預算</strong>（Example 2.12）。
@@ -158,7 +159,7 @@
   而倉庫只可以起喺有廠嘅地點。
 </p>
 
-<div class="eq"><span class="eq__tag">Example 2.12</span><span class="eq__lbl">模型</span>
+<div class="eq"><span class="eq__tag">Example 2.12</span><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Model</span><span class="termlbl__zh">模型</span></span></span>
 Max z = 9y<sub>1</sub> + 5y<sub>2</sub> + 6y<sub>3</sub> + 4y<sub>4</sub><br>
 s.t. &nbsp; 6y<sub>1</sub> + 3y<sub>2</sub> + 5y<sub>3</sub> + 2y<sub>4</sub> ≤ 10 &nbsp;<span style="color:var(--ink-ghost)">(資本)</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; y<sub>1</sub> + y<sub>2</sub> ≥ 1 &nbsp;<span style="color:var(--ink-ghost)">(最少一間廠)</span><br>
@@ -171,7 +172,8 @@ s.t. &nbsp; 6y<sub>1</sub> + 3y<sub>2</sub> + 5y<sub>3</sub> + 2y<sub>4</sub> �
 <div class="subhead"><span class="subhead__n">2.3</span><h2>一個函數有 k 個可能取值 — Discrete Value Selection</h2></div>
 
 <p>
-  當一個數量可以取幾個離散值其中之一，就每個值配一個二元變數，加一個選擇約束。
+  當一個數量可以取幾個離散值其中之一，就每個值配一個二元變數，
+  加一個選擇約束（Disjunctive / Selection Constraint）。
 </p>
 
 <div class="formula"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Standard Form</span><span class="termlbl__zh">標準式（Discrete Value Selection）</span></span></span><div class="formula__body">
@@ -190,7 +192,7 @@ s.t. &nbsp; 6y<sub>1</sub> + 3y<sub>2</sub> + 5y<sub>3</sub> + 2y<sub>4</sub> �
 <div class="subhead"><span class="subhead__n">2.4</span><h2>固定成本問題</h2></div>
 
 <p>
-  固定成本問題嘅目標函數係咁嘅樣：只要生產過就有收益
+  固定成本問題嘅目標函數係咁嘅樣（Fixed-Charge Problem）：只要生產過就有收益
   <span class="sym">cx</span>，但一開始生產就要付一筆設定費
   <span class="sym">k</span>。
 </p>
@@ -212,7 +214,7 @@ s.t. （同原本嘅線性約束一樣）<br>
   生產恤衫、短褲同長褲，每種都要租機器，每週租金固定。
 </p>
 
-<div class="eq"><span class="eq__tag">Example 2.14</span><span class="eq__lbl">模型</span>
+<div class="eq"><span class="eq__tag">Example 2.14</span><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Model</span><span class="termlbl__zh">模型</span></span></span>
 Max z = 6x<sub>1</sub> + 4x<sub>2</sub> + 7x<sub>3</sub> − 200y<sub>1</sub> − 150y<sub>2</sub> − 160y<sub>3</sub><br>
 s.t. &nbsp; 3x<sub>1</sub> + 2x<sub>2</sub> + 6x<sub>3</sub> ≤ 150 &nbsp;<span style="color:var(--ink-ghost)">(人工)</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4x<sub>1</sub> + 3x<sub>2</sub> + 4x<sub>3</sub> ≤ 120 &nbsp;<span style="color:var(--ink-ghost)">(布料)</span><br>
@@ -225,7 +227,7 @@ s.t. &nbsp; 3x<sub>1</sub> + 2x<sub>2</sub> + 6x<sub>3</sub> ≤ 150 &nbsp;<span
 
 <p><strong>big-M 嘅計法。</strong>每個都係喺所有含該變數嘅約束之中，取最細嗰個：</p>
 
-<div class="tbl-wrap"><table class=""><thead><tr><th class="">變數</th><th class="">包含佢嘅約束</th><th class="">上界</th><th class="num">M</th></tr></thead><tbody><tr><td class=""><span class='sym'>x</span><sub>1</sub>（恤衫）</td><td class="">3x<sub>1</sub> ≤ 150; 4x<sub>1</sub> ≤ 120</td><td class="">min{150/3, 120/4} = min{50, 30}</td><td class="num"><strong>30</strong></td></tr><tr><td class=""><span class='sym'>x</span><sub>2</sub>（短褲）</td><td class="">3x<sub>2</sub> ≤ 150; 4x<sub>2</sub> ≤ 120</td><td class="">min{150/2, 120/3} = min{75, 40}</td><td class="num"><strong>40</strong></td></tr><tr><td class=""><span class='sym'>x</span><sub>3</sub>（長褲）</td><td class="">6x<sub>3</sub> ≤ 150; 4x<sub>3</sub> ≤ 120</td><td class="">min{150/6, 120/4} = min{25, 30}</td><td class="num"><strong>25</strong></td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><caption><span class="termlbl"><span class="termlbl__en">Computing M</span><span class="termlbl__zh">計 big-M</span></span></caption><thead><tr><th class="">變數</th><th class="">包含佢嘅約束</th><th class="">上界</th><th class="num">M</th></tr></thead><tbody><tr><td class=""><span class='sym'>x</span><sub>1</sub>（恤衫）</td><td class="">3x<sub>1</sub> ≤ 150; 4x<sub>1</sub> ≤ 120</td><td class="">min{150/3, 120/4} = min{50, 30}</td><td class="num"><strong>30</strong></td></tr><tr><td class=""><span class='sym'>x</span><sub>2</sub>（短褲）</td><td class="">3x<sub>2</sub> ≤ 150; 4x<sub>2</sub> ≤ 120</td><td class="">min{150/2, 120/3} = min{75, 40}</td><td class="num"><strong>40</strong></td></tr><tr><td class=""><span class='sym'>x</span><sub>3</sub>（長褲）</td><td class="">6x<sub>3</sub> ≤ 150; 4x<sub>3</sub> ≤ 120</td><td class="">min{150/6, 120/4} = min{25, 30}</td><td class="num"><strong>25</strong></td></tr></tbody></table></div>
 
 <aside class="trap"><p class="trap__lbl">易錯點</p>
 <p style="margin:0">
@@ -239,7 +241,8 @@ s.t. &nbsp; 3x<sub>1</sub> + 2x<sub>2</sub> + 6x<sub>3</sub> ≤ 150 &nbsp;<span
 <div class="subhead"><span class="subhead__n">2.5</span><h2>Either-or Constraint（互斥約束）</h2></div>
 
 <p>
-  當兩條約束之中<strong>至少有一條</strong>必須成立（另一條可以成立，但唔一定）：
+  當兩條約束之中<strong>至少有一條</strong>必須成立（另一條可以成立，但唔一定）——
+  呢個就係 <span class="term term--zh"><span class="term__zh">互斥約束</span></span>：
 </p>
 
 <div class="formula"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Standard Form</span><span class="termlbl__zh">標準式（Either-or）</span></span></span><div class="formula__body">
@@ -258,7 +261,8 @@ s.t. &nbsp; 3x<sub>1</sub> + 2x<sub>2</sub> + 6x<sub>3</sub> ≤ 150 &nbsp;<span
 <div class="subhead"><span class="subhead__n">2.6</span><h2>用於經濟數量嘅 Either-or</h2></div>
 
 <p>
-  一個常見特例：某件產品要麼完全唔生產，要麼就生產一個有經濟意義嘅數量。
+  一個常見特例：某件產品要麼完全唔生產，要麼就生產一個有經濟意義嘅數量
+  （Economic Quantity）。
 </p>
 
 <div class="formula"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Standard Form</span><span class="termlbl__zh">標準式（Economic Quantity）</span></span></span><div class="formula__body">
@@ -277,7 +281,7 @@ s.t. &nbsp; 3x<sub>1</sub> + 2x<sub>2</sub> + 6x<sub>3</sub> ≤ 150 &nbsp;<span
   每件產品最少要 1000 件先有經濟效益。
 </p>
 
-<div class="eq"><span class="eq__tag">Example 2.15</span><span class="eq__lbl">模型</span>
+<div class="eq"><span class="eq__tag">Example 2.15</span><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Model</span><span class="termlbl__zh">模型</span></span></span>
 Max z = 2x<sub>1</sub> + 3x<sub>2</sub> + 4x<sub>3</sub><br>
 s.t. &nbsp; 2x<sub>1</sub> + 5x<sub>2</sub> + 8x<sub>3</sub> ≤ 6000 &nbsp;<span style="color:var(--ink-ghost)">(鋼)</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 30x<sub>1</sub> + 25x<sub>2</sub> + 40x<sub>3</sub> ≤ 60000 &nbsp;<span style="color:var(--ink-ghost)">(人工)</span><br>
@@ -287,7 +291,7 @@ s.t. &nbsp; 2x<sub>1</sub> + 5x<sub>2</sub> + 8x<sub>3</sub> ≤ 6000 &nbsp;<spa
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x<sub>j</sub> ≥ 0, integer; &nbsp; y<sub>j</sub> binary
 </div>
 
-<div class="tbl-wrap"><table class=""><thead><tr><th class="">變數</th><th class="">緊約束</th><th class="">M</th></tr></thead><tbody><tr><td class=""><span class='sym'>x</span><sub>1</sub></td><td class="">2x<sub>1</sub> ≤ 6000; 30x<sub>1</sub> ≤ 60000</td><td class="">min{6000/2, 60000/30} = <strong>2000</strong></td></tr><tr><td class=""><span class='sym'>x</span><sub>2</sub></td><td class="">5x<sub>2</sub> ≤ 6000; 25x<sub>2</sub> ≤ 60000</td><td class="">min{6000/5, 60000/25} = <strong>1200</strong></td></tr><tr><td class=""><span class='sym'>x</span><sub>3</sub></td><td class="">8x<sub>3</sub> ≤ 6000; 40x<sub>3</sub> ≤ 60000</td><td class="">min{6000/8, 60000/40} = <strong>1000</strong></td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><caption><span class="termlbl"><span class="termlbl__en">Computing M</span><span class="termlbl__zh">計 big-M</span></span></caption><thead><tr><th class="">變數</th><th class="">緊約束</th><th class="">M</th></tr></thead><tbody><tr><td class=""><span class='sym'>x</span><sub>1</sub></td><td class="">2x<sub>1</sub> ≤ 6000; 30x<sub>1</sub> ≤ 60000</td><td class="">min{6000/2, 60000/30} = <strong>2000</strong></td></tr><tr><td class=""><span class='sym'>x</span><sub>2</sub></td><td class="">5x<sub>2</sub> ≤ 6000; 25x<sub>2</sub> ≤ 60000</td><td class="">min{6000/5, 60000/25} = <strong>1200</strong></td></tr><tr><td class=""><span class='sym'>x</span><sub>3</sub></td><td class="">8x<sub>3</sub> ≤ 6000; 40x<sub>3</sub> ≤ 60000</td><td class="">min{6000/8, 60000/40} = <strong>1000</strong></td></tr></tbody></table></div>
 
 <div class="subhead"><span class="subhead__n">2.7</span><h2>N 選 K 個 — k-out-of-N Constraint</h2></div>
 
@@ -326,7 +330,7 @@ s.t. &nbsp; 2x<sub>1</sub> + 5x<sub>2</sub> + 8x<sub>3</sub> ≤ 6000 &nbsp;<spa
   如果揀咗項目 1，就唔可以再揀其他項目。M = 4：
 </p>
 
-<div class="eq"><span class="eq__tag">Example 2.16</span><span class="eq__lbl">模型</span>
+<div class="eq"><span class="eq__tag">Example 2.16</span><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Model</span><span class="termlbl__zh">模型</span></span></span>
 y<sub>2</sub> + y<sub>3</sub> + y<sub>4</sub> + y<sub>5</sub> ≤ M y<sub>6</sub><br>
 y<sub>1</sub> ≤ M(1 − y<sub>6</sub>)<br>
 y<sub>6</sub> binary
@@ -335,7 +339,8 @@ y<sub>6</sub> binary
 <div class="subhead"><span class="subhead__n">2.9</span><h2>一般整數變數嘅二元表示 — Binary Representation</h2></div>
 
 <p>
-  任何有界整數變數都可以用二進制寫，咁就將 PIP 變成 BIP。
+  任何有界整數變數都可以用二進制寫，咁就將
+  <span class="term"><span class="term__en">Pure Integer Programming (PIP)</span><span class="term__zh">純整數規劃</span></span> 變成 <span class="term"><span class="term__en">Binary Integer Programming (BIP)</span><span class="term__zh">二元整數規劃</span></span>。
   呢招間中有用，但會令變數數目膨脹 —— 只喺題目要求時先用。
 </p>
 
@@ -358,7 +363,7 @@ y<sub>6</sub> binary
 <li><h4>寫目標函數</h4>全部收益減全部成本。如果有“或者”嘅成分，就要加入大 M 成本或者成個目標函數分段處理。</li>
 <li><h4>逐條抄寫資源約束</h4>每條資源一行，右邊寫可用量。唔好漏。</li>
 <li><h4>處理邏輯條件</h4>對住上表逐個對：either-or → 加 y 同大 M；if-then → 用 <span class="sym">x ≤ My</span>；k-out-of-N → 加 <span class="sym">Σy ≤ k</span>。</li>
-<li><h4>計 big-M，逐個寫工作</h4>對每個變數，取所有含佢嘅約束嘅最小比值；呢個就係 <span class="term"><span class="term__en">Big-M Constant</span><span class="term__zh">大 M 常數</span></span> 嘅正確定義。</li>
+<li><h4>計 big-M，逐個寫工作</h4>對每個變數，取所有含佢嘅約束嘅最小比值；呢個就係 <span class="term term--zh"><span class="term__zh">大 M 常數</span></span> 嘅正確定義。</li>
 <li><h4>檢查：模型線性嗎？變數都定義咗嗎？</h4>如果見到 <span class="sym">x<sub>i</sub>x<sub>j</sub></span>，就代表你寫錯咗，要用二元變數改寫。</li>
 </ol>
 
@@ -417,7 +422,7 @@ y<sub>6</sub> binary
   </p>
 </div>
 
-<nav class="pagenav"><a class="prev" href="exam-final-2526.html"><small>← 上一頁</small><strong>2526 逐題解</strong></a><a class="next" href="ch3-bnb.html"><small>下一頁 →</small><strong>列舉與 B&B</strong></a></nav>
+<nav class="pagenav"><a class="prev" href="exam-final-2526.html"><small>← 上一頁</small><strong>2526 逐題解</strong></a><a class="next" href="ch3-bnb.html"><small>下一頁 →</small><strong>第 2 章 B&B</strong></a></nav>
     </main>
 
     <footer class="foot">

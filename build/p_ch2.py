@@ -33,7 +33,7 @@ BODY = r"""
       big-M constant, if any”——一個數字冇工作，零分。要寫
       <span class="sym">M<sub>1</sub></span> = min{480/8, 320/5, 150/3} = 50。</li>
     <li><strong>模型必須保持線性。</strong> 變數乘變數係唔准嘅 ——
-      正正係二元變數同 big-M 存在嘅理由。</li>
+      正正係二元變數同 {{t:big_m_constant}} 存在嘅理由。</li>
   </ul>
 </div>
 
@@ -92,7 +92,8 @@ BODY = r"""
 """ + subhead("2.1", "二元選擇 — 一切嘅基礎") + r"""
 
 <p>
-  只要一個決策係“是”或“否”，就引入一個二元變數：
+  只要一個決策係“是”或“否”，就引入一個
+  {{t:indicator_variable}}（Indicator Variable，二元變數）：
 </p>
 
 """ + formula("{{lbl:Binary Indicator Variable|二元變數}}", """
@@ -107,7 +108,7 @@ BODY = r"""
 
 """ + subhead("2.2", "變數之間嘅關係") + r"""
 
-""" + table("", ["要求", "約束"], [
+""" + table("{{lbl:Relations Between Variables|變數之間嘅關係}}", ["要求", "約束"], [
     ["組入面最少有 <em>K</em> 個係“是”", "<span class='sym'>Σ<sub>j=1</sub><sup>N</sup> y<sub>j</sub> ≥ K</span>"],
     ["組入面<em>剛好</em> <em>K</em> 個係“是”", "<span class='sym'>Σ<sub>j=1</sub><sup>N</sup> y<sub>j</sub> = K</span>"],
     ["組入面最多 <em>K</em> 個可以係“是”", "<span class='sym'>Σ<sub>j=1</sub><sup>N</sup> y<sub>j</sub> ≤ K</span>"],
@@ -123,7 +124,7 @@ BODY = r"""
   而倉庫只可以起喺有廠嘅地點。
 </p>
 
-""" + eq("模型", """
+""" + eq("{{lbl:Model|模型}}", """
 Max z = 9y<sub>1</sub> + 5y<sub>2</sub> + 6y<sub>3</sub> + 4y<sub>4</sub><br>
 s.t. &nbsp; 6y<sub>1</sub> + 3y<sub>2</sub> + 5y<sub>3</sub> + 2y<sub>4</sub> ≤ 10 &nbsp;<span style="color:var(--ink-ghost)">(資本)</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; y<sub>1</sub> + y<sub>2</sub> ≥ 1 &nbsp;<span style="color:var(--ink-ghost)">(最少一間廠)</span><br>
@@ -136,7 +137,8 @@ s.t. &nbsp; 6y<sub>1</sub> + 3y<sub>2</sub> + 5y<sub>3</sub> + 2y<sub>4</sub> �
 """ + subhead("2.3", "一個函數有 k 個可能取值 — Discrete Value Selection") + r"""
 
 <p>
-  當一個數量可以取幾個離散值其中之一，就每個值配一個二元變數，加一個選擇約束。
+  當一個數量可以取幾個離散值其中之一，就每個值配一個二元變數，
+  加一個選擇約束（Disjunctive / Selection Constraint）。
 </p>
 
 """ + formula("{{lbl:Standard Form|標準式（Discrete Value Selection）}}", """
@@ -155,7 +157,7 @@ s.t. &nbsp; 6y<sub>1</sub> + 3y<sub>2</sub> + 5y<sub>3</sub> + 2y<sub>4</sub> �
 """ + subhead("2.4", "固定成本問題") + r"""
 
 <p>
-  固定成本問題嘅目標函數係咁嘅樣：只要生產過就有收益
+  固定成本問題嘅目標函數係咁嘅樣（Fixed-Charge Problem）：只要生產過就有收益
   <span class="sym">cx</span>，但一開始生產就要付一筆設定費
   <span class="sym">k</span>。
 </p>
@@ -177,7 +179,7 @@ s.t. （同原本嘅線性約束一樣）<br>
   生產恤衫、短褲同長褲，每種都要租機器，每週租金固定。
 </p>
 
-""" + eq("模型", """
+""" + eq("{{lbl:Model|模型}}", """
 Max z = 6x<sub>1</sub> + 4x<sub>2</sub> + 7x<sub>3</sub> − 200y<sub>1</sub> − 150y<sub>2</sub> − 160y<sub>3</sub><br>
 s.t. &nbsp; 3x<sub>1</sub> + 2x<sub>2</sub> + 6x<sub>3</sub> ≤ 150 &nbsp;<span style="color:var(--ink-ghost)">(人工)</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4x<sub>1</sub> + 3x<sub>2</sub> + 4x<sub>3</sub> ≤ 120 &nbsp;<span style="color:var(--ink-ghost)">(布料)</span><br>
@@ -190,7 +192,7 @@ s.t. &nbsp; 3x<sub>1</sub> + 2x<sub>2</sub> + 6x<sub>3</sub> ≤ 150 &nbsp;<span
 
 <p><strong>big-M 嘅計法。</strong>每個都係喺所有含該變數嘅約束之中，取最細嗰個：</p>
 
-""" + table("", ["變數", "包含佢嘅約束", "上界", "M"], [
+""" + table("{{lbl:Computing M|計 big-M}}", ["變數", "包含佢嘅約束", "上界", "M"], [
     ["<span class='sym'>x</span><sub>1</sub>（恤衫）", "3x<sub>1</sub> ≤ 150; 4x<sub>1</sub> ≤ 120",
      "min{150/3, 120/4} = min{50, 30}", "<strong>30</strong>"],
     ["<span class='sym'>x</span><sub>2</sub>（短褲）", "3x<sub>2</sub> ≤ 150; 4x<sub>2</sub> ≤ 120",
@@ -211,7 +213,8 @@ s.t. &nbsp; 3x<sub>1</sub> + 2x<sub>2</sub> + 6x<sub>3</sub> ≤ 150 &nbsp;<span
 """ + subhead("2.5", "Either-or Constraint（互斥約束）") + r"""
 
 <p>
-  當兩條約束之中<strong>至少有一條</strong>必須成立（另一條可以成立，但唔一定）：
+  當兩條約束之中<strong>至少有一條</strong>必須成立（另一條可以成立，但唔一定）——
+  呢個就係 {{t:either_or_constraint}}：
 </p>
 
 """ + formula("{{lbl:Standard Form|標準式（Either-or）}}", """
@@ -230,7 +233,8 @@ s.t. &nbsp; 3x<sub>1</sub> + 2x<sub>2</sub> + 6x<sub>3</sub> ≤ 150 &nbsp;<span
 """ + subhead("2.6", "用於經濟數量嘅 Either-or") + r"""
 
 <p>
-  一個常見特例：某件產品要麼完全唔生產，要麼就生產一個有經濟意義嘅數量。
+  一個常見特例：某件產品要麼完全唔生產，要麼就生產一個有經濟意義嘅數量
+  （Economic Quantity）。
 </p>
 
 """ + formula("{{lbl:Standard Form|標準式（Economic Quantity）}}", """
@@ -249,7 +253,7 @@ s.t. &nbsp; 3x<sub>1</sub> + 2x<sub>2</sub> + 6x<sub>3</sub> ≤ 150 &nbsp;<span
   每件產品最少要 1000 件先有經濟效益。
 </p>
 
-""" + eq("模型", """
+""" + eq("{{lbl:Model|模型}}", """
 Max z = 2x<sub>1</sub> + 3x<sub>2</sub> + 4x<sub>3</sub><br>
 s.t. &nbsp; 2x<sub>1</sub> + 5x<sub>2</sub> + 8x<sub>3</sub> ≤ 6000 &nbsp;<span style="color:var(--ink-ghost)">(鋼)</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 30x<sub>1</sub> + 25x<sub>2</sub> + 40x<sub>3</sub> ≤ 60000 &nbsp;<span style="color:var(--ink-ghost)">(人工)</span><br>
@@ -259,7 +263,7 @@ s.t. &nbsp; 2x<sub>1</sub> + 5x<sub>2</sub> + 8x<sub>3</sub> ≤ 6000 &nbsp;<spa
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x<sub>j</sub> ≥ 0, integer; &nbsp; y<sub>j</sub> binary
 """, "Example 2.15") + r"""
 
-""" + table("", ["變數", "緊約束", "M"], [
+""" + table("{{lbl:Computing M|計 big-M}}", ["變數", "緊約束", "M"], [
     ["<span class='sym'>x</span><sub>1</sub>", "2x<sub>1</sub> ≤ 6000; 30x<sub>1</sub> ≤ 60000",
      "min{6000/2, 60000/30} = <strong>2000</strong>"],
     ["<span class='sym'>x</span><sub>2</sub>", "5x<sub>2</sub> ≤ 6000; 25x<sub>2</sub> ≤ 60000",
@@ -305,7 +309,7 @@ s.t. &nbsp; 2x<sub>1</sub> + 5x<sub>2</sub> + 8x<sub>3</sub> ≤ 6000 &nbsp;<spa
   如果揀咗項目 1，就唔可以再揀其他項目。M = 4：
 </p>
 
-""" + eq("模型", """
+""" + eq("{{lbl:Model|模型}}", """
 y<sub>2</sub> + y<sub>3</sub> + y<sub>4</sub> + y<sub>5</sub> ≤ M y<sub>6</sub><br>
 y<sub>1</sub> ≤ M(1 − y<sub>6</sub>)<br>
 y<sub>6</sub> binary
@@ -314,7 +318,8 @@ y<sub>6</sub> binary
 """ + subhead("2.9", "一般整數變數嘅二元表示 — Binary Representation") + r"""
 
 <p>
-  任何有界整數變數都可以用二進制寫，咁就將 PIP 變成 BIP。
+  任何有界整數變數都可以用二進制寫，咁就將
+  {{t:pure_integer_programming}} 變成 {{t:binary_integer_programming}}。
   呢招間中有用，但會令變數數目膨脹 —— 只喺題目要求時先用。
 </p>
 

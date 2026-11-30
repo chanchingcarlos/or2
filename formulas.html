@@ -24,14 +24,14 @@
 <a href="exam-day.html">考試日須知<span class="n">須知</span></a>
 <a href="exam-final-2526.html">2526 終期試逐題解<span class="n">5 題</span></a>
 <a href="past-papers.html">歷屆試卷<span class="n">3 份</span></a>
-<div class="rail__group">第一部 — 整數規劃</div>
-<a href="ch2-ip.html">第2章 建模<span class="n">建模</span></a>
-<a href="ch3-bnb.html">第2章 列舉與分支定界<span class="n">B&B</span></a>
-<div class="rail__group">第二部 — 非線性規劃</div>
-<a href="ch0-background.html">第3章 數學基礎<span class="n">基礎</span></a>
-<a href="ch4-nlp-1d.html">第4章 一維無約束<span class="n">線搜索</span></a>
-<a href="ch5-nlp-nd.html">第5章 多維無約束<span class="n">下降法</span></a>
-<a href="ch6-constrained.html">第6章 約束最優化<span class="n">KKT</span></a>
+<div class="rail__group">講義第 2 章 — 整數規劃</div>
+<a href="ch2-ip.html">§2 建模<span class="n">建模</span></a>
+<a href="ch3-bnb.html">§2 列舉與分支定界<span class="n">B&B</span></a>
+<div class="rail__group">講義第 3 章 — 非線性規劃</div>
+<a href="ch0-background.html">§3.1 數學基礎<span class="n">基礎</span></a>
+<a href="ch4-nlp-1d.html">§3.2 一維無約束<span class="n">線搜索</span></a>
+<a href="ch5-nlp-nd.html">§3.3 多維無約束<span class="n">下降法</span></a>
+<a href="ch6-constrained.html">§3.4–3.5 約束最優化<span class="n">KKT</span></a>
 <div class="rail__group">參考</div>
 <a href="formulas.html" aria-current="page">公式速查表<span class="n">必背</span></a>
 <a href="glossary.html">術語對照表<span class="n">EN＋中</span></a>
@@ -136,15 +136,15 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 <span class="sym">x<sub>2</sub> = 5/6</span>，咁就係 <span class="sym">x<sub>1</sub></span> 做分支。
 </div></div>
 
-<div class="formula" data-ff="Step 2 — Bounding Step 2 — Bounding 步驟 2 — 界定（計上界） 解每個新子問題嘅 LP 鬆弛（兩個變數用圖形法，其他用對偶單純形法）。 鬆弛問題嘅最優值就係該子問題嘅 上界 。 鬆弛解同時用嚟做三件事：計上界、做 fathom 測試、決定下一個分支變數。"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Step 2 — Bounding</span><span class="termlbl__zh">步驟 2 — 界定（計上界）</span></span></span><div class="formula__body">
-解每個新子問題嘅 LP 鬆弛（兩個變數用圖形法，其他用對偶單純形法）。
+<div class="formula" data-ff="Step 2 — Bounding Step 2 — Bounding 步驟 2 — 界定（計上界） 解每個新子問題嘅 LP 鬆弛（LP Relaxation；兩個變數用圖形法，其他用對偶單純形法）。 鬆弛問題嘅最優值就係該子問題嘅 上界 。 鬆弛解同時用嚟做三件事：計上界、做 fathom 測試、決定下一個分支變數。"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Step 2 — Bounding</span><span class="termlbl__zh">步驟 2 — 界定（計上界）</span></span></span><div class="formula__body">
+解每個新子問題嘅 LP 鬆弛（LP Relaxation；兩個變數用圖形法，其他用對偶單純形法）。
 鬆弛問題嘅最優值就係該子問題嘅<strong>上界</strong>。
 </div><div class="formula__note">鬆弛解同時用嚟做三件事：計上界、做 fathom 測試、決定下一個分支變數。</div></div>
 
-<div class="formula" data-ff="Step 3 — Fathoming (Three Tests) Step 3 — Fathoming (Three Tests) 步驟 3 — Fathom — 三個測試 測試 1： 上界 ≤ z* ⟹ fathom 測試 2： LP 鬆弛（LP Relaxation） 冇可行解 ⟹ fathom 測試 3： LP 鬆弛嘅最優解喺所有整數變數上 都係整數 ⟹ fathom （若果比現有最佳解更好，就成為新嘅現有最佳解） 答題格式： 先寫上界，再逐個測試寫明 通"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Step 3 — Fathoming (Three Tests)</span><span class="termlbl__zh">步驟 3 — Fathom — 三個測試</span></span></span><div class="formula__body">
+<div class="formula" data-ff="Step 3 — Fathoming (Three Tests) Step 3 — Fathoming (Three Tests) 步驟 3 — Fathom — 三個測試 測試 1： 上界 ≤ z* ⟹ fathom 測試 2： LP 鬆弛（LP Relaxation） 冇可行解 ⟹ fathom 測試 3： LP 鬆弛嘅最優解喺所有整數變數上 都係整數 ⟹ fathom（剪枝） （若果比現有最佳解更好，就成為新嘅現有最佳解） 答題格式： 先寫上界，再逐個測試"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Step 3 — Fathoming (Three Tests)</span><span class="termlbl__zh">步驟 3 — Fathom — 三個測試</span></span></span><div class="formula__body">
 <strong>測試 1：</strong>上界 ≤ <span class="sym">z*</span> ⟹ fathom<br>
 <strong>測試 2：</strong>LP 鬆弛（LP Relaxation）<strong>冇可行解</strong> ⟹ fathom<br>
-<strong>測試 3：</strong>LP 鬆弛嘅最優解喺所有整數變數上<strong>都係整數</strong> ⟹ fathom
+<strong>測試 3：</strong>LP 鬆弛嘅最優解喺所有整數變數上<strong>都係整數</strong> ⟹ fathom（剪枝）
 （若果比現有最佳解更好，就成為新嘅現有最佳解）
 </div><div class="formula__note">
 <strong>答題格式：</strong>先寫上界，再逐個測試寫明<strong>通過／失敗</strong>。
@@ -175,10 +175,10 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 再解聯立方程，最後代返去檢查每個解都係真正嘅解。
 </div></div>
 
-<div class="formula" data-ff="Second-order Conditions Second-order Conditions 二階條件 無約束： ∇²f(x̄) 正定 ⟹ 嚴格局部極小； 負定 ⟹ 嚴格局部極大；不定 ⟹ 鞍點。 有約束： 判別只喺 切空間 （臨界方向）上做： { y : ∇h(x*) T y = 0， ∇g j (x*) T y = 0 for j ∈ A(x*) } 。 有約束嘅時候，唔可以直接睇 Hessian 正唔正定。一定要先搵一個臨界方向 y， "><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Second-order Conditions</span><span class="termlbl__zh">二階條件</span></span></span><div class="formula__body">
-<strong>無約束：</strong><span class="sym">∇²f(x̄)</span> 正定 ⟹ 嚴格局部極小；
+<div class="formula" data-ff="Second-order Conditions Second-order Conditions 二階條件 無約束： ∇²f(x̄) 正定（Positive Definite）⟹ 嚴格局部極小； 負定 ⟹ 嚴格局部極大；不定 ⟹ 鞍點。 有約束： 判別只喺 切空間 （Tangent Space，臨界方向）上做： { y : ∇h(x*) T y = 0， ∇g j (x*) T y = 0 for j ∈ A(x*) } 。 有約束嘅時候，唔可以"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Second-order Conditions</span><span class="termlbl__zh">二階條件</span></span></span><div class="formula__body">
+<strong>無約束：</strong><span class="sym">∇²f(x̄)</span> 正定（Positive Definite）⟹ 嚴格局部極小；
 負定 ⟹ 嚴格局部極大；不定 ⟹ 鞍點。<br>
-<strong>有約束：</strong>判別只喺<strong>切空間</strong>（臨界方向）上做：
+<strong>有約束：</strong>判別只喺<strong>切空間</strong>（Tangent Space，臨界方向）上做：
 <span class="sym">{ y : ∇h(x*)<sup>T</sup>y = 0，&nbsp;∇g<sub>j</sub>(x*)<sup>T</sup>y = 0 for j ∈ A(x*) }</span>。
 </div><div class="formula__note">
 有約束嘅時候，唔可以直接睇 Hessian 正唔正定。一定要先搵一個臨界方向 y，
@@ -395,7 +395,7 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
   </p>
 </div>
 
-<nav class="pagenav"><a class="prev" href="ch6-constrained.html"><small>← 上一頁</small><strong>KKT 約束</strong></a><a class="next" href="glossary.html"><small>下一頁 →</small><strong>術語對照表</strong></a></nav>
+<nav class="pagenav"><a class="prev" href="ch6-constrained.html"><small>← 上一頁</small><strong>第 3 章 §3.4–3.5 KKT</strong></a><a class="next" href="glossary.html"><small>下一頁 →</small><strong>術語對照表</strong></a></nav>
     </main>
 
     <footer class="foot">

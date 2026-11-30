@@ -24,14 +24,14 @@
 <a href="exam-day.html">考試日須知<span class="n">須知</span></a>
 <a href="exam-final-2526.html">2526 終期試逐題解<span class="n">5 題</span></a>
 <a href="past-papers.html">歷屆試卷<span class="n">3 份</span></a>
-<div class="rail__group">第一部 — 整數規劃</div>
-<a href="ch2-ip.html">第2章 建模<span class="n">建模</span></a>
-<a href="ch3-bnb.html">第2章 列舉與分支定界<span class="n">B&B</span></a>
-<div class="rail__group">第二部 — 非線性規劃</div>
-<a href="ch0-background.html">第3章 數學基礎<span class="n">基礎</span></a>
-<a href="ch4-nlp-1d.html" aria-current="page">第4章 一維無約束<span class="n">線搜索</span></a>
-<a href="ch5-nlp-nd.html">第5章 多維無約束<span class="n">下降法</span></a>
-<a href="ch6-constrained.html">第6章 約束最優化<span class="n">KKT</span></a>
+<div class="rail__group">講義第 2 章 — 整數規劃</div>
+<a href="ch2-ip.html">§2 建模<span class="n">建模</span></a>
+<a href="ch3-bnb.html">§2 列舉與分支定界<span class="n">B&B</span></a>
+<div class="rail__group">講義第 3 章 — 非線性規劃</div>
+<a href="ch0-background.html">§3.1 數學基礎<span class="n">基礎</span></a>
+<a href="ch4-nlp-1d.html" aria-current="page">§3.2 一維無約束<span class="n">線搜索</span></a>
+<a href="ch5-nlp-nd.html">§3.3 多維無約束<span class="n">下降法</span></a>
+<a href="ch6-constrained.html">§3.4–3.5 約束最優化<span class="n">KKT</span></a>
 <div class="rail__group">參考</div>
 <a href="formulas.html">公式速查表<span class="n">必背</span></a>
 <a href="glossary.html">術語對照表<span class="n">EN＋中</span></a>
@@ -53,7 +53,7 @@
     <main class="page">
 
 <div class="masthead">
-  <p class="masthead__eyebrow">第 4 章 · 一維無約束最優化</p>
+  <p class="masthead__eyebrow">第 3 章 · 非線性規劃 — §3.2 一維無約束最優化<span class="masthead__eyebrow__en">Chapter 3 · Nonlinear Programming — §3.2 One-Dimensional Unconstrained</span></p>
   <h1>線搜索法</h1>
   <p class="masthead__lede">
     線搜索係解決一維最小化問題嘅程序。佢係最陡下降法同牛頓法嘅引擎室，
@@ -68,20 +68,20 @@
 
 <div class="rule">框架（Framework）— <span class="term"><span class="term__en">Unconstrained Optimization</span><span class="term__zh">無約束最優化</span></span></div>
 
-<div class="eq"><span class="eq__lbl">問題</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Problem</span><span class="termlbl__zh">問題</span></span></span>
 Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
-其中 f : ℝ ↦ ℝ，&nbsp; [a, b] 係一個已給嘅不確定區間，
-而 f 喺 [a, b] 上係<strong>單峰</strong>嘅。
+其中 f : ℝ ↦ ℝ，&nbsp; [a, b] 係一個已給嘅 <span class="term"><span class="term__en">Interval of Uncertainty</span><span class="term__zh">不確定區間</span></span>（不確定區間），
+而 f 喺 [a, b] 上係<strong><span class="term"><span class="term__en">Unimodal Function</span><span class="term__zh">單峰函數</span></span></strong>嘅。
 </div>
 
 <p>
-  <strong>單峰</strong>嘅意思：如果
+  <strong><span class="term term--zh"><span class="term__zh">單峰函數</span></span>（單峰）</strong>嘅意思：如果
   <span class="sym">a &lt; x<sub>1</sub> &lt; x<sub>2</sub> &lt; x<sup>*</sup> &lt; x<sub>3</sub> &lt; x<sub>4</sub> &lt; b</span>
   而 <span class="sym">x<sup>*</sup></span> 係極小點，咁
   <span class="sym">f(a) &gt; f(x<sub>1</sub>) &gt; f(x<sub>2</sub>) &gt; f(x<sup>*</sup>)</span>
   同 <span class="sym">f(x<sup>*</sup>) &lt; f(x<sub>3</sub>) &lt; f(x<sub>4</sub>) &lt; f(b)</span>。
   下面每一種方法都只靠呢個假設，冇其他 ——
-  呢個假設就係 <span class="term"><span class="term__en">Unimodal Function</span><span class="term__zh">單峰函數</span></span>（單峰性）。
+  呢個假設就係 <span class="term term--zh"><span class="term__zh">單峰函數</span></span>（單峰性）。
 </p>
 
 <section class="tool"><div class="tool__hd"><h3 class="tool__t">線搜索模擬器 — 砌表之前先喺度試一次</h3><span class="tool__badge">互動工具</span></div><p class="tool__hint">
@@ -93,7 +93,8 @@ Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
 
 <div class="subhead"><span class="subhead__n">4.1</span><h2>淘汰法</h2></div>
 
-<p>已知喺 <span class="sym">a &lt; x<sub>1</sub> &lt; x<sub>2</sub> &lt; b</span> 嘅兩個求值：</p>
+<p>已知喺 <span class="sym">a &lt; x<sub>1</sub> &lt; x<sub>2</sub> &lt; b</span> 嘅兩個求值
+  （<span class="sym">f(x<sub>1</sub>)</span> 同 <span class="sym">f(x<sub>2</sub>)</span>）：</p>
 
 <div class="tbl-wrap"><table class=""><thead><tr><th class="c">情況</th><th class="">條件</th><th class="">淘汰</th></tr></thead><tbody><tr><td class="c">1</td><td class=""><span class='sym'>f(x<sub>1</sub>) &lt; f(x<sub>2</sub>)</span></td><td class="">[x<sub>2</sub>, b]</td></tr><tr><td class="c">2</td><td class=""><span class='sym'>f(x<sub>1</sub>) &gt; f(x<sub>2</sub>)</span></td><td class="">[a, x<sub>1</sub>]</td></tr><tr><td class="c">3</td><td class=""><span class='sym'>f(x<sub>1</sub>) = f(x<sub>2</sub>)</span></td><td class="">兩邊都淘汰 [a, x<sub>1</sub>] 同 [x<sub>2</sub>, b]（罕見 — 通常唔理）</td></tr></tbody></table></div>
 
@@ -176,11 +177,11 @@ Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
 <div class="subhead"><span class="subhead__n">4.4</span><h2>斐波那契搜索（Fibonacci Search）</h2></div>
 
 <p>
-  縮區間方法入面<strong>最快</strong>嘅一種。佢將每個新求值點嘅位置最優化，
-  令之前嘅資訊可以重用得最多。
+  縮區間方法入面<strong>最快</strong>嘅一種（<span class="term"><span class="term__en">Fibonacci Search</span><span class="term__zh">斐波那契搜索</span></span>）。
+  佢將每個新求值點嘅位置最優化，令之前嘅資訊可以重用得最多。
 </p>
 
-<div class="eq"><span class="eq__lbl">斐波那契數</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Fibonacci Numbers</span><span class="termlbl__zh">斐波那契數</span></span></span>
 F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<sub>k−2</sub><br>
 { 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, … }
 </div>
@@ -216,12 +217,12 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
 <div class="subhead"><span class="subhead__n">4.5</span><h2>黃金分割搜索（Golden Section Search）</h2></div>
 
 <p>
-  斐波那契搜索要求事先知道 <span class="sym">N</span>。黃金分割搜索用一個常數
-  取代斐波那契比值，所以唔使知道 <span class="sym">N</span> ——
-  代價係慢少少。
+  <span class="term term--zh"><span class="term__zh">斐波那契搜索</span></span> 要求事先知道 <span class="sym">N</span>。
+  <span class="term"><span class="term__en">Golden Section Search</span><span class="term__zh">黃金分割搜索</span></span> 用一個常數取代斐波那契比值，
+  所以唔使知道 <span class="sym">N</span> —— 代價係慢少少。
 </p>
 
-<div class="eq"><span class="eq__lbl">黃金比例</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Golden Ratio</span><span class="termlbl__zh">黃金比例</span></span></span>
 τ = (√5 − 1)/2 ≈ 0.618 &nbsp;&nbsp;（φ = 1/τ ≈ 1.618 亦稱為黃金比例）<br><br>
 τ 滿足 τ² + τ − 1 = 0
 </div>
@@ -247,7 +248,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
 <div class="subhead"><span class="subhead__n">4.6</span><h2>平分法（Bisection Method）— 用一階導數</h2></div>
 
 <p>
-  呢種方法要 <span class="sym">f′</span>，唔係 <span class="sym">f</span>。
+  呢種方法（<span class="term"><span class="term__en">Bisection Method</span><span class="term__zh">平分法</span></span>）要 <span class="sym">f′</span>，唔係 <span class="sym">f</span>。
   令 <span class="sym">g(x) = f′(x)</span>；咁
   <span class="sym">g(a)g(b) &lt; 0</span> 就保證（由介值定理）
   <span class="sym">g</span> 喺 <span class="sym">(a, b)</span> 有一個根。
@@ -274,7 +275,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
 
 <div class="subhead"><span class="subhead__n">4.7</span><h2>牛頓法（Newton-Raphson Method，一維）</h2></div>
 
-<div class="formula"><span class="formula__lbl">公式</span><div class="formula__body">
+<div class="formula"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Formula</span><span class="termlbl__zh">公式</span></span></span><div class="formula__body">
 <span class="sym">x<sub>k+1</sub> = x<sub>k</sub> − f′(x<sub>k</sub>) / f″(x<sub>k</sub>)</span>
 </div><div class="formula__note">
 <strong>前提假設：</strong><span class="sym">f ∈ C²[a,b]</span>、單峰；
@@ -311,25 +312,27 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
   七次迭代後到達 <span class="sym">x* = 0.65435659</span>。
 </p>
 
-<div class="rule">對照表 — 一定要背</div>
+<div class="rule">對照表 — 一定要背（Comparison Table）</div>
 
-<div class="tbl-wrap"><table class=""><caption>所需最少函數求值次數（L₀ = 1，δ = 0.0001）</caption><thead><tr><th class="">方法</th><th class="c">E<sub>N</sub> ≤ 0.1</th><th class="c">E<sub>N</sub> ≤ 0.01</th><th class="c">E<sub>N</sub> ≤ 0.001</th><th class="c">要導數？</th><th class="c">事先知 N？</th></tr></thead><tbody><tr><td class="">窮舉搜索</td><td class="c">N ≥ 9</td><td class="c">N ≥ 99</td><td class="c">N ≥ 999</td><td class="c">否</td><td class="c">是</td></tr><tr><td class="">二分搜索</td><td class="c">N ≥ 6</td><td class="c">N ≥ 12</td><td class="c">N ≥ 20</td><td class="c">否</td><td class="c">否</td></tr><tr><td class=""><strong>斐波那契搜索</strong></td><td class="c"><strong>N ≥ 4</strong></td><td class="c"><strong>N ≥ 9</strong></td><td class="c"><strong>N ≥ 14</strong></td><td class="c">否</td><td class="c">是</td></tr><tr><td class="">黃金分割搜索</td><td class="c">N ≥ 5</td><td class="c">N ≥ 10</td><td class="c">N ≥ 14</td><td class="c">否</td><td class="c">否</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><caption><span class="termlbl"><span class="termlbl__en">Minimum Number of Function Evaluations</span><span class="termlbl__zh">所需最少函數求值次數</span></span>（L₀ = 1，δ = 0.0001）</caption><thead><tr><th class="">方法</th><th class="c">E<sub>N</sub> ≤ 0.1</th><th class="c">E<sub>N</sub> ≤ 0.01</th><th class="c">E<sub>N</sub> ≤ 0.001</th><th class="c">要導數？</th><th class="c">事先知 N？</th></tr></thead><tbody><tr><td class="">窮舉搜索（Exhaustive）</td><td class="c">N ≥ 9</td><td class="c">N ≥ 99</td><td class="c">N ≥ 999</td><td class="c">否</td><td class="c">是</td></tr><tr><td class="">二分搜索（Dichotomous）</td><td class="c">N ≥ 6</td><td class="c">N ≥ 12</td><td class="c">N ≥ 20</td><td class="c">否</td><td class="c">否</td></tr><tr><td class=""><strong>斐波那契搜索（Fibonacci）</strong></td><td class="c"><strong>N ≥ 4</strong></td><td class="c"><strong>N ≥ 9</strong></td><td class="c"><strong>N ≥ 14</strong></td><td class="c">否</td><td class="c">是</td></tr><tr><td class="">黃金分割搜索（Golden Section）</td><td class="c">N ≥ 5</td><td class="c">N ≥ 10</td><td class="c">N ≥ 14</td><td class="c">否</td><td class="c">否</td></tr></tbody></table></div>
 
-<aside class="note note--key"><p class="note__label">點樣揀</p>
+<aside class="note note--key"><p class="note__label"><span class="termlbl"><span class="termlbl__en">Which Method?</span><span class="termlbl__zh">點樣揀</span></span></p>
 
 <ul style="margin-bottom:0">
-<li><strong>求值次數固定，要最快：</strong>斐波那契搜索。</li>
-<li><strong>唔知 N：</strong>黃金分割（或二分）。</li>
-<li><strong>導數平：</strong>平分法（要 <span class="sym">f′</span>）或牛頓法（要 <span class="sym">f′</span>、<span class="sym">f″</span>）。</li>
+<li><strong>求值次數固定，要最快：</strong>斐波那契搜索
+      （<span class="term term--zh"><span class="term__zh">斐波那契搜索</span></span>）。</li>
+<li><strong>唔知 N：</strong>黃金分割（Golden Section Search）或二分。</li>
+<li><strong>導數平：</strong>平分法（Bisection Method，要 <span class="sym">f′</span>）
+      或牛頓法（Newton's Method，要 <span class="sym">f′</span>、<span class="sym">f″</span>）。</li>
 <li><strong>題目話“with N function evaluations”：</strong>就係指斐波那契、黃金分割、二分或窮舉。
   如果題目點名咗邊種方法，就用嗰種 —— 唔好用“更好”嗰種代替。</li>
 </ul>
 
 </aside>
 
-<div class="rule">收斂速度</div>
+<div class="rule">收斂速度（Rate of Convergence）</div>
 
-<div class="eq"><span class="eq__lbl">定義</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Definition</span><span class="termlbl__zh">定義</span></span></span>
 <b>收斂階 p</b>（對 <span class="sym">{r<sub>k</sub> → r<sup>*</sup>}</span>）：<br>
 &nbsp;&nbsp;0 &lt; lim<sub>k→∞</sub> |r<sub>k+1</sub> − r<sup>*</sup>| / |r<sub>k</sub> − r<sup>*</sup>|<sup>p</sup> = β &lt; ∞<br><br>
 <b>線性收斂</b>（階 1）：&nbsp;
@@ -339,9 +342,9 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
 <span class="sym">r<sub>k</sub> = a<sup>2k</sup></span> → 階 2
 </div>
 
-<div class="tbl-wrap"><table class=""><thead><tr><th class="">方法</th><th class="">收斂階</th></tr></thead><tbody><tr><td class="">牛頓法</td><td class=""><strong>2</strong>（二次）— 前提係 <span class='sym'>x<sub>0</sub></span> 夠近 <span class='sym'>x<sup>*</sup></span></td></tr><tr><td class="">假位置法</td><td class=""><strong>1.618</strong></td></tr><tr><td class="">平分法</td><td class="">1（線性），比值 ½</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><caption><span class="termlbl"><span class="termlbl__en">Rate of Convergence</span><span class="termlbl__zh">收斂速度</span></span></caption><thead><tr><th class="">方法</th><th class="">收斂階</th></tr></thead><tbody><tr><td class="">牛頓法（Newton）</td><td class=""><strong>2</strong>（二次）— 前提係 <span class='sym'>x<sub>0</sub></span> 夠近 <span class='sym'>x<sup>*</sup></span></td></tr><tr><td class="">假位置法（False Position）</td><td class=""><strong>1.618</strong></td></tr><tr><td class="">平分法（Bisection）</td><td class="">1（線性），比值 ½</td></tr></tbody></table></div>
 
-<div class="rule">答題流程 — 睇一條線搜索題</div>
+<div class="rule">答題流程 — 睇一條線搜索題（Procedure for a Line Search Question）</div>
 
 <ol class="steps">
 <li><h4>第一步：計 L₀（Initial Interval）</h4><span class="sym">L<sub>0</sub> = b − a</span>。呢個係之後所有計算嘅基礎。</li>
@@ -351,20 +354,20 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
 <li><h4>第五步：報答案（Final Answer）</h4>最終區間、假設極小點（中點）、最大誤差。三樣都要寫。</li>
 </ol>
 
-<div class="rule">一頁總結 — 考前淨係記呢啲就得</div>
+<div class="rule">一頁總結 — 考前淨係記呢啲就得（One-page Summary）</div>
 
 <div class="kgrid"><div class="kcard"><p class="kcard__t">① 先計 L₀</p><p class="kcard__b"><strong>L₀ = b − a</strong>。所有後續計算嘅地基，唔計就全錯。</p></div>
-<div class="kcard kcard--teal"><p class="kcard__t">② 淘汰法只有三種情況（Elimination）</p><p class="kcard__b">f(x₁) &lt; f(x₂) → 留 [a, x₂]；f(x₁) &gt; f(x₂) → 留 [x₁, b]；相等 → 兩邊都留（罕見）。</p></div>
-<div class="kcard kcard--teal"><p class="kcard__t">③ 每次迭代只需一次求值（One Evaluation per Iteration）</p><p class="kcard__b">斐波那契同黃金分割都係。答案要寫明重用咗上一個點。</p></div>
-<div class="kcard kcard--moss"><p class="kcard__t">④ 斐波那契要 N</p><p class="kcard__b">L<sub>N</sub> = L₀/F<sub>N</sub>。F₀ = F₁ = 1，之後加前兩個。</p></div>
-<div class="kcard kcard--moss"><p class="kcard__t">⑤ 黃金分割唔使 N（Golden Ratio）</p><p class="kcard__b">τ = 0.618，L<sub>k</sub> = τL<sub>k−1</sub>。用 τ 唔用 0.618034 答案都啱。</p></div>
-<div class="kcard kcard--amber"><p class="kcard__t">⑥ 二分要加 δ/2（Dichotomous）</p><p class="kcard__b">兩個求值點喺中點<em>左右各 δ/2</em>，唔係各 δ。</p></div>
-<div class="kcard kcard--err"><p class="kcard__t">⑦ 報答案要三樣</p><p class="kcard__b">最終區間、假設極小點 x* = ½(a+b)、最大誤差 E = ½(b−a)。</p></div>
-<div class="kcard kcard--amber"><p class="kcard__t">⑧ 收斂階（Rate of Convergence）</p><p class="kcard__b">牛頓法 2（二次）、假位置法 1.618、平分法 1。</p></div></div>
+<div class="kcard kcard--copper"><p class="kcard__t">② 淘汰法只有三種情況（Elimination）</p><p class="kcard__b">f(x₁) &lt; f(x₂) → 留 [a, x₂]；f(x₁) &gt; f(x₂) → 留 [x₁, b]；相等 → 兩邊都留（罕見）。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">③ 每次迭代只需一次求值（One Evaluation per Iteration）</p><p class="kcard__b">斐波那契同黃金分割都係。答案要寫明重用咗上一個點。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">④ 斐波那契要 N（Fibonacci Search）</p><p class="kcard__b">L<sub>N</sub> = L₀/F<sub>N</sub>。F₀ = F₁ = 1，之後加前兩個。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">⑤ 黃金分割唔使 N（Golden Ratio）</p><p class="kcard__b">τ = 0.618，L<sub>k</sub> = τL<sub>k−1</sub>。用 τ 唔用 0.618034 答案都啱。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">⑥ 二分要加 δ/2（Dichotomous）</p><p class="kcard__b">兩個求值點喺中點<em>左右各 δ/2</em>，唔係各 δ。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">⑦ 報答案要三樣（Final Answer）</p><p class="kcard__b">最終區間、假設極小點 x* = ½(a+b)、最大誤差 E = ½(b−a)。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">⑧ 收斂階（Rate of Convergence）</p><p class="kcard__b">牛頓法 2（二次）、假位置法 1.618、平分法 1。</p></div></div>
 
 <div class="rule">呢一章點樣出現喺考試</div>
 
-<div class="tbl-wrap"><table class=""><thead><tr><th class="">試卷</th><th class="">題目</th><th class="">要求嘅方法</th></tr></thead><tbody><tr><td class=""><strong>2526 終期</strong></td><td class="">第 3(b) 題 · 10 分</td><td class="">斐波那契搜索，4 次求值，δ = 0.01，第四個點放喺中點加 δ</td></tr><tr><td class="">2526 終期</td><td class="">第 4(c)(i) 題 · 4 分</td><td class="">求黃金分割搜索需要幾多 N，令 <span class='sym'>L<sub>N</sub> ≤ 0.1</span></td></tr><tr><td class="">2526 終期</td><td class="">第 4(c)(ii) 題 · 7 分</td><td class="">喺搜索線上做一次黃金分割搜索迭代</td></tr><tr><td class="">2122 終期</td><td class="">第 2(b) 題 · 10 分</td><td class="">二分搜索，N = 4，δ = 0.02</td></tr><tr><td class="">2122 終期</td><td class="">第 3(c) 題 · 6 分</td><td class="">斐波那契搜索第一次迭代，N = 4</td></tr><tr><td class="">1718 終期</td><td class="">第 2(b) 題 · 11 分</td><td class="">二分搜索；證明某個容差永遠達唔到</td></tr><tr><td class="">1718 終期</td><td class="">第 3(b) 題 · 17 分</td><td class="">斐波那契搜索，N = 4，兩次迭代</td></tr><tr><td class="">作業 3</td><td class="">第 2–8 題</td><td class="">六種方法全部用喺同一個函數 <span class='sym'>f(x) = e<sup>cos x</sup></span></td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><thead><tr><th class="">試卷</th><th class="">題目</th><th class="">要求嘅方法</th></tr></thead><tbody><tr><td class=""><strong>2526 終期</strong></td><td class="">第 3(b) 題 · 10 分</td><td class="">斐波那契搜索（Fibonacci Search），4 次求值，δ = 0.01，第四個點放喺中點加 δ</td></tr><tr><td class="">2526 終期</td><td class="">第 4(c)(i) 題 · 4 分</td><td class="">求黃金分割搜索需要幾多 N，令 <span class='sym'>L<sub>N</sub> ≤ 0.1</span></td></tr><tr><td class="">2526 終期</td><td class="">第 4(c)(ii) 題 · 7 分</td><td class="">喺搜索線上做一次黃金分割搜索迭代</td></tr><tr><td class="">2122 終期</td><td class="">第 2(b) 題 · 10 分</td><td class="">二分搜索（Dichotomous Search），N = 4，δ = 0.02</td></tr><tr><td class="">2122 終期</td><td class="">第 3(c) 題 · 6 分</td><td class="">斐波那契搜索第一次迭代，N = 4</td></tr><tr><td class="">1718 終期</td><td class="">第 2(b) 題 · 11 分</td><td class="">二分搜索；證明某個容差永遠達唔到</td></tr><tr><td class="">1718 終期</td><td class="">第 3(b) 題 · 17 分</td><td class="">斐波那契搜索，N = 4，兩次迭代</td></tr><tr><td class="">作業 3</td><td class="">第 2–8 題</td><td class="">六種方法全部用喺同一個函數 <span class='sym'>f(x) = e<sup>cos x</sup></span></td></tr></tbody></table></div>
 
 <div class="note note--exam">
   <p class="note__label">最後提醒</p>
@@ -391,7 +394,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
   </p>
 </div>
 
-<nav class="pagenav"><a class="prev" href="ch0-background.html"><small>← 上一頁</small><strong>數學基礎</strong></a><a class="next" href="ch5-nlp-nd.html"><small>下一頁 →</small><strong>多維下降法</strong></a></nav>
+<nav class="pagenav"><a class="prev" href="ch0-background.html"><small>← 上一頁</small><strong>第 3 章 §3.1 基礎</strong></a><a class="next" href="ch5-nlp-nd.html"><small>下一頁 →</small><strong>第 3 章 §3.3 下降法</strong></a></nav>
     </main>
 
     <footer class="foot">

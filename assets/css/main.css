@@ -775,7 +775,7 @@ td.x {
   font-size: 0.78rem;
   font-family: var(--mono);
   text-decoration: line-through;
-  text-decoration-color: rgba(180, 83, 42, 0.5);
+  text-decoration-color: var(--no);
 }
 /* 表格入面嘅最優值：綠底加粗 */
 td.best {
@@ -865,6 +865,13 @@ td.best {
   letter-spacing: 0.01em;
 }
 .sym--up { font-style: normal; }
+.sym--callout {
+  margin: 0.4rem 0;
+  padding: 0.5rem 0.8rem;
+  background: var(--copper-wash);
+  border-left: 3px solid var(--copper);
+  font-style: normal;
+}
 .sym sub, .sym sup { font-style: normal; font-size: 0.72em; }
 
 /* ============================================================

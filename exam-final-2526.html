@@ -24,14 +24,14 @@
 <a href="exam-day.html">考試日須知<span class="n">須知</span></a>
 <a href="exam-final-2526.html" aria-current="page">2526 終期試逐題解<span class="n">5 題</span></a>
 <a href="past-papers.html">歷屆試卷<span class="n">3 份</span></a>
-<div class="rail__group">第一部 — 整數規劃</div>
-<a href="ch2-ip.html">第2章 建模<span class="n">建模</span></a>
-<a href="ch3-bnb.html">第2章 列舉與分支定界<span class="n">B&B</span></a>
-<div class="rail__group">第二部 — 非線性規劃</div>
-<a href="ch0-background.html">第3章 數學基礎<span class="n">基礎</span></a>
-<a href="ch4-nlp-1d.html">第4章 一維無約束<span class="n">線搜索</span></a>
-<a href="ch5-nlp-nd.html">第5章 多維無約束<span class="n">下降法</span></a>
-<a href="ch6-constrained.html">第6章 約束最優化<span class="n">KKT</span></a>
+<div class="rail__group">講義第 2 章 — 整數規劃</div>
+<a href="ch2-ip.html">§2 建模<span class="n">建模</span></a>
+<a href="ch3-bnb.html">§2 列舉與分支定界<span class="n">B&B</span></a>
+<div class="rail__group">講義第 3 章 — 非線性規劃</div>
+<a href="ch0-background.html">§3.1 數學基礎<span class="n">基礎</span></a>
+<a href="ch4-nlp-1d.html">§3.2 一維無約束<span class="n">線搜索</span></a>
+<a href="ch5-nlp-nd.html">§3.3 多維無約束<span class="n">下降法</span></a>
+<a href="ch6-constrained.html">§3.4–3.5 約束最優化<span class="n">KKT</span></a>
 <div class="rail__group">參考</div>
 <a href="formulas.html">公式速查表<span class="n">必背</span></a>
 <a href="glossary.html">術語對照表<span class="n">EN＋中</span></a>
@@ -110,9 +110,9 @@
 </ol>
 
 <ol class="steps">
-<li><h4>第四步：加連結約束</h4><span class="sym">x<sub>1</sub> ≤ M<sub>1</sub>y<sub>1</sub></span>，<span class="sym">x<sub>2</sub> ≤ M<sub>2</sub>y<sub>2</sub></span>，<span class="sym">x<sub>3</sub> ≤ M<sub>3</sub>y<sub>3</sub></span><br>語意：只有 <span class="sym">y<sub>j</sub> = 1</span> 嗰陣，先可以生產第 <span class="sym">j</span> 種產品。</li>
+<li><h4>第四步：加連結約束（Linking Constraints）</h4><span class="sym">x<sub>1</sub> ≤ M<sub>1</sub>y<sub>1</sub></span>，<span class="sym">x<sub>2</sub> ≤ M<sub>2</sub>y<sub>2</sub></span>，<span class="sym">x<sub>3</sub> ≤ M<sub>3</sub>y<sub>3</sub></span><br>語意：只有 <span class="sym">y<sub>j</sub> = 1</span> 嗰陣，先可以生產第 <span class="sym">j</span> 種產品。</li>
 <li><h4>第五步：計 big-M（要寫出工作）</h4><span class="sym">x<sub>1</sub></span> 出現在三條約束：<br><span class="sym">M<sub>1</sub> = min{⌊480/8⌋, ⌊320/5⌋, ⌊150/3⌋} = min{60, 64, 50} = 50</span><br><span class="sym">x<sub>2</sub></span> 出現在兩條約束：<br><span class="sym">M<sub>2</sub> = min{⌊480/5⌋, ⌊320/4⌋} = min{96, 80} = 80</span><br><span class="sym">x<sub>3</sub></span> 出現在兩條約束：<br><span class="sym">M<sub>3</sub> = min{⌊480/6⌋, ⌊150/2⌋} = min{80, 75} = 75</span></li>
-<li><h4>第六步：加“最多兩種”限制</h4><span class="sym">y<sub>1</sub> + y<sub>2</sub> + y<sub>3</sub> ≤ 2</span></li>
+<li><h4>第六步：加“最多兩種”限制（Big-M Constants）</h4><span class="sym">y<sub>1</sub> + y<sub>2</sub> + y<sub>3</sub> ≤ 2</span></li>
 </ol>
 
 <div class="ans"><p class="ans__lbl">答案</p><div class="ans__body">
@@ -161,8 +161,8 @@ s.t. &nbsp;8x₁ + 5x₂ + 6x₃ ≤ 480<br>
 </div></div>
 
 <ol class="steps">
-<li><h4>第一步：計上界</h4><span class="sym">x₁ ≤ ⌊150/3⌋ = 50</span>（由原料約束）<br><span class="sym">x₂ ≤ ⌊150/2⌋ = 75</span>（由原料約束）<br><span class="sym">x₃ ≤ ⌊120/4⌋ = 30</span>（由第三條約束）<br>取所有約束之中最細嗰個：<strong>x₁ ≤ 50，x₂ ≤ 75，x₃ ≤ 30</strong>。</li>
-<li><h4>第二步：砌列舉表</h4>由 <span class="sym">x₁</span> 最大值開始，固定 <span class="sym">x₁</span>，再枚舉 <span class="sym">x₂</span>，再枚舉 <span class="sym">x₃</span>，計 <span class="sym">z = 2x₁ + 3x₂ + 4x₃</span>。<br>只寫可行嘅點；唔可行嘅直接跳過，但要有工作顯示你試過。</li>
+<li><h4>第一步：計上界（Upper Bounds）</h4><span class="sym">x₁ ≤ ⌊150/3⌋ = 50</span>（由原料約束）<br><span class="sym">x₂ ≤ ⌊150/2⌋ = 75</span>（由原料約束）<br><span class="sym">x₃ ≤ ⌊120/4⌋ = 30</span>（由第三條約束）<br>取所有約束之中最細嗰個：<strong>x₁ ≤ 50，x₂ ≤ 75，x₃ ≤ 30</strong>。</li>
+<li><h4>第二步：砌列舉表（Enumeration Table）</h4>由 <span class="sym">x₁</span> 最大值開始，固定 <span class="sym">x₁</span>，再枚舉 <span class="sym">x₂</span>，再枚舉 <span class="sym">x₃</span>，計 <span class="sym">z = 2x₁ + 3x₂ + 4x₃</span>。<br>只寫可行嘅點；唔可行嘅直接跳過，但要有工作顯示你試過。</li>
 <li><h4>第三步：比較並驗證</h4>最高嘅 <span class="sym">z</span> 值喺 <span class="sym">(x₁, x₂, x₃) = (2, 1, 1)</span>，<span class="sym">z = 4 + 3 + 4 = 9</span>。<br>代返去檢查每一條約束，確認全部成立。</li>
 </ol>
 
@@ -324,7 +324,7 @@ s.t. &nbsp;8x₁ + 5x₂ + 6x₃ ≤ 480<br>
 <ol class="steps">
 <li><h4>第一步：寫 Lagrangian</h4><span class="sym">L(x, λ) = f(x) + λh(x) = (x₁² + e<sup>x₂</sup>)/(x₂+1) + λ(−x₁² + x₂ + 1)</span>，並展開。</li>
 <li><h4>第二步：寫一階必要條件</h4>令 <span class="sym">∂L/∂x₁ = 0</span> 同 <span class="sym">∂L/∂λ = 0</span>，寫成聯立方程（要小心分母 <span class="sym">x₂+1</span>）：<br><span class="sym">2x₁/(x₂+1) − 2λx₁ = 0</span>　(2)<br><span class="sym">−x₁² + x₂e<sup>x₂</sup>/(x₂+1)² + λ = 0</span>　(3)<br><span class="sym">−x₁² + x₂ + 1 = 0</span>　(1)</li>
-<li><h4>第三步：代入 x₂ = 0</h4>題目 (b) 特別要求 <span class="sym">x₂ = 0</span> 的解。代 (1)：<span class="sym">−x₁² + 1 = 0</span> ⟹ <span class="sym">x₁ = ±1</span>。<br>代 (2)：<span class="sym">2x₁ − 2λx₁ = 0</span> ⟹ <span class="sym">λ* = 1</span>。<br>再核對 (3)：<span class="sym">−1 + 0 + 1 = 0</span>（兩個 x₁ 都啱）</li>
+<li><h4>第三步：代入 x₂ = 0</h4>題目 (b) 特別要求 <span class="sym">x₂ = 0</span> 嘅解。代 (1)：<span class="sym">−x₁² + 1 = 0</span> ⟹ <span class="sym">x₁ = ±1</span>。<br>代 (2)：<span class="sym">2x₁ − 2λx₁ = 0</span> ⟹ <span class="sym">λ* = 1</span>。<br>再核對 (3)：<span class="sym">−1 + 0 + 1 = 0</span>（兩個 x₁ 都啱）</li>
 <li><h4>第四步：搵臨界方向</h4>由約束 <span class="sym">h(x) = 0</span> 線性化，得 <span class="sym">∇h(x*)<sup>T</sup>y = 0</span>，解出 y 嘅形式。</li>
 <li><h4>第五步：二階判別</h4>計 <span class="sym">∇²<sub>xx</sub>L(x*, λ*)</span>，再計 <span class="sym">y<sup>T</sup>∇²<sub>xx</sub>L y</span>，睇正定定負定。</li>
 <li><h4>第六步：結論</h4>逐個候選點判斷係嚴格局部極小定極大，並解釋點解 <span class="sym">y</span> 呢個方向夠代表性。</li>
@@ -372,7 +372,7 @@ s.t. &nbsp;8x₁ + 5x₂ + 6x₃ ≤ 480<br>
   </p>
 </div>
 
-<nav class="pagenav"><a class="prev" href="exam-day.html"><small>← 上一頁</small><strong>考試日須知</strong></a><a class="next" href="ch2-ip.html"><small>下一頁 →</small><strong>第2章 建模</strong></a></nav>
+<nav class="pagenav"><a class="prev" href="exam-day.html"><small>← 上一頁</small><strong>考試日須知</strong></a><a class="next" href="ch2-ip.html"><small>下一頁 →</small><strong>第 2 章 建模</strong></a></nav>
     </main>
 
     <footer class="foot">

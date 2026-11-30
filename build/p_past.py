@@ -110,7 +110,7 @@ Hessian 同邊啲係嚴格局部極小；然後喺線段
 
 """ + note("結構", """
 <ul style="margin-bottom:0">
-<li><strong>第 1 題（15 分）— IP 建模連 big-M。</strong> 一個橫跨三部機器的生產模型，
+<li><strong>第 1 題（15 分）— IP 建模連 big-M。</strong> 一個橫跨三部機器嘅生產模型，
     要求寫出二元形式、“三種產品最多只准做兩種”嘅約束，
     同埋連結約束 <span class="sym">x<sub>j</sub> ≤ M<sub>j</sub>y<sub>j</sub></span>
     並正確計出 <span class="sym">M<sub>j</sub></span>。</li>
@@ -139,7 +139,7 @@ Hessian 同邊啲係嚴格局部極小；然後喺線段
   <p class="note__label">呢份卷教到你咩</p>
   <p style="margin:0">
     2526 係最貼切嘅範本，因為佢就係同一份卷。每一條題目都喺
-    <a href="exam-final-2526.html">2526 逐題解</a>嗰頁有完整解答，連分數都標示咗。
+    <a href="exam-final-2526.html">2526 逐題解</a> 嗰頁有完整解答，連分數都標示咗。
   </p>
 </div>
 

@@ -24,14 +24,14 @@
 <a href="exam-day.html">考試日須知<span class="n">須知</span></a>
 <a href="exam-final-2526.html">2526 終期試逐題解<span class="n">5 題</span></a>
 <a href="past-papers.html">歷屆試卷<span class="n">3 份</span></a>
-<div class="rail__group">第一部 — 整數規劃</div>
-<a href="ch2-ip.html">第2章 建模<span class="n">建模</span></a>
-<a href="ch3-bnb.html" aria-current="page">第2章 列舉與分支定界<span class="n">B&B</span></a>
-<div class="rail__group">第二部 — 非線性規劃</div>
-<a href="ch0-background.html">第3章 數學基礎<span class="n">基礎</span></a>
-<a href="ch4-nlp-1d.html">第4章 一維無約束<span class="n">線搜索</span></a>
-<a href="ch5-nlp-nd.html">第5章 多維無約束<span class="n">下降法</span></a>
-<a href="ch6-constrained.html">第6章 約束最優化<span class="n">KKT</span></a>
+<div class="rail__group">講義第 2 章 — 整數規劃</div>
+<a href="ch2-ip.html">§2 建模<span class="n">建模</span></a>
+<a href="ch3-bnb.html" aria-current="page">§2 列舉與分支定界<span class="n">B&B</span></a>
+<div class="rail__group">講義第 3 章 — 非線性規劃</div>
+<a href="ch0-background.html">§3.1 數學基礎<span class="n">基礎</span></a>
+<a href="ch4-nlp-1d.html">§3.2 一維無約束<span class="n">線搜索</span></a>
+<a href="ch5-nlp-nd.html">§3.3 多維無約束<span class="n">下降法</span></a>
+<a href="ch6-constrained.html">§3.4–3.5 約束最優化<span class="n">KKT</span></a>
 <div class="rail__group">參考</div>
 <a href="formulas.html">公式速查表<span class="n">必背</span></a>
 <a href="glossary.html">術語對照表<span class="n">EN＋中</span></a>
@@ -53,7 +53,7 @@
     <main class="page">
 
 <div class="masthead">
-  <p class="masthead__eyebrow">第 2 章 · 整數規劃 — 列舉法與分支定界</p>
+  <p class="masthead__eyebrow">第 2 章 · 整數規劃 — 列舉法與分支定界<span class="masthead__eyebrow__en">Chapter 2 · Integer Programming — Enumeration and Branch-and-Bound</span></p>
   <h1>列舉法與分支定界</h1>
   <p class="masthead__lede">
     呢一章攞分最多，亦最死板。方法只有一個：窮舉列舉，或者分支定界。
@@ -91,7 +91,7 @@
 <li><h4>第一步：先計每個變數嘅上界</h4>在砌表<em>之前</em>，先由約束推導每個變數嘅上界。</li>
 </ol>
 
-<div class="eq"><span class="eq__tag">2526 第 2 題</span><span class="eq__lbl">上界</span>
+<div class="eq"><span class="eq__tag">2526 第 2 題</span><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Upper Bounds</span><span class="termlbl__zh">上界</span></span></span>
 x<sub>1</sub> ≤ min{ ⌊4/2⌋, ⌊5/3⌋ } = 1<br>
 x<sub>2</sub> ≤ min{ ⌊4/1⌋, ⌊5/2⌋ } = 2<br>
 x<sub>3</sub> ≤ min{ ⌊4/3⌋, ⌊5/2⌋ } = 1
@@ -104,7 +104,7 @@ x<sub>3</sub> ≤ min{ ⌊4/3⌋, ⌊5/2⌋ } = 1
 
 <p>
   2526 考卷嗰張完整嘅表喺
-  <a href="exam-final-2526.html#q2">逐題解</a>嗰頁。留意官方解答將
+  <a href="exam-final-2526.html#q2">逐題解</a> 嗰頁。留意官方解答將
   可行性欄<em>夾喺</em>目標值欄中間，唔係排喺最後 —— 咁樣睇起更順。
 </p>
 
@@ -153,7 +153,7 @@ x<sub>3</sub> ≤ min{ ⌊4/3⌋, ⌊5/2⌋ } = 1
 
 <div class="subhead"><span class="subhead__n">2.2</span><h2>三個 fathom 測試（Fathoming Tests）</h2></div>
 
-<div class="tbl-wrap"><table class=""><thead><tr><th class="c">測試</th><th class="">條件</th><th class="">點解成立</th></tr></thead><tbody><tr><td class="c"><strong>1</strong></td><td class="">上界 ≤ 現有最佳解 <span class='sym'>z<sup>*</sup></span></td><td class="">呢個節點冇可能打敗我哋手上嘅解。</td></tr><tr><td class="c"><strong>2</strong></td><td class="">LP 鬆弛冇可行解</td><td class="">子問題不可行，冇嘢可搵。</td></tr><tr><td class="c"><strong>3</strong></td><td class="">LP 鬆弛嘅最優解喺所有整數變數上都係整數</td><td class="">我哋已經搵到呢個節點嘅最優解；呢個解就係 <span class="term"><span class="term__en">Assumed Integer Solution</span><span class="term__zh">假設整數解</span></span>。</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><caption><span class="termlbl"><span class="termlbl__en">The Three Fathoming Tests</span><span class="termlbl__zh">三個 fathom 測試</span></span></caption><thead><tr><th class="c">測試</th><th class="">條件</th><th class="">點解成立</th></tr></thead><tbody><tr><td class="c"><strong>1</strong></td><td class="">上界 ≤ 現有最佳解 <span class='sym'>z<sup>*</sup></span></td><td class="">呢個節點冇可能打敗我哋手上嘅解。</td></tr><tr><td class="c"><strong>2</strong></td><td class="">LP 鬆弛冇可行解</td><td class="">子問題不可行，冇嘢可搵。</td></tr><tr><td class="c"><strong>3</strong></td><td class="">LP 鬆弛嘅最優解喺所有整數變數上都係整數</td><td class="">我哋已經搵到呢個節點嘅最優解；呢個解就係 <span class="term"><span class="term__en">Assumed Integer Solution</span><span class="term__zh">假設整數解</span></span>。</td></tr></tbody></table></div>
 
 <aside class="trap"><p class="trap__lbl">易錯點</p>
 <p style="margin:0">
@@ -207,7 +207,7 @@ x<sub>j</sub> ≥ ⌊x̄<sub>j</sub>⌋ + 1<br><br>
 
 <div class="subhead"><span class="subhead__n">2.4</span><h2>做過嘅例子 1 — 講義嘅二維純整數問題</h2></div>
 
-<div class="eq"><span class="eq__lbl">問題</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Problem</span><span class="termlbl__zh">問題</span></span></span>
 Max z = 5x<sub>1</sub> + 4x<sub>2</sub><br>
 s.t. &nbsp; x<sub>1</sub> + x<sub>2</sub> ≤ 5<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 10x<sub>1</sub> + 6x<sub>2</sub> ≤ 45<br>
@@ -215,7 +215,7 @@ s.t. &nbsp; x<sub>1</sub> + x<sub>2</sub> ≤ 5<br>
 </div>
 
 <ol class="steps">
-<li><h4>初始化</h4>設 <span class="sym">z<sup>*</sup> = −∞</span>。LP 鬆弛得<span class="sym">(x<sub>1</sub>, x<sub>2</sub>) = (3.75, 1.25)</span>，<span class="sym">z = 23.75</span>。<br><strong>測試 1</strong>：23.75 > −∞，失敗。<br><strong>測試 2</strong>：可行，失敗。<br><strong>測試 3</strong>：兩個變數都係分數，失敗。<br><strong>未被 fathom。</strong></li>
+<li><h4>初始化（Initialization）</h4>設 <span class="sym">z<sup>*</sup> = −∞</span>。LP 鬆弛得<span class="sym">(x<sub>1</sub>, x<sub>2</sub>) = (3.75, 1.25)</span>，<span class="sym">z = 23.75</span>。<br><strong>測試 1</strong>：23.75 > −∞，失敗。<br><strong>測試 2</strong>：可行，失敗。<br><strong>測試 3</strong>：兩個變數都係分數，失敗。<br><strong>未被 fathom。</strong></li>
 <li><h4>第 1 次迭代 — 喺 x₁ 上分支</h4><span class="sym">x<sub>1</sub> = 3.75</span> 係第一個非整數變數，所以分支：<strong>LP1</strong> 加 <span class="sym">x<sub>1</sub> ≤ 3</span>，<strong>LP2</strong> 加 <span class="sym">x<sub>1</sub> ≥ 4</span>。</li>
 <li><h4>界定並 fathom LP1</h4>LP1 鬆弛最優解：<span class="sym">(3, 2)</span>，<span class="sym">z = 23</span>。<br>所有整數變數都係整數 ⇒ <strong>測試 3</strong>。因為 23 > −∞，更新現有最佳解：<span class="sym">x<sup>*</sup> = (3, 2)</span>，<span class="sym">z<sup>*</sup> = 23</span>。</li>
 <li><h4>界定並 fathom LP2</h4>LP2 鬆弛最優解：<span class="sym">(4, 5/6)</span>，<span class="sym">z = 70/3 ≈ 23.33</span>。<br>測試 1：23.33 > 23，失敗。測試 2：可行，失敗。測試 3：<span class="sym">x<sub>2</sub></span> 係分數，失敗。<br><strong>未被 fathom。</strong></li>
@@ -238,7 +238,7 @@ s.t. &nbsp; x<sub>1</sub> + x<sub>2</sub> ≤ 5<br>
   <span class="sym">9x<sub>1</sub> + 5x<sub>2</sub> ≤ 45</span>。
 </p>
 
-<div class="tbl-wrap"><table class=""><thead><tr><th class="c">節點</th><th class="">額外約束</th><th class="">LP 最優解</th><th class="num">z</th><th class="">結果</th></tr></thead><tbody><tr><td class="c">LP0</td><td class="">—</td><td class="">(3.75, 2.25)</td><td class="num">41.25</td><td class="">喺 x₁ 上分支</td></tr><tr><td class="c">LP1</td><td class="">x₁ ≤ 3</td><td class="">(3, 3)</td><td class="num">39</td><td class="">整數 ⇒ 測試 3；現有最佳解 → 39</td></tr><tr><td class="c">LP2</td><td class="">x₁ ≥ 4</td><td class="">(4, 1.8)</td><td class="num">41</td><td class="">41 > 39 ⇒ 未 fathom；喺 x₂ 上分支</td></tr><tr><td class="c">LP3</td><td class="">x₁≥4, x₂ ≤ 1</td><td class="">(40/9, 1)</td><td class="num">365/9 ≈ 40.56</td><td class="">未 fathom；喺 x₁ 上分支</td></tr><tr><td class="c">LP4</td><td class="">x₁≥4, x₂ ≥ 2</td><td class="">—</td><td class="num">—</td><td class="">不可行 ⇒ 測試 2</td></tr><tr><td class="c">LP5</td><td class="">x₁≥4, x₂≤1, x₁ ≤ 4</td><td class="">(4, 1)</td><td class="num">37</td><td class="">37 ≤ 39 ⇒ 測試 1</td></tr><tr><td class="c">LP6</td><td class="">x₁≥4, x₂≤1, x₁ ≥ 5</td><td class="">(5, 0)</td><td class="num">40</td><td class="">整數 ⇒ 測試 3；現有最佳解 → 40</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><caption><span class="termlbl"><span class="termlbl__en">Node Table</span><span class="termlbl__zh">節點表</span></span></caption><thead><tr><th class="c">節點</th><th class="">額外約束</th><th class="">LP 最優解</th><th class="num">z</th><th class="">結果</th></tr></thead><tbody><tr><td class="c">LP0</td><td class="">—</td><td class="">(3.75, 2.25)</td><td class="num">41.25</td><td class="">喺 x₁ 上分支</td></tr><tr><td class="c">LP1</td><td class="">x₁ ≤ 3</td><td class="">(3, 3)</td><td class="num">39</td><td class="">整數 ⇒ 測試 3；現有最佳解 → 39</td></tr><tr><td class="c">LP2</td><td class="">x₁ ≥ 4</td><td class="">(4, 1.8)</td><td class="num">41</td><td class="">41 > 39 ⇒ 未 fathom；喺 x₂ 上分支</td></tr><tr><td class="c">LP3</td><td class="">x₁≥4, x₂ ≤ 1</td><td class="">(40/9, 1)</td><td class="num">365/9 ≈ 40.56</td><td class="">未 fathom；喺 x₁ 上分支</td></tr><tr><td class="c">LP4</td><td class="">x₁≥4, x₂ ≥ 2</td><td class="">—</td><td class="num">—</td><td class="">不可行 ⇒ 測試 2</td></tr><tr><td class="c">LP5</td><td class="">x₁≥4, x₂≤1, x₁ ≤ 4</td><td class="">(4, 1)</td><td class="num">37</td><td class="">37 ≤ 39 ⇒ 測試 1</td></tr><tr><td class="c">LP6</td><td class="">x₁≥4, x₂≤1, x₁ ≥ 5</td><td class="">(5, 0)</td><td class="num">40</td><td class="">整數 ⇒ 測試 3；現有最佳解 → 40</td></tr></tbody></table></div>
 
 <p>
   留意現有最佳解嘅次序：<strong>39 → 39 → 40</strong>。最終答案係
@@ -254,7 +254,7 @@ s.t. &nbsp; x<sub>1</sub> + x<sub>2</sub> ≤ 5<br>
   呢個逼使你要對另一個仲活住嘅節點重新套用測試 1。
 </p>
 
-<div class="tbl-wrap"><table class=""><thead><tr><th class="c">節點</th><th class="">額外約束</th><th class="">LP 最優解</th><th class="num">z</th><th class="">結果</th></tr></thead><tbody><tr><td class="c">LP0</td><td class="">—</td><td class="">(1.25, 1.5, 1.75, 0)</td><td class="num">14.25</td><td class="">喺 x₁ 上分支</td></tr><tr><td class="c">LP1</td><td class="">x₁ ≤ 1</td><td class="">(1, 1.2, 1.8, 0)</td><td class="num">14.2</td><td class="">未 fathom；喺 x₂ 上分支</td></tr><tr><td class="c">LP2</td><td class="">x₁ ≥ 2</td><td class="">—</td><td class="num">—</td><td class="">不可行 ⇒ 測試 2</td></tr><tr><td class="c">LP3</td><td class="">x₁≤1, x₂ ≤ 1</td><td class="">(5/6, 1, 11/6, 0)</td><td class="num">85/6 ≈ 14.17</td><td class="">未 fathom；喺 x₁ 上分支</td></tr><tr><td class="c">LP4</td><td class="">x₁≤1, x₂ ≥ 2</td><td class="">(5/6, 2, 11/6, 0)</td><td class="num">73/6 ≈ 12.17</td><td class="">未 fathom</td></tr><tr><td class="c">LP5</td><td class="">x₁≤1, x₂≤1, x₁ ≤ 0</td><td class="">(0, 0, 2, 0.5)</td><td class="num">13.5</td><td class="">整數 ⇒ 測試 3；現有最佳解 → 13.5</td></tr><tr><td class="c">LP6</td><td class="">x₁≤1, x₂≤1, x₁ ≥ 1</td><td class="">—</td><td class="num">—</td><td class="">不可行 ⇒ 測試 2</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><caption><span class="termlbl"><span class="termlbl__en">Node Table</span><span class="termlbl__zh">節點表</span></span></caption><thead><tr><th class="c">節點</th><th class="">額外約束</th><th class="">LP 最優解</th><th class="num">z</th><th class="">結果</th></tr></thead><tbody><tr><td class="c">LP0</td><td class="">—</td><td class="">(1.25, 1.5, 1.75, 0)</td><td class="num">14.25</td><td class="">喺 x₁ 上分支</td></tr><tr><td class="c">LP1</td><td class="">x₁ ≤ 1</td><td class="">(1, 1.2, 1.8, 0)</td><td class="num">14.2</td><td class="">未 fathom；喺 x₂ 上分支</td></tr><tr><td class="c">LP2</td><td class="">x₁ ≥ 2</td><td class="">—</td><td class="num">—</td><td class="">不可行 ⇒ 測試 2</td></tr><tr><td class="c">LP3</td><td class="">x₁≤1, x₂ ≤ 1</td><td class="">(5/6, 1, 11/6, 0)</td><td class="num">85/6 ≈ 14.17</td><td class="">未 fathom；喺 x₁ 上分支</td></tr><tr><td class="c">LP4</td><td class="">x₁≤1, x₂ ≥ 2</td><td class="">(5/6, 2, 11/6, 0)</td><td class="num">73/6 ≈ 12.17</td><td class="">未 fathom</td></tr><tr><td class="c">LP5</td><td class="">x₁≤1, x₂≤1, x₁ ≤ 0</td><td class="">(0, 0, 2, 0.5)</td><td class="num">13.5</td><td class="">整數 ⇒ 測試 3；現有最佳解 → 13.5</td></tr><tr><td class="c">LP6</td><td class="">x₁≤1, x₂≤1, x₁ ≥ 1</td><td class="">—</td><td class="num">—</td><td class="">不可行 ⇒ 測試 2</td></tr></tbody></table></div>
 
 <aside class="trap"><p class="trap__lbl">易錯點</p>
 <p style="margin:0">
@@ -274,7 +274,7 @@ LP5 將 <span class="sym">z<sup>*</sup></span> 設成 13.5 之後，
   分支約束要寫喺連接邊上面。
 </p>
 
-<div class="tbl-wrap"><table class=""><thead><tr><th class="">節點標籤</th><th class="">向考官傳達嘅訊息</th></tr></thead><tbody><tr><td class="">LP<i>k</i></td><td class="">該節點嘅 LP 鬆弛最優解：點同目標值。</td></tr><tr><td class="">IP<i>k</i></td><td class="">該節點嘅整數規劃結論：現有最佳解，或者被 fathom 嘅原因。</td></tr><tr><td class="">邊上標籤</td><td class="">產生呢個子節點嘅分支約束 — 例如 <span class='sym'>x</span><sub>1</sub> ≤ 3。</td></tr><tr><td class="">fathom 原因</td><td class="">邊個測試殺死咗呢個節點：測試 1（上界 ≤ 現有最佳解）、測試 2（不可行），定測試 3（整數）。</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><caption><span class="termlbl"><span class="termlbl__en">Node Labels</span><span class="termlbl__zh">節點標籤</span></span></caption><thead><tr><th class="">節點標籤</th><th class="">向考官傳達嘅訊息</th></tr></thead><tbody><tr><td class="">LP<i>k</i></td><td class="">該節點嘅 LP 鬆弛最優解：點同目標值。</td></tr><tr><td class="">IP<i>k</i></td><td class="">該節點嘅整數規劃結論：現有最佳解，或者被 fathom 嘅原因。</td></tr><tr><td class="">邊上標籤</td><td class="">產生呢個子節點嘅分支約束 — 例如 <span class='sym'>x</span><sub>1</sub> ≤ 3。</td></tr><tr><td class="">fathom 原因</td><td class="">邊個測試殺死咗呢個節點：測試 1（上界 ≤ 現有最佳解）、測試 2（不可行），定測試 3（整數）。</td></tr></tbody></table></div>
 
 <p>
   用官方解答嘅排版：父節點喺上面，子節點喺下面，
@@ -282,13 +282,14 @@ LP5 將 <span class="sym">z<sup>*</sup></span> 設成 13.5 之後，
   <a href="assets/pdf/final-2122-solutions.pdf">打開佢</a>，模仿嗰個結構。
 </p>
 
-<div class="rule">2526 考卷實際問咗啲咩</div>
+<div class="rule">2526 考卷實際問咗啲咩（What 2526 Actually Asked）</div>
 
 <div class="grid grid--2">
   <div class="card">
     <p class="card__tag">第 2 題 · 16 分</p>
     <h3>窮舉列舉</h3>
-    <p>三個變數，上界細。先計上界，然後砌一張乾淨嘅列舉表，
+    <p>三個變數，上界細。先計 <span class="term term--zh"><span class="term__zh">列舉法</span></span> 嘅上界，
+      然後砌一張乾淨嘅列舉表，
       有可行性欄，最優嗰行加星。答案：
       <span class="sym">x<sup>*</sup> = (1, 1, 0)</span>，<span class="sym">z<sup>*</sup> = 8</span>。</p>
     <a class="card__link" href="exam-final-2526.html#q2">完整解答</a>
@@ -296,36 +297,37 @@ LP5 將 <span class="sym">z<sup>*</sup></span> 設成 13.5 之後，
   <div class="card">
     <p class="card__tag">作業 1 · 畫圖版</p>
     <h3>作業 1 第 1 題</h3>
-    <p>要求<em>用方格紙同尺手畫</em>出每個 LP 鬆弛，
+    <p>要求<em>用方格紙同尺手畫</em>出每個 <span class="term term--zh"><span class="term__zh">線性規劃鬆弛</span></span>，
       再加埋二維 PIP 同五維 BIP 嘅分支定界樹（後者用電腦 LP 求解器）。</p>
     <a class="card__link" href="assets/pdf/hw-1.pdf">打開作業</a>
   </div>
   <div class="card">
     <p class="card__tag">2122 終期 · 第 1 題 · 26 分</p>
     <h3>純方格紙嗰條題</h3>
-    <p>一個二維 PIP 嘅完整分支定界樹，每個節點（包括不可行嗰啲）
+    <p>一個二維 <span class="term"><span class="term__en">Pure Integer Programming (PIP)</span><span class="term__zh">純整數規劃</span></span> 嘅完整 <span class="term term--zh"><span class="term__zh">分支定界法</span></span> 樹，
+      每個節點（包括不可行嗰啲）
       都要一張獨立嘅圖。值 26 分 —— 比過去三年任何一條單題都多。</p>
     <a class="card__link" href="assets/pdf/final-2122-solutions.pdf">打開解答</a>
   </div>
   <div class="card">
     <p class="card__tag">1718 期中 · 第 2 題 · 40 分</p>
     <h3>一棵樹 40 分</h3>
-    <p>同樣格式，問題改成有二維 IP 加一個 ≥ 約束 ——
+    <p>同樣格式，問題改成有二維 <span class="term"><span class="term__en">Integer Programming (IP)</span><span class="term__zh">整數規劃</span></span> 加一個 ≥ 約束 ——
       留意下界約束會改變可行域嘅形狀，圖上要畫出箭嘴方向。</p>
     <a class="card__link" href="assets/pdf/midterm-1718.pdf">打開試卷</a>
   </div>
 </div>
 
-<div class="rule">答題順序 — 分支定界題必做嘅 8 步</div>
+<div class="rule">答題順序 — 分支定界題必做嘅 8 步（Eight Steps for a B&B Question）</div>
 
 <ol class="steps">
-<li><h4>寫出原問題同初始化</h4><span class="sym">z<sup>*</sup> = −∞</span>。然後做第一次界定同 fathom。</li>
-<li><h4>每個新節點先寫束縛</h4>將父節點嘅束縛同新加嗰條分支約束一齊寫出，唔好淨係寫新嗰條。</li>
-<li><h4>解 LP 鬆弛，寫出點同 z 值</h4>兩個都要寫。z 值要寫成準確分數或足夠位數。</li>
-<li><h4>逐個寫三個測試嘅結果</h4>寫“Test 1: bound 23.33 &gt; z* = 23 ⇒ failed”先有分。淨係寫個數字唔夠。</li>
+<li><h4>寫出原問題同初始化（Formulation & Initialization）</h4><span class="sym">z<sup>*</sup> = −∞</span>。然後做第一次界定同 fathom。</li>
+<li><h4>每個新節點先寫束縛（Node Constraints）</h4>將父節點嘅束縛同新加嗰條分支約束一齊寫出，唔好淨係寫新嗰條。</li>
+<li><h4>解 LP 鬆弛，寫出點同 z 值（LP Relaxation）</h4>兩個都要寫。z 值要寫成準確分數或足夠位數。</li>
+<li><h4>逐個寫三個測試嘅結果（Three Tests）</h4>寫“Test 1: bound 23.33 &gt; z* = 23 ⇒ failed”先有分。淨係寫個數字唔夠。</li>
 <li><h4>如果測試 3 通過，更新現有最佳解（Incumbent）</h4>寫明新嘅 <span class="sym">x<sup>*</sup></span> 同 <span class="sym">z<sup>*</sup></span>。呢個就係 <span class="term"><span class="term__en">Incumbent</span><span class="term__zh">當前最優解</span></span>。</li>
-<li><h4>記住重新檢查</h4>現有最佳解一變大，就返去對其他活住嘅節點重新套測試 1。</li>
-<li><h4>揀下一個分支變數</h4>自然次序下第一個非整數變數。記低你揀咗邊個同點解。</li>
+<li><h4>記住重新檢查（Re-test other Nodes）</h4>現有最佳解一變大，就返去對其他活住嘅節點重新套測試 1。</li>
+<li><h4>揀下一個分支變數（Branch Variable）</h4>自然次序下第一個非整數變數。記低你揀咗邊個同點解。</li>
 <li><h4>最後寫結論</h4>“No subproblems remain, so the optimal solution is x* = (…), z* = …”。</li>
 </ol>
 
@@ -344,7 +346,7 @@ LP5 將 <span class="sym">z<sup>*</sup></span> 設成 13.5 之後，
   </p>
 </div>
 
-<nav class="pagenav"><a class="prev" href="ch2-ip.html"><small>← 上一頁</small><strong>第2章 建模</strong></a><a class="next" href="ch0-background.html"><small>下一頁 →</small><strong>數學基礎</strong></a></nav>
+<nav class="pagenav"><a class="prev" href="ch2-ip.html"><small>← 上一頁</small><strong>第 2 章 建模</strong></a><a class="next" href="ch0-background.html"><small>下一頁 →</small><strong>第 3 章 §3.1 基礎</strong></a></nav>
     </main>
 
     <footer class="foot">

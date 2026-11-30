@@ -90,14 +90,14 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 """) + r"""
 
 """ + formula("{{lbl:Step 2 — Bounding|步驟 2 — 界定（計上界）}}", """
-解每個新子問題嘅 LP 鬆弛（兩個變數用圖形法，其他用對偶單純形法）。
+解每個新子問題嘅 LP 鬆弛（LP Relaxation；兩個變數用圖形法，其他用對偶單純形法）。
 鬆弛問題嘅最優值就係該子問題嘅<strong>上界</strong>。
 """, """鬆弛解同時用嚟做三件事：計上界、做 fathom 測試、決定下一個分支變數。""") + r"""
 
 """ + formula("{{lbl:Step 3 — Fathoming (Three Tests)|步驟 3 — Fathom — 三個測試}}", """
 <strong>測試 1：</strong>上界 ≤ <span class="sym">z*</span> ⟹ fathom<br>
 <strong>測試 2：</strong>LP 鬆弛（LP Relaxation）<strong>冇可行解</strong> ⟹ fathom<br>
-<strong>測試 3：</strong>LP 鬆弛嘅最優解喺所有整數變數上<strong>都係整數</strong> ⟹ fathom
+<strong>測試 3：</strong>LP 鬆弛嘅最優解喺所有整數變數上<strong>都係整數</strong> ⟹ fathom（剪枝）
 （若果比現有最佳解更好，就成為新嘅現有最佳解）
 """, """
 <strong>答題格式：</strong>先寫上界，再逐個測試寫明<strong>通過／失敗</strong>。
@@ -129,9 +129,9 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 """) + r"""
 
 """ + formula("{{lbl:Second-order Conditions|二階條件}}", """
-<strong>無約束：</strong><span class="sym">∇²f(x̄)</span> 正定 ⟹ 嚴格局部極小；
+<strong>無約束：</strong><span class="sym">∇²f(x̄)</span> 正定（Positive Definite）⟹ 嚴格局部極小；
 負定 ⟹ 嚴格局部極大；不定 ⟹ 鞍點。<br>
-<strong>有約束：</strong>判別只喺<strong>切空間</strong>（臨界方向）上做：
+<strong>有約束：</strong>判別只喺<strong>切空間</strong>（Tangent Space，臨界方向）上做：
 <span class="sym">{ y : ∇h(x*)<sup>T</sup>y = 0，&nbsp;∇g<sub>j</sub>(x*)<sup>T</sup>y = 0 for j ∈ A(x*) }</span>。
 """, """
 有約束嘅時候，唔可以直接睇 Hessian 正唔正定。一定要先搵一個臨界方向 y，

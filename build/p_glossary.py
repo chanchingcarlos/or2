@@ -98,7 +98,7 @@ BODY = r"""
     <li>每條術語都指返去網站對應嗰一頁，方便你即時重溫做題步驟。</li>
     <li>寫答案嗰陣：<strong>技術詞用英文</strong>（考官睇英文答卷），
       <strong>解釋用中文</strong>。呢個比例喺
-      <a href="formulas.html">公式速查表</a>最後一段有講。</li>
+      <a href="formulas.html">公式速查表</a> 最後一段有講。</li>
   </ul>
 </div>
 

@@ -24,14 +24,14 @@
 <a href="exam-day.html">考試日須知<span class="n">須知</span></a>
 <a href="exam-final-2526.html">2526 終期試逐題解<span class="n">5 題</span></a>
 <a href="past-papers.html">歷屆試卷<span class="n">3 份</span></a>
-<div class="rail__group">第一部 — 整數規劃</div>
-<a href="ch2-ip.html">第2章 建模<span class="n">建模</span></a>
-<a href="ch3-bnb.html">第2章 列舉與分支定界<span class="n">B&B</span></a>
-<div class="rail__group">第二部 — 非線性規劃</div>
-<a href="ch0-background.html">第3章 數學基礎<span class="n">基礎</span></a>
-<a href="ch4-nlp-1d.html">第4章 一維無約束<span class="n">線搜索</span></a>
-<a href="ch5-nlp-nd.html">第5章 多維無約束<span class="n">下降法</span></a>
-<a href="ch6-constrained.html" aria-current="page">第6章 約束最優化<span class="n">KKT</span></a>
+<div class="rail__group">講義第 2 章 — 整數規劃</div>
+<a href="ch2-ip.html">§2 建模<span class="n">建模</span></a>
+<a href="ch3-bnb.html">§2 列舉與分支定界<span class="n">B&B</span></a>
+<div class="rail__group">講義第 3 章 — 非線性規劃</div>
+<a href="ch0-background.html">§3.1 數學基礎<span class="n">基礎</span></a>
+<a href="ch4-nlp-1d.html">§3.2 一維無約束<span class="n">線搜索</span></a>
+<a href="ch5-nlp-nd.html">§3.3 多維無約束<span class="n">下降法</span></a>
+<a href="ch6-constrained.html" aria-current="page">§3.4–3.5 約束最優化<span class="n">KKT</span></a>
 <div class="rail__group">參考</div>
 <a href="formulas.html">公式速查表<span class="n">必背</span></a>
 <a href="glossary.html">術語對照表<span class="n">EN＋中</span></a>
@@ -53,10 +53,12 @@
     <main class="page">
 
 <div class="masthead">
-  <p class="masthead__eyebrow">第 6 章 · 約束最優化</p>
+  <p class="masthead__eyebrow">第 3 章 · 非線性規劃 — §3.4–3.5 約束最優化<span class="masthead__eyebrow__en">Chapter 3 · Nonlinear Programming — §3.4–3.5 Constrained Optimization</span></p>
   <h1>拉格朗日乘子與 KKT</h1>
   <p class="masthead__lede">
     考試最後一題，亦係最容易做錯嘅一題。一階條件係機械動作；
+  呢章嘅核心係 <span class="term"><span class="term__en">Lagrange Multiplier</span><span class="term__zh">拉格朗日乘子</span></span>（Lagrange Multiplier）、
+  <span class="term"><span class="term__en">KKT Conditions</span><span class="term__zh">庫哈－塔克條件</span></span>（KKT Conditions），同埋 <span class="term"><span class="term__en">Tangent Space</span><span class="term__zh">切空間</span></span>（Tangent Space）。
     分數係喺二階條件賺返嚟 —— 因為二階條件只可以喺<em>臨界方向</em>上做，
     即係留喺約束面上嘅方向。
   </p>
@@ -68,14 +70,14 @@
 
 <div class="rule">§6.1 — 等式約束（Equality Constraints）</div>
 
-<div class="eq"><span class="eq__lbl">問題</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Problem</span><span class="termlbl__zh">問題</span></span></span>
 Min f(x) &nbsp; s.t. &nbsp; h(x) = 0<br><br>
 其中 f, h<sub>1</sub>,…,h<sub>m</sub> : ℝ<sup>n</sup> ↦ ℝ
 </div>
 
 <div class="formula"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Lagrange Theorem — First-order Necessary Conditions</span><span class="termlbl__zh">拉格朗日定理 — 一階必要條件</span></span></span><div class="formula__body">
 假設 f, h<sub>1</sub>,…,h<sub>m</sub> ∈ C¹，<span class="sym">x<sup>*</sup></span> 係
-f 喺 <span class="sym">h(x) = 0</span> 之下嘅局部極值點，並滿足正則性條件。
+f 喺 <span class="sym">h(x) = 0</span> 之下嘅局部極值點，並滿足正則性條件（regularity condition）。
 咁存在唯一 <span class="sym">λ<sup>*</sup> ∈ ℝ<sup>m</sup></span> 使得<br><br>
 &nbsp;&nbsp; <span class="sym">∇f(x<sup>*</sup>) + Σ<sub>i=1</sub><sup>m</sup> λ<sup>*</sup><sub>i</sub> ∇h<sub>i</sub>(x<sup>*</sup>) = 0</span><br><br>
 連同 m 個約束 <span class="sym">h(x<sup>*</sup>) = 0</span>。<br><br>
@@ -93,7 +95,8 @@ f 喺 <span class="sym">h(x) = 0</span> 之下嘅局部極值點，並滿足正�
 &nbsp;&nbsp; <span class="sym">∇<sub>λ</sub>L(x<sup>*</sup>, λ<sup>*</sup>) = 0</span> &nbsp;&nbsp;(m 個方程)<br>
 等價地&nbsp; <span class="sym">∇L(x<sup>*</sup>, λ<sup>*</sup>) = 0</span>
 </div><div class="formula__note">
-<strong>正負號要睇清楚。</strong>呢門課用 <strong><span class="sym">+</span>λh(x)</strong>。
+<strong>正負號要睇清楚。</strong>呢門課用 <strong><span class="sym">+</span>λh(x)</strong>
+  （即 <span class="term"><span class="term__en">Lagrangian</span><span class="term__zh">拉格朗日函數</span></span> 嘅 + 慣例）。
 有啲教科書用 <strong><span class="sym">−</span>λh(x)</strong>，會令每個乘子嘅符號反轉。
 考試答案全程用 <span class="sym">+</span> 慣例 ——
 例如 2526 份卷喺 <span class="sym">x<sup>*</sup> = [±1, 0]<sup>T</sup></span>
@@ -101,7 +104,7 @@ f 喺 <span class="sym">h(x) = 0</span> 之下嘅局部極值點，並滿足正�
 兩個混埋就係最常見嘅失分原因。
 </div></div>
 
-<section class="tool"><div class="tool__hd"><h3 class="tool__t">拉格朗日 / KKT 助手 — 自動行一次</h3><span class="tool__badge">互動工具</span></div><p class="tool__hint">
+<section class="tool"><div class="tool__hd"><h3 class="tool__t">Lagrangian / KKT Helper — 自動行一次</h3><span class="tool__badge">互動工具</span></div><p class="tool__hint">
 填入 <span class="sym">f(x₁,x₂)</span> 同 <span class="sym">h(x₁,x₂)</span>
 （用 <code>x1</code>、<code>x2</code> 代表兩個變數，<code>e</code> 當自然對數底數用，
 括號、<code>^</code> 次方、<code>sin/cos/exp/ln/sqrt</code> 都支援），
@@ -158,7 +161,7 @@ Lagrangian 嘅 Hessian 喺解度點經常係不定，甚至負定，
 <p>
   喺 <span class="sym">n</span> 維度有 <span class="sym">m</span> 個等式約束，
   臨界方向構成一個 <span class="sym">(n − m)</span> 維子空間 ——
-  呢個就係 <span class="term"><span class="term__en">Tangent Space</span><span class="term__zh">切空間</span></span>（切空間）。
+  呢個就係 <span class="term term--zh"><span class="term__zh">切空間</span></span>（切空間）。
   喺考試用嘅二維一約束情況，條件
   <span class="sym">∇h(x<sup>*</sup>)<sup>T</sup>y = 0</span> 簡化成一個線性關係，
   直接參數化就得。
@@ -185,7 +188,7 @@ Lagrangian 嘅 Hessian 喺解度點經常係不定，甚至負定，
 
 <div class="subhead"><span class="subhead__n">6.3</span><h2>做過嘅例子 — Example 6.1</h2></div>
 
-<div class="eq"><span class="eq__tag">Example 6.1</span><span class="eq__lbl">問題同解答</span>
+<div class="eq"><span class="eq__tag">Example 6.1</span><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Worked Example 6.1</span><span class="termlbl__zh">做過嘅例子</span></span></span>
 Min f(x) = x<sub>1</sub>² + x<sub>2</sub>² &nbsp; s.t. &nbsp; h(x) = x<sub>1</sub> + x<sub>2</sub> − 1 = 0<br><br>
 L(x, λ) = x<sub>1</sub>² + x<sub>2</sub>² + λ(x<sub>1</sub> + x<sub>2</sub> − 1)<br>
 ∇L = [2x<sub>1</sub> + λ, &nbsp; 2x<sub>2</sub> + λ, &nbsp; x<sub>1</sub> + x<sub>2</sub> − 1]<sup>T</sup><br>
@@ -198,7 +201,7 @@ L(x, λ) = x<sub>1</sub>² + x<sub>2</sub>² + λ(x<sub>1</sub> + x<sub>2</sub> 
 
 <div class="rule">§6.2 — 不等式約束（Inequality Constraints / KKT Conditions）</div>
 
-<div class="eq"><span class="eq__lbl">問題</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Problem</span><span class="termlbl__zh">問題</span></span></span>
 Min f(x) &nbsp; s.t. &nbsp; h(x) = 0 &nbsp; 同埋 g(x) ≤ 0<br><br>
 其中 f, h<sub>1</sub>,…,h<sub>m</sub>, g<sub>1</sub>,…,g<sub>r</sub> ∈ C¹
 </div>
@@ -211,7 +214,8 @@ Min f(x) &nbsp; s.t. &nbsp; h(x) = 0 &nbsp; 同埋 g(x) ≤ 0<br><br>
 &nbsp;&nbsp;2. <span class="sym">μ<sup>*</sup><sub>j</sub>g<sub>j</sub>(x<sup>*</sup>) = 0</span>, &nbsp; for j = 1,…,r<br>
 &nbsp;&nbsp;3. <span class="sym">μ<sup>*</sup><sub>j</sub> ≥ 0</span>, &nbsp; for j = 1,…,r<br><br>
 注意：如果 <span class="sym">g<sub>j</sub>(x<sup>*</sup>) &lt; 0</span>（約束<em>唔起作用</em>），
-咁 <span class="sym">μ<sup>*</sup><sub>j</sub> = 0</span>。
+咁 <span class="sym">μ<sup>*</sup><sub>j</sub> = 0</span> —— 呢個就係
+<span class="term"><span class="term__en">Complementary Slackness</span><span class="term__zh">互補條件</span></span>。
 </div>
 
 <div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">The Lagrangian</span><span class="termlbl__zh">拉格朗日函數</span></span></span>
@@ -219,14 +223,14 @@ L(x, λ, μ) = f(x) + Σ<sub>i</sub> λ<sub>i</sub>h<sub>i</sub>(x) + Σ<sub>j</
 </div>
 
 <p>
-  <span class="term"><span class="term__en">Complementary Slackness</span><span class="term__zh">互補條件</span></span> <span class="sym">μ<sub>j</sub>g<sub>j</sub>(x) = 0</span> 係 KKT 嘅核心：
+  <span class="term term--zh"><span class="term__zh">互補條件</span></span> <span class="sym">μ<sub>j</sub>g<sub>j</sub>(x) = 0</span> 係 KKT 嘅核心：
   佢話一個約束鬆嘅時候乘子係<em>零</em>，
   而乘子只可以喺約束<em>剛好綁住</em>嗰陣先可能非零。
 </p>
 
 <div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Second-order Necessary Conditions (KKT)</span><span class="termlbl__zh">二階必要條件（KKT）</span></span></span>
 令 <span class="sym">A(x<sup>*</sup>) = { j : g<sub>j</sub>(x<sup>*</sup>) = 0</span> 為
-<strong>起作用</strong>約束嘅集合。咁存在 <span class="sym">λ<sup>*</sup></span>,
+<strong><span class="term"><span class="term__en">Binding Constraint</span><span class="term__zh">起作用嘅約束</span></span>（起作用約束）</strong>嘅集合。咁存在 <span class="sym">λ<sup>*</sup></span>,
 <span class="sym">μ<sup>*</sup></span> 使得：<br>
 &nbsp;&nbsp;1. <span class="sym">g(x<sup>*</sup>) ≤ 0</span>, &nbsp; 2. <span class="sym">h(x<sup>*</sup>) = 0</span>,
 &nbsp; 3. <span class="sym">∇<sub>x</sub>L(x<sup>*</sup>, λ<sup>*</sup>, μ<sup>*</sup>) = 0</span><br>
@@ -246,7 +250,7 @@ L(x, λ, μ) = f(x) + Σ<sub>i</sub> λ<sub>i</sub>h<sub>i</sub>(x) + Σ<sub>j</
 <span class="sym">μ<sup>*</sup><sub>j</sub> = 0</span> for <span class="sym">j ∉ A(x<sup>*</sup>)</span><br>
 &nbsp;&nbsp;6. <span class="sym">y<sup>T</sup>∇²<sub>xx</sub>L(x<sup>*</sup>, λ<sup>*</sup>, μ<sup>*</sup>)y &gt; 0</span>
 對所有臨界方向 <span class="sym">y</span><br><br>
-咁 <span class="sym">x<sup>*</sup></span> 係<strong>嚴格局部極小點</strong>。
+咁 <span class="sym">x<sup>*</sup></span> 係<strong><span class="term term--zh"><span class="term__zh">嚴格局部極小點</span></span></strong>。
 </div>
 
 <aside class="trap"><p class="trap__lbl">易錯點</p>
@@ -270,7 +274,7 @@ L(x, λ, μ) = f(x) + Σ<sub>i</sub> λ<sub>i</sub>h<sub>i</sub>(x) + Σ<sub>j</
   約束 <span class="sym">g(x) = 2x<sub>1</sub>² + 4x<sub>2</sub>² − 1 ≤ 0</span>：
 </p>
 
-<div class="eq"><span class="eq__lbl">KKT 方程組</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">KKT System of Equations</span><span class="termlbl__zh">KKT 方程組</span></span></span>
 L(x, μ) = x<sub>1</sub>² + x<sub>2</sub>²[ln x<sub>2</sub>]² + μ(2x<sub>1</sub>² + 4x<sub>2</sub>² − 1)<br><br>
 (1) 2x<sub>1</sub>² + 4x<sub>2</sub>² − 1 ≤ 0<br>
 (2) 2x<sub>1</sub>(1 + 2μ) = 0<br>
@@ -279,7 +283,7 @@ L(x, μ) = x<sub>1</sub>² + x<sub>2</sub>²[ln x<sub>2</sub>]² + μ(2x<sub>1</
 (5) μ ≥ 0, &nbsp; x<sub>2</sub> > 0
 </div>
 
-<div class="eq"><span class="eq__lbl">分情況討論 — 永遠要按 μ 拆</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Case Analysis by μ</span><span class="termlbl__zh">分情況討論</span></span></span>
 <b>情況 A：μ* = 0。</b> (2) ⇒ <span class="sym">x<sub>1</sub> = 0</span>。
 (3) ⇒ <span class="sym">ln x<sub>2</sub>[ln x<sub>2</sub> + 1] = 0</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;⇒ <span class="sym">x<sub>2</sub> = 1</span> 或
@@ -295,7 +299,7 @@ L(x, μ) = x<sub>1</sub>² + x<sub>2</sub>²[ln x<sub>2</sub>]² + μ(2x<sub>1</
 &nbsp;&nbsp;(約束<strong>起作用</strong>)
 </div>
 
-<div class="eq"><span class="eq__lbl">二階判別結論</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Second-order Test Conclusions</span><span class="termlbl__zh">二階判別結論</span></span></span>
 ∇²<sub>xx</sub>L(x, μ) = [[2 + 4μ, 0],[0, 2[ln x<sub>2</sub>]² + 6 ln x<sub>2</sub> + 2 + 8μ]]<br><br>
 <b>喺 x<sup>a</sup> = [0, e<sup>−1</sup>]<sup>T</sup>, μ = 0：</b>&nbsp;
 <span class="sym">∇²<sub>xx</sub>L = [[2, 0],[0, −2]]</span><br>
@@ -330,16 +334,16 @@ L(x, μ) = x<sub>1</sub>² + x<sub>2</sub>²[ln x<sub>2</sub>]² + μ(2x<sub>1</
 
 <div class="rule">一頁總結 — 呢五步就夠應付全章（One-page Summary）</div>
 
-<div class="kgrid"><div class="kcard kcard--err"><p class="kcard__t">① 符號慣例</p><p class="kcard__b">呢門課用 <strong>+λh(x)</strong>。用一套就一路用落去，唔好中途轉。</p></div>
-<div class="kcard kcard--teal"><p class="kcard__t">② 一階條件</p><p class="kcard__b">等式：<strong>∇L = 0</strong> + <strong>h(x) = 0</strong>。n+m 個方程、n+m 個未知數。</p></div>
-<div class="kcard kcard--amber"><p class="kcard__t">③ 唔等式要拆情況</p><p class="kcard__b">每條約束分 <strong>μ = 0</strong>（唔起作用）同 <strong>g = 0</strong>（起作用）兩種，逐個搵。</p></div>
-<div class="kcard kcard--err"><p class="kcard__t">④ 臨界方向</p><p class="kcard__b">只喺滿足 <strong>∇h(x*)ᵀy = 0</strong> 嘅方向上做二階測試 —— 唔係全方向。</p></div>
-<div class="kcard kcard--moss"><p class="kcard__t">⑤ 二次型要對所有 y</p><p class="kcard__b">寫成 <strong>ky² &gt; 0</strong> 咁就證明咗“對所有”；只驗一個 y 唔夠。</p></div>
-<div class="kcard kcard--teal"><p class="kcard__t">⑥ 充分 vs 必要</p><p class="kcard__b"><strong>&gt; 0</strong> = 嚴格局部極小（充分）；<strong>≥ 0</strong> = 二階必要；<strong>= 0</strong> = 判斷唔到。</p></div></div>
+<div class="kgrid"><div class="kcard kcard--copper"><p class="kcard__t">① 符號慣例</p><p class="kcard__b">呢門課用 <strong>+λh(x)</strong>。用一套就一路用落去，唔好中途轉。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">② 一階條件</p><p class="kcard__b">等式：<strong>∇L = 0</strong> + <strong>h(x) = 0</strong>。n+m 個方程、n+m 個未知數。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">③ 唔等式要拆情況</p><p class="kcard__b">每條約束分 <strong>μ = 0</strong>（唔起作用）同 <strong>g = 0</strong>（起作用）兩種，逐個搵。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">④ 臨界方向</p><p class="kcard__b">只喺滿足 <strong>∇h(x*)ᵀy = 0</strong> 嘅方向上做二階測試 —— 唔係全方向。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">⑤ 二次型要對所有 y（Quadratic Form）</p><p class="kcard__b">寫成 <strong>ky² &gt; 0</strong> 咁就證明咗“對所有”；只驗一個 y 唔夠。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">⑥ 充分 vs 必要</p><p class="kcard__b"><strong>&gt; 0</strong> = 嚴格局部極小（充分）；<strong>≥ 0</strong> = 二階必要；<strong>= 0</strong> = 判斷唔到。</p></div></div>
 
 <div class="rule">呢一章點樣出現喺考試</div>
 
-<div class="tbl-wrap"><table class=""><thead><tr><th class="">試卷</th><th class="">題目</th><th class="">類型</th></tr></thead><tbody><tr><td class=""><strong>2526 終期</strong></td><td class="">第 5 題 · 19 分</td><td class="">等式約束：Lagrangian、兩個局部極值點、對其中一個做二階測試</td></tr><tr><td class="">2122 終期</td><td class="">第 4 題 · 21 分</td><td class="">等式約束配三次式 — 三個局部極值點，測其中一個</td></tr><tr><td class="">1718 終期</td><td class="">第 3(d) 題 · 21 分</td><td class=""><strong>不等式</strong>約束：KKT 一階條件，然後二階</td></tr><tr><td class="">作業 3 第 2 題</td><td class="">50 分</td><td class="">不等式：按 μ 分情況嘅 KKT</td></tr><tr><td class="">作業 5 第 1–4 題</td><td class="">50 分</td><td class="">兩條等式約束同兩條不等式約束</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><caption><span class="termlbl"><span class="termlbl__en">Appearances in Past Papers</span><span class="termlbl__zh">呢一章點樣出現喺考試</span></span></caption><thead><tr><th class="">試卷</th><th class="">題目</th><th class="">類型</th></tr></thead><tbody><tr><td class=""><strong>2526 終期</strong></td><td class="">第 5 題 · 19 分</td><td class="">等式約束：Lagrangian、兩個局部極值點、對其中一個做二階測試</td></tr><tr><td class="">2122 終期</td><td class="">第 4 題 · 21 分</td><td class="">等式約束配三次式 — 三個局部極值點，測其中一個</td></tr><tr><td class="">1718 終期</td><td class="">第 3(d) 題 · 21 分</td><td class=""><strong>不等式</strong>約束：KKT 一階條件，然後二階</td></tr><tr><td class="">作業 3 第 2 題</td><td class="">50 分</td><td class="">不等式：按 μ 分情況嘅 KKT</td></tr><tr><td class="">作業 5 第 1–4 題</td><td class="">50 分</td><td class="">兩條等式約束同兩條不等式約束</td></tr></tbody></table></div>
 
 <div class="rule">出處</div>
 
@@ -357,11 +361,11 @@ L(x, μ) = x<sub>1</sub>² + x<sub>2</sub>²[ln x<sub>2</sub>]² + μ(2x<sub>1</
     第 6 章完成咗第 3 至 6 章。而家返去
     <a href="exam-final-2526.html"><strong>2526 終期試逐題解</strong></a>，
     喺限時情況下做完五條題，然後用
-    <a href="formulas.html"><strong>公式速查表</strong></a>做最後溫習。
+    <a href="formulas.html"><strong>公式速查表</strong></a> 做最後溫習。
   </p>
 </div>
 
-<nav class="pagenav"><a class="prev" href="ch5-nlp-nd.html"><small>← 上一頁</small><strong>多維下降法</strong></a><a class="next" href="formulas.html"><small>下一頁 →</small><strong>公式速查表</strong></a></nav>
+<nav class="pagenav"><a class="prev" href="ch5-nlp-nd.html"><small>← 上一頁</small><strong>第 3 章 §3.3 下降法</strong></a><a class="next" href="formulas.html"><small>下一頁 →</small><strong>公式速查表</strong></a></nav>
     </main>
 
     <footer class="foot">

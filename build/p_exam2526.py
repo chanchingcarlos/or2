@@ -117,7 +117,7 @@ BODY = r"""
 ]) + r"""
 
 """ + steps([
-    ("第四步：加連結約束",
+    ("第四步：加連結約束（Linking Constraints）",
      "<span class=\"sym\">x<sub>1</sub> ≤ M<sub>1</sub>y<sub>1</sub></span>，"
      "<span class=\"sym\">x<sub>2</sub> ≤ M<sub>2</sub>y<sub>2</sub></span>，"
      "<span class=\"sym\">x<sub>3</sub> ≤ M<sub>3</sub>y<sub>3</sub></span><br>"
@@ -130,7 +130,7 @@ BODY = r"""
      "<span class=\"sym\">M<sub>2</sub> = min{⌊480/5⌋, ⌊320/4⌋} = min{96, 80} = 80</span><br>"
      "<span class=\"sym\">x<sub>3</sub></span> 出現在兩條約束：<br>"
      "<span class=\"sym\">M<sub>3</sub> = min{⌊480/6⌋, ⌊150/2⌋} = min{80, 75} = 75</span>"),
-    ("第六步：加“最多兩種”限制",
+    ("第六步：加“最多兩種”限制（Big-M Constants）",
      "<span class=\"sym\">y<sub>1</sub> + y<sub>2</sub> + y<sub>3</sub> ≤ 2</span>"),
 ]) + r"""
 
@@ -192,12 +192,12 @@ s.t. &nbsp;8x₁ + 5x₂ + 6x₃ ≤ 480<br>
 """) + r"""
 
 """ + steps([
-    ("第一步：計上界",
+    ("第一步：計上界（Upper Bounds）",
      "<span class=\"sym\">x₁ ≤ ⌊150/3⌋ = 50</span>（由原料約束）<br>"
      "<span class=\"sym\">x₂ ≤ ⌊150/2⌋ = 75</span>（由原料約束）<br>"
      "<span class=\"sym\">x₃ ≤ ⌊120/4⌋ = 30</span>（由第三條約束）<br>"
      "取所有約束之中最細嗰個：<strong>x₁ ≤ 50，x₂ ≤ 75，x₃ ≤ 30</strong>。"),
-    ("第二步：砌列舉表",
+    ("第二步：砌列舉表（Enumeration Table）",
      "由 <span class=\"sym\">x₁</span> 最大值開始，固定 <span class=\"sym\">x₁</span>，"
      "再枚舉 <span class=\"sym\">x₂</span>，再枚舉 <span class=\"sym\">x₃</span>，"
      "計 <span class=\"sym\">z = 2x₁ + 3x₂ + 4x₃</span>。<br>"
@@ -485,7 +485,7 @@ s.t. &nbsp;8x₁ + 5x₂ + 6x₃ ≤ 480<br>
      "<span class=\"sym\">−x₁² + x₂e<sup>x₂</sup>/(x₂+1)² + λ = 0</span>　(3)<br>"
      "<span class=\"sym\">−x₁² + x₂ + 1 = 0</span>　(1)"),
     ("第三步：代入 x₂ = 0",
-     "題目 (b) 特別要求 <span class=\"sym\">x₂ = 0</span> 的解。"
+     "題目 (b) 特別要求 <span class=\"sym\">x₂ = 0</span> 嘅解。"
      "代 (1)：<span class=\"sym\">−x₁² + 1 = 0</span> ⟹ <span class=\"sym\">x₁ = ±1</span>。<br>"
      "代 (2)：<span class=\"sym\">2x₁ − 2λx₁ = 0</span> ⟹ <span class=\"sym\">λ* = 1</span>。<br>"
      "再核對 (3)：<span class=\"sym\">−1 + 0 + 1 = 0</span>（兩個 x₁ 都啱）"),

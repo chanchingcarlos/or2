@@ -24,14 +24,14 @@
 <a href="exam-day.html">考試日須知<span class="n">須知</span></a>
 <a href="exam-final-2526.html">2526 終期試逐題解<span class="n">5 題</span></a>
 <a href="past-papers.html">歷屆試卷<span class="n">3 份</span></a>
-<div class="rail__group">第一部 — 整數規劃</div>
-<a href="ch2-ip.html">第2章 建模<span class="n">建模</span></a>
-<a href="ch3-bnb.html">第2章 列舉與分支定界<span class="n">B&B</span></a>
-<div class="rail__group">第二部 — 非線性規劃</div>
-<a href="ch0-background.html" aria-current="page">第3章 數學基礎<span class="n">基礎</span></a>
-<a href="ch4-nlp-1d.html">第4章 一維無約束<span class="n">線搜索</span></a>
-<a href="ch5-nlp-nd.html">第5章 多維無約束<span class="n">下降法</span></a>
-<a href="ch6-constrained.html">第6章 約束最優化<span class="n">KKT</span></a>
+<div class="rail__group">講義第 2 章 — 整數規劃</div>
+<a href="ch2-ip.html">§2 建模<span class="n">建模</span></a>
+<a href="ch3-bnb.html">§2 列舉與分支定界<span class="n">B&B</span></a>
+<div class="rail__group">講義第 3 章 — 非線性規劃</div>
+<a href="ch0-background.html" aria-current="page">§3.1 數學基礎<span class="n">基礎</span></a>
+<a href="ch4-nlp-1d.html">§3.2 一維無約束<span class="n">線搜索</span></a>
+<a href="ch5-nlp-nd.html">§3.3 多維無約束<span class="n">下降法</span></a>
+<a href="ch6-constrained.html">§3.4–3.5 約束最優化<span class="n">KKT</span></a>
 <div class="rail__group">參考</div>
 <a href="formulas.html">公式速查表<span class="n">必背</span></a>
 <a href="glossary.html">術語對照表<span class="n">EN＋中</span></a>
@@ -53,7 +53,7 @@
     <main class="page">
 
 <div class="masthead">
-  <p class="masthead__eyebrow">第 3 章 · 非線性規劃嘅數學基礎</p>
+  <p class="masthead__eyebrow">第 3 章 · 非線性規劃 — §3.1 數學基礎<span class="masthead__eyebrow__en">Chapter 3 · Nonlinear Programming — §3.1 Preliminaries</span></p>
   <h1>數學基礎</h1>
   <p class="masthead__lede">
     集合、凸性、微積分、泰勒定理，同埋判斷矩陣正定嘅三個方法。
@@ -66,7 +66,7 @@
   </p>
 </div>
 
-<div class="rule">§3.1 — 集合</div>
+<div class="rule">§3.1 — 集合（Sets）</div>
 
 <div class="tbl-wrap"><table class=""><thead><tr><th class="">記號</th><th class="">定義</th></tr></thead><tbody><tr><td class="">{a, b}</td><td class="">剛好包含兩個元素嘅集合</td></tr><tr><td class="">(a, b)</td><td class="">{x : a &lt; x &lt; b} — 開區間</td></tr><tr><td class="">[a, b]</td><td class="">{x : a ≤ x ≤ b} — 閉區間</td></tr><tr><td class="">(a, b]</td><td class="">{x : a &lt; x ≤ b}</td></tr><tr><td class="">[a, b)</td><td class="">{x : a ≤ x &lt; b}</td></tr><tr><td class="">ℝ<sup>n</sup></td><td class="">{[x<sub>1</sub>,…,x<sub>n</sub>]<sup>T</sup> : −∞ &lt; x<sub>j</sub> &lt; +∞}</td></tr></tbody></table></div>
 
@@ -77,7 +77,7 @@
   通常只想要一個簡短嘅分類，唔使過程。呢啲要記熟：
 </p>
 
-<div class="tbl-wrap"><table class=""><thead><tr><th class="">性質</th><th class="">判斷方法</th><th class="">例子</th></tr></thead><tbody><tr><td class=""><strong>開集</strong></td><td class="">S 內每個點都係一個完全包含喺 S 內嘅球嘅中心</td><td class="">ℝ<sup>n</sup>、∅、(a, b) 係開嘅。(a, b] <em>唔係</em>。</td></tr><tr><td class=""><strong>閉集</strong></td><td class="">補集 S′ 係開嘅</td><td class="">ℝ<sup>n</sup>、∅、[a, b] 係閉嘅。(a, b) <em>唔係</em>。</td></tr><tr><td class=""><strong>內部</strong></td><td class="">S 內可以作為球心嘅點嘅集合</td><td class="">int(a, b) = (a, b)；int(a, b] = (a, b)；int[a, b) = (a, b)。</td></tr><tr><td class=""><strong>有界</strong></td><td class="">可以被一個半徑夠大嘅球包含</td><td class="">(a, b) 同 [a, b] 都係有界嘅。</td></tr><tr><td class=""><strong>緊緻</strong></td><td class="">閉而且有界</td><td class="">[a, b] 係緊緻嘅。</td></tr><tr><td class=""><strong>凸</strong></td><td class="">對所有 λ ∈ [0, 1]，λx̄ + (1−λ)x̂ ∈ S</td><td class="">{x : Ax ≤ b} 係凸嘅。</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><caption><span class="termlbl"><span class="termlbl__en">Set Properties</span><span class="termlbl__zh">集合性質</span></span></caption><thead><tr><th class="">性質</th><th class="">判斷方法</th><th class="">例子</th></tr></thead><tbody><tr><td class=""><strong>開集</strong></td><td class="">S 內每個點都係一個完全包含喺 S 內嘅球嘅中心</td><td class="">ℝ<sup>n</sup>、∅、(a, b) 係開嘅。(a, b] <em>唔係</em>。</td></tr><tr><td class=""><strong>閉集</strong></td><td class="">補集 S′ 係開嘅</td><td class="">ℝ<sup>n</sup>、∅、[a, b] 係閉嘅。(a, b) <em>唔係</em>。</td></tr><tr><td class=""><strong>內部</strong></td><td class="">S 內可以作為球心嘅點嘅集合</td><td class="">int(a, b) = (a, b)；int(a, b] = (a, b)；int[a, b) = (a, b)。</td></tr><tr><td class=""><strong>有界</strong></td><td class="">可以被一個半徑夠大嘅球包含</td><td class="">(a, b) 同 [a, b] 都係有界嘅。</td></tr><tr><td class=""><strong>緊緻</strong></td><td class="">閉而且有界</td><td class="">[a, b] 係緊緻嘅。</td></tr><tr><td class=""><strong>凸（Convex）</strong></td><td class="">對所有 λ ∈ [0, 1]，λx̄ + (1−λ)x̂ ∈ S</td><td class="">{x : Ax ≤ b} 係凸嘅。</td></tr></tbody></table></div>
 
 <aside class="trap"><p class="trap__lbl">易錯點</p>
 <p style="margin:0">
@@ -88,12 +88,12 @@
 </p>
 </aside>
 
-<div class="subhead"><span class="subhead__n">3.2</span><h2>凸函數與凹函數</h2></div>
+<div class="subhead"><span class="subhead__n">3.2</span><h2>凸函數與凹函數（Convex and Concave Functions）</h2></div>
 
 <div class="formula"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Definition (univariate)</span><span class="termlbl__zh">定義（單變數）</span></span></span><div class="formula__body">
-<span class="sym">f</span> 係<strong>凸</strong> ⟺
+<span class="sym">f</span> 係<strong>凸（Convex）</strong> ⟺
 <span class="sym">f(λx̄ + (1−λ)x̂) ≤ λf(x̄) + (1−λ)f(x̂)</span>，對所有 <span class="sym">0 &lt; λ &lt; 1</span><br>
-<span class="sym">f</span> 係<strong>嚴格凸</strong> ⟺ 將 <span class="sym">≤</span> 換成 <span class="sym">&lt;</span><br>
+<span class="sym">f</span> 係<strong>嚴格凸（Strictly Convex）</strong> ⟺ 將 <span class="sym">≤</span> 換成 <span class="sym">&lt;</span><br>
 <span class="sym">f</span> 係<strong>凹</strong> ⟺ <span class="sym">−f</span> 係凸（等價地，<span class="sym">≤</span> 換成 <span class="sym">≥</span>）
 </div><div class="formula__note">
 <strong>答題要寫嘅句式：</strong>
@@ -108,13 +108,13 @@ for all <span class="sym">x</span>”。呢句照抄就得。
 &nbsp;&nbsp;凹 ⟺ <span class="sym">f″(x) ≤ 0</span> &nbsp;·&nbsp;
 嚴格凹如果 <span class="sym">f″(x) &lt; 0</span>（充分但非必要）<br><br>
 <b>多變數</b>（如果所有二階偏導都存在）：<br>
-&nbsp;&nbsp;凸 ⟺ <span class="sym">∇²f(x)</span> 對所有 <span class="sym">x</span> 半正定<br>
-&nbsp;&nbsp;嚴格凸如果 <span class="sym">∇²f(x)</span> 對所有 <span class="sym">x</span> 正定（充分但非必要）<br>
+&nbsp;&nbsp;凸 ⟺ <span class="sym">∇²f(x)</span> 對所有 <span class="sym">x</span> 半正定（PSD）<br>
+&nbsp;&nbsp;嚴格凸如果 <span class="sym">∇²f(x)</span> 對所有 <span class="sym">x</span> 正定（PD，充分但非必要）<br>
 &nbsp;&nbsp;凹 ⟺ <span class="sym">∇²f(x)</span> 對所有 <span class="sym">x</span> 半負定<br>
 &nbsp;&nbsp;嚴格凹如果 <span class="sym">∇²f(x)</span> 對所有 <span class="sym">x</span> 負定（充分但非必要）
 </div><div class="formula__note">
 單變數嗰啲係<strong>等價</strong>；多變數嘅“嚴格”情形只係充分條件。
-考試會利用呢點：它要求你用 Hessian 正定去證明嚴格凸 —— 咁做係啱嘅。
+考試會利用呢點：它要求你用 <span class="term"><span class="term__en">Hessian Matrix</span><span class="term__zh">海森矩陣</span></span> 正定去證明嚴格凸 —— 咁做係啱嘅。
 </div></div>
 
 <p>
@@ -130,9 +130,10 @@ for all <span class="sym">x</span>”。呢句照抄就得。
   呢個係第二部分最多被用到嘅工具。總共有三個測試：
   <span class="term"><span class="term__en">Positive Definite (PD)</span><span class="term__zh">正定</span></span>、<span class="term"><span class="term__en">Positive Semidefinite (PSD)</span><span class="term__zh">半正定</span></span>、<span class="term"><span class="term__en">Indefinite</span><span class="term__zh">不定</span></span>。
   最重要嘅係知道每條題目要求邊一個，同埋每個測試究竟要求啲咩。
+  呢三個定性分別係 <span class="term term--zh"><span class="term__zh">正定</span></span>、<span class="term term--zh"><span class="term__zh">半正定</span></span>、<span class="term term--zh"><span class="term__zh">不定</span></span>。
 </p>
 
-<div class="tbl-wrap"><table class=""><thead><tr><th class="">測試</th><th class="">正定 iff</th><th class="">半正定 iff</th><th class="">代價</th></tr></thead><tbody><tr><td class=""><strong>特徵值</strong></td><td class="">所有特徵值都係實而且正</td><td class="">所有特徵值都係實而且非負</td><td class="">要計特徵多項式</td></tr><tr><td class=""><strong>首領主子式</strong><br>（Sylvester's Criterion）</td><td class="">所有<em>首領</em>主子式都為正：<br>a<sub>11</sub> &gt; 0，左上 2×2 行列式 &gt; 0，…</td><td class="">—（一般情況唔適用）</td><td class=""><strong>最易用</strong> —— 唔使計特徵值</td></tr><tr><td class=""><strong>主子式</strong></td><td class="">所有主子式都為正</td><td class="">所有主子式都非負</td><td class="">指數級；很少用</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><caption><span class="termlbl"><span class="termlbl__en">Three Tests</span><span class="termlbl__zh">三個定性測試</span></span></caption><thead><tr><th class="">測試</th><th class="">正定 iff</th><th class="">半正定 iff</th><th class="">代價</th></tr></thead><tbody><tr><td class=""><strong>特徵值</strong>（Eigenvalues）</td><td class="">所有特徵值都係實而且正</td><td class="">所有特徵值都係實而且非負</td><td class="">要計特徵多項式</td></tr><tr><td class=""><strong>首領主子式</strong><br>（Sylvester's Criterion）</td><td class="">所有<em>首領</em>主子式都為正（Leading Principal Minors）：<br>a<sub>11</sub> &gt; 0，左上 2×2 行列式 &gt; 0，…</td><td class="">—（一般情況唔適用）</td><td class=""><strong>最易用</strong> —— 唔使計特徵值</td></tr><tr><td class=""><strong>主子式</strong>（All Principal Minors）</td><td class="">所有主子式都為正</td><td class="">所有主子式都非負</td><td class="">指數級；很少用</td></tr></tbody></table></div>
 
 <div class="formula"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Leading Principal Minors Test</span><span class="termlbl__zh">首領主子式測試</span></span></span><div class="formula__body">
 A（實對稱）係<strong>正定</strong> ⟺<br>
@@ -145,7 +146,7 @@ det[[a<sub>11</sub>,…,a<sub>1n</sub>],[…, …], […, a<sub>nn</sub>]] &gt; 
 <span class="sym">a<sub>11</sub>a<sub>22</sub> − a<sub>12</sub>² &gt; 0</span>。
 </div></div>
 
-<section class="tool"><div class="tool__hd"><h3 class="tool__t">2×2 Hessian 正定檢查器</h3><span class="tool__badge">互動工具</span></div><p class="tool__hint">
+<section class="tool"><div class="tool__hd"><h3 class="tool__t">2×2 Hessian Positive Definiteness Checker</h3><span class="tool__badge">互動工具</span></div><p class="tool__hint">
 考試成日都要判斷一個 2×2 對稱矩陣係正定、半正定、定係不定。
 填入三個數，佢即刻會幫你計行列式同畀結論，
 仲會話你知呢個結論對答題簿有咩意義（正定 → 嚴格凸 → 係極小點）。
@@ -165,12 +166,12 @@ det[[a<sub>11</sub>,…,a<sub>1n</sub>],[…, …], […, a<sub>nn</sub>]] &gt; 
   如果一個矩陣既唔係半正定又唔係半負定，就係 <strong><span class="term term--zh"><span class="term__zh">不定</span></span>（不定）</strong>。
 </p>
 
-<div class="eq"><span class="eq__tag">Example 3.17</span><span class="eq__lbl">做過嘅例子 — 不定</span>
+<div class="eq"><span class="eq__tag">Example 3.17</span><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Worked Example — Indefinite</span><span class="termlbl__zh">做過嘅例子 — 不定</span></span></span>
 f(x) = 3x<sub>1</sub><sup>2</sup> + 4x<sub>1</sub>x<sub>2</sub> + x<sub>2</sub><sup>2</sup><br><br>
 ∇²f = [[6, 4],[4, 2]] &nbsp;&nbsp;·&nbsp;&nbsp; 特徵值 8 同 0 &nbsp;→&nbsp; 半正定
 </div>
 
-<div class="eq"><span class="eq__tag">Example 3.16</span><span class="eq__lbl">做過嘅例子 — 嚴格凹</span>
+<div class="eq"><span class="eq__tag">Example 3.16</span><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Worked Example — Strictly Concave</span><span class="termlbl__zh">做過嘅例子 — 嚴格凹</span></span></span>
 f(x) = x<sub>1</sub>x<sub>2</sub> − x<sub>2</sub><sup>2</sup> − 2x<sub>2</sub><sup>2</sup>
 係 ℝ<sup>2</sup> 上嘅<em>嚴格凹</em>函數
 </div>
@@ -179,7 +180,7 @@ f(x) = x<sub>1</sub>x<sub>2</sub> − x<sub>2</sub><sup>2</sup> − 2x<sub>2</su
 
 <p>講義嘅微分表，按你會用到嘅次序排：</p>
 
-<div class="eq"><span class="eq__lbl">導數</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Derivatives</span><span class="termlbl__zh">導數表</span></span></span>
 d/dx c = 0 &nbsp;&nbsp;·&nbsp;&nbsp; d/dx cx = c &nbsp;&nbsp;·&nbsp;&nbsp; d/dx x<sup>c</sup> = cx<sup>c−1</sup><br><br>
 d/dx e<sup>x</sup> = e<sup>x</sup> &nbsp;&nbsp;·&nbsp;&nbsp; d/dx c<sup>x</sup> = c<sup>x</sup> ln c &nbsp;(c &gt; 0)<br>
 d/dx ln x = 1/x &nbsp;(x &gt; 0) &nbsp;&nbsp;·&nbsp;&nbsp; d/dx log<sub>c</sub> x = 1/(x ln c)<br>
@@ -188,7 +189,7 @@ d/dx sin x = cos x &nbsp;&nbsp;·&nbsp;&nbsp; d/dx cos x = −sin x &nbsp;&nbsp;
 d/dx sec x = sec x tan x &nbsp;&nbsp;·&nbsp;&nbsp; d/dx csc x = −csc x cot x &nbsp;&nbsp;·&nbsp;&nbsp; d/dx cot x = −csc²x
 </div>
 
-<div class="eq"><span class="eq__lbl">乘積法则與商法則</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Product and Quotient Rules</span><span class="termlbl__zh">乘積法則與商法則</span></span></span>
 d/dx [f·g] = f′g + fg′<br>
 d/dx [f/g] = (f′g − fg′)/g², &nbsp; g ≠ 0<br>
 d/dx f(g(x)) = [df/dg](g(x)) · g′(x)<br>
@@ -216,7 +217,7 @@ d/dx [f(g(x))·h(x)] = f(g(x))·[f′(g(x))·g′(x) + ln(f(x))·h′(x)]
 <a href="ch5-nlp-nd.html">第 5 章</a>。
 </div></div>
 
-<div class="eq"><span class="eq__lbl">多變數形式</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Multivariate Form</span><span class="termlbl__zh">多變數形式</span></span></span>
 <b>一階</b>（f ∈ C²(S)）: &nbsp; P<sub>1</sub>(x) = f(c) + ∇f(c)<sup>T</sup>(x − c)<br>
 <b>二階</b>（f ∈ C³(S)）: &nbsp; P<sub>2</sub>(x) = f(c) + ∇f(c)<sup>T</sup>(x − c) + ½(x − c)<sup>T</sup>∇²f(c)(x − c)
 </div>
@@ -228,7 +229,7 @@ d/dx [f(g(x))·h(x)] = f(g(x))·[f′(g(x))·g′(x) + ln(f(x))·h′(x)]
   <span class="sym">c = [−2, 3]<sup>T</sup></span>：
 </p>
 
-<div class="eq"><span class="eq__tag">Example 3.13</span><span class="eq__lbl">在 c 處嘅值</span>
+<div class="eq"><span class="eq__tag">Example 3.13</span><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Value at c</span><span class="termlbl__zh">在 c 處嘅值</span></span></span>
 f(c) = −20, &nbsp; ∇f(c) = [15, −10]<sup>T</sup>, &nbsp; ∇²f(c) = [[18, 22],[22, 8]]<br><br>
 P<sub>2</sub>(x) = −20 + [15, −10][x<sub>1</sub>+2, x<sub>2</sub>−3]<sup>T</sup> + ½[x<sub>1</sub>+2, x<sub>2</sub>−3][[18,22],[22,8]][x<sub>1</sub>+2, x<sub>2</sub>−3]<sup>T</sup>
 </div>
@@ -243,7 +244,7 @@ P<sub>2</sub>(x) = −20 + [15, −10][x<sub>1</sub>+2, x<sub>2</sub>−3]<sup>T
 
 <div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Definitions</span><span class="termlbl__zh">定義</span></span></span>
 <b>Weierstrass 定理。</b>連續 f 喺緊緻集合 S 上一定取到最小值。<br><br>
-<b>局部極小點。</b>存在 <span class="sym">ε &gt; 0</span> 使得對所有
+<b>局部極小點（Local Minimizer）。</b>存在 <span class="sym">ε &gt; 0</span> 使得對所有
 <span class="sym">x ∈ S ∩ N<sub>ε</sub>(x*)</span> 都有 <span class="sym">f(x) ≥ f(x*)</span>。<br>
 <b><span class="term"><span class="term__en">Strict Local Minimizer</span><span class="term__zh">嚴格局部極小點</span></span>。</b>對所有 <span class="sym">x ∈ S ∩ N<sub>ε</sub>(x*)</span>、
 <span class="sym">x ≠ x*</span> 都有 <span class="sym">f(x) &gt; f(x*)</span>。<br>
@@ -252,22 +253,22 @@ P<sub>2</sub>(x) = −20 + [15, −10][x<sub>1</sub>+2, x<sub>2</sub>−3]<sup>T
 </div>
 
 <p>
-  <strong>全域最優性有保證嘅情況：</strong>可行域係凸嘅<em>而且</em>
+  <strong>全域最優性有保證嘅情況：</strong><span class="term"><span class="term__en">Feasible Region</span><span class="term__zh">可行域</span></span> 係凸嘅<em>而且</em>
   目標函數係凸嘅。其他所有情況，理論只會搵到<em>局部</em>極小點 ——
   呢個正正就係二階條件之所以重要嘅原因。
 </p>
 
-<div class="eq"><span class="eq__lbl">一般迭代格式</span>
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">General Iterative Scheme</span><span class="termlbl__zh">一般迭代格式</span></span></span>
 <b>步驟 1。</b>由一個可行解 <span class="sym">x ∈ S</span> 開始。<br>
 <b>步驟 2。</b>檢查停止準則（例如最優性條件）是否滿足。滿足就停。<br>
 <b>步驟 3。</b>移到一個更好嘅可行解，返回步驟 2。
 </div>
 
-<div class="rule">呢一章點樣出現喺考試</div>
+<div class="rule">呢一章點樣出現喺考試（How This Appears in the Exam）</div>
 
-<div class="tbl-wrap"><table class=""><thead><tr><th class="">位置</th><th class="">考咗啲咩</th></tr></thead><tbody><tr><td class="">1718 期中第 4 題（32 分）</td><td class="">集合性質（開/閉/有界/凸/內部）、梯度、Hessian、<span class='sym'>∇²f(1,0)</span> 嘅特徵值同定性、二階泰勒近似，以及近似達到幾多個有效數字。</td></tr><tr><td class="">作業 2 第 4–6 題</td><td class="">同樣三個主題當成獨立題目：集合分析、特徵值同三個測試各自嘅定性、泰勒展開。</td></tr><tr><td class="">每一條二階條件</td><td class="">Sylvester 準則就係決定一個駐點係咪嚴格局部極小嘅工具。</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class=""><thead><tr><th class="">位置</th><th class="">考咗啲咩</th></tr></thead><tbody><tr><td class="">1718 期中第 4 題（32 分）</td><td class="">集合性質（開/閉/有界/凸/內部）、梯度、Hessian、<span class='sym'>∇²f(1,0)</span> 嘅特徵值同定性、二階泰勒近似（Taylor Expansion），以及近似達到幾多個有效數字。</td></tr><tr><td class="">作業 2 第 4–6 題</td><td class="">同樣三個主題當成獨立題目：集合分析、特徵值同三個測試各自嘅定性、泰勒展開。</td></tr><tr><td class="">每一條二階條件</td><td class="">Sylvester 準則就係決定一個駐點係咪嚴格局部極小嘅工具。</td></tr></tbody></table></div>
 
-<div class="rule">答題流程 — 正定性判斷</div>
+<div class="rule">答題流程 — 正定性判斷（Definiteness Procedure）</div>
 
 <ol class="steps">
 <li><h4>第一步：計 Hessian</h4>逐個二階偏導，砌成對稱矩陣。記得對稱位置要一致。</li>
@@ -294,7 +295,7 @@ P<sub>2</sub>(x) = −20 + [15, −10][x<sub>1</sub>+2, x<sub>2</sub>−3]<sup>T
   </p>
 </div>
 
-<nav class="pagenav"><a class="prev" href="ch3-bnb.html"><small>← 上一頁</small><strong>列舉與 B&B</strong></a><a class="next" href="ch4-nlp-1d.html"><small>下一頁 →</small><strong>一維線搜索</strong></a></nav>
+<nav class="pagenav"><a class="prev" href="ch3-bnb.html"><small>← 上一頁</small><strong>第 2 章 B&B</strong></a><a class="next" href="ch4-nlp-1d.html"><small>下一頁 →</small><strong>第 3 章 §3.2 線搜索</strong></a></nav>
     </main>
 
     <footer class="foot">

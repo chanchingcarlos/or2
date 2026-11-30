@@ -10,7 +10,7 @@ reset_terms()
 
 BODY = r"""
 <div class="masthead">
-  <p class="masthead__eyebrow">第 4 章 · 一維無約束最優化</p>
+  <p class="masthead__eyebrow">第 3 章 · 非線性規劃 — §3.2 一維無約束最優化</p>
   <h1>線搜索法</h1>
   <p class="masthead__lede">
     線搜索係解決一維最小化問題嘅程序。佢係最陡下降法同牛頓法嘅引擎室，
@@ -25,14 +25,14 @@ BODY = r"""
 
 <div class="rule">框架（Framework）— {{t:unconstrained_optimization}}</div>
 
-""" + eq("問題", """
+""" + eq("{{lbl:Problem|問題}}", """
 Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
-其中 f : ℝ ↦ ℝ，&nbsp; [a, b] 係一個已給嘅不確定區間，
-而 f 喺 [a, b] 上係<strong>單峰</strong>嘅。
+其中 f : ℝ ↦ ℝ，&nbsp; [a, b] 係一個已給嘅 {{t:interval_of_uncertainty}}（不確定區間），
+而 f 喺 [a, b] 上係<strong>{{t:unimodal_function}}</strong>嘅。
 """) + r"""
 
 <p>
-  <strong>單峰</strong>嘅意思：如果
+  <strong>{{t:unimodal_function}}（單峰）</strong>嘅意思：如果
   <span class="sym">a &lt; x<sub>1</sub> &lt; x<sub>2</sub> &lt; x<sup>*</sup> &lt; x<sub>3</sub> &lt; x<sub>4</sub> &lt; b</span>
   而 <span class="sym">x<sup>*</sup></span> 係極小點，咁
   <span class="sym">f(a) &gt; f(x<sub>1</sub>) &gt; f(x<sub>2</sub>) &gt; f(x<sup>*</sup>)</span>
@@ -52,7 +52,8 @@ Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
 
 """ + subhead("4.1", "淘汰法") + r"""
 
-<p>已知喺 <span class="sym">a &lt; x<sub>1</sub> &lt; x<sub>2</sub> &lt; b</span> 嘅兩個求值：</p>
+<p>已知喺 <span class="sym">a &lt; x<sub>1</sub> &lt; x<sub>2</sub> &lt; b</span> 嘅兩個求值
+  （<span class="sym">f(x<sub>1</sub>)</span> 同 <span class="sym">f(x<sub>2</sub>)</span>）：</p>
 
 """ + table("", ["情況", "條件", "淘汰"], [
     ["1", "<span class='sym'>f(x<sub>1</sub>) &lt; f(x<sub>2</sub>)</span>", "[x<sub>2</sub>, b]"],
@@ -140,11 +141,11 @@ Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
 """ + subhead("4.4", "斐波那契搜索（Fibonacci Search）") + r"""
 
 <p>
-  縮區間方法入面<strong>最快</strong>嘅一種。佢將每個新求值點嘅位置最優化，
-  令之前嘅資訊可以重用得最多。
+  縮區間方法入面<strong>最快</strong>嘅一種（{{t:fibonacci_search}}）。
+  佢將每個新求值點嘅位置最優化，令之前嘅資訊可以重用得最多。
 </p>
 
-""" + eq("斐波那契數", """
+""" + eq("{{lbl:Fibonacci Numbers|斐波那契數}}", """
 F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<sub>k−2</sub><br>
 { 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, … }
 """) + r"""
@@ -180,12 +181,12 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
 """ + subhead("4.5", "黃金分割搜索（Golden Section Search）") + r"""
 
 <p>
-  斐波那契搜索要求事先知道 <span class="sym">N</span>。黃金分割搜索用一個常數
-  取代斐波那契比值，所以唔使知道 <span class="sym">N</span> ——
-  代價係慢少少。
+  {{t:fibonacci_search}} 要求事先知道 <span class="sym">N</span>。
+  {{t:golden_section_search}} 用一個常數取代斐波那契比值，
+  所以唔使知道 <span class="sym">N</span> —— 代價係慢少少。
 </p>
 
-""" + eq("黃金比例", """
+""" + eq("{{lbl:Golden Ratio|黃金比例}}", """
 τ = (√5 − 1)/2 ≈ 0.618 &nbsp;&nbsp;（φ = 1/τ ≈ 1.618 亦稱為黃金比例）<br><br>
 τ 滿足 τ² + τ − 1 = 0
 """) + r"""
@@ -211,7 +212,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
 """ + subhead("4.6", "平分法（Bisection Method）— 用一階導數") + r"""
 
 <p>
-  呢種方法要 <span class="sym">f′</span>，唔係 <span class="sym">f</span>。
+  呢種方法（{{t:bisection_method}}）要 <span class="sym">f′</span>，唔係 <span class="sym">f</span>。
   令 <span class="sym">g(x) = f′(x)</span>；咁
   <span class="sym">g(a)g(b) &lt; 0</span> 就保證（由介值定理）
   <span class="sym">g</span> 喺 <span class="sym">(a, b)</span> 有一個根。
@@ -238,7 +239,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
 
 """ + subhead("4.7", "牛頓法（Newton-Raphson Method，一維）") + r"""
 
-""" + formula("公式", """
+""" + formula("{{lbl:Formula|公式}}", """
 <span class="sym">x<sub>k+1</sub> = x<sub>k</sub> − f′(x<sub>k</sub>) / f″(x<sub>k</sub>)</span>
 """, """
 <strong>前提假設：</strong><span class="sym">f ∈ C²[a,b]</span>、單峰；
@@ -283,29 +284,31 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
   七次迭代後到達 <span class="sym">x* = 0.65435659</span>。
 </p>
 
-<div class="rule">對照表 — 一定要背</div>
+<div class="rule">對照表 — 一定要背（Comparison Table）</div>
 
-""" + table("所需最少函數求值次數（L₀ = 1，δ = 0.0001）",
+""" + table("{{lbl:Minimum Number of Function Evaluations|所需最少函數求值次數}}（L₀ = 1，δ = 0.0001）",
     ["方法", "E<sub>N</sub> ≤ 0.1", "E<sub>N</sub> ≤ 0.01", "E<sub>N</sub> ≤ 0.001", "要導數？", "事先知 N？"], [
-    ["窮舉搜索", "N ≥ 9", "N ≥ 99", "N ≥ 999", "否", "是"],
-    ["二分搜索", "N ≥ 6", "N ≥ 12", "N ≥ 20", "否", "否"],
-    ["<strong>斐波那契搜索</strong>", "<strong>N ≥ 4</strong>", "<strong>N ≥ 9</strong>", "<strong>N ≥ 14</strong>", "否", "是"],
-    ["黃金分割搜索", "N ≥ 5", "N ≥ 10", "N ≥ 14", "否", "否"],
+    ["窮舉搜索（Exhaustive）", "N ≥ 9", "N ≥ 99", "N ≥ 999", "否", "是"],
+    ["二分搜索（Dichotomous）", "N ≥ 6", "N ≥ 12", "N ≥ 20", "否", "否"],
+    ["<strong>斐波那契搜索（Fibonacci）</strong>", "<strong>N ≥ 4</strong>", "<strong>N ≥ 9</strong>", "<strong>N ≥ 14</strong>", "否", "是"],
+    ["黃金分割搜索（Golden Section）", "N ≥ 5", "N ≥ 10", "N ≥ 14", "否", "否"],
 ], aligns=["l", "c", "c", "c", "c", "c"]) + r"""
 
-""" + note("點樣揀", """
+""" + note("{{lbl:Which Method?|點樣揀}}", """
 <ul style="margin-bottom:0">
-<li><strong>求值次數固定，要最快：</strong>斐波那契搜索。</li>
-<li><strong>唔知 N：</strong>黃金分割（或二分）。</li>
-<li><strong>導數平：</strong>平分法（要 <span class="sym">f′</span>）或牛頓法（要 <span class="sym">f′</span>、<span class="sym">f″</span>）。</li>
+<li><strong>求值次數固定，要最快：</strong>斐波那契搜索
+      （{{t:fibonacci_search}}）。</li>
+<li><strong>唔知 N：</strong>黃金分割（Golden Section Search）或二分。</li>
+<li><strong>導數平：</strong>平分法（Bisection Method，要 <span class="sym">f′</span>）
+      或牛頓法（Newton's Method，要 <span class="sym">f′</span>、<span class="sym">f″</span>）。</li>
 <li><strong>題目話“with N function evaluations”：</strong>就係指斐波那契、黃金分割、二分或窮舉。
   如果題目點名咗邊種方法，就用嗰種 —— 唔好用“更好”嗰種代替。</li>
 </ul>
 """, "key") + r"""
 
-<div class="rule">收斂速度</div>
+<div class="rule">收斂速度（Rate of Convergence）</div>
 
-""" + eq("定義", """
+""" + eq("{{lbl:Definition|定義}}", """
 <b>收斂階 p</b>（對 <span class="sym">{r<sub>k</sub> → r<sup>*</sup>}</span>）：<br>
 &nbsp;&nbsp;0 &lt; lim<sub>k→∞</sub> |r<sub>k+1</sub> − r<sup>*</sup>| / |r<sub>k</sub> − r<sup>*</sup>|<sup>p</sup> = β &lt; ∞<br><br>
 <b>線性收斂</b>（階 1）：&nbsp;
@@ -315,13 +318,13 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
 <span class="sym">r<sub>k</sub> = a<sup>2k</sup></span> → 階 2
 """) + r"""
 
-""" + table("", ["方法", "收斂階"], [
-    ["牛頓法", "<strong>2</strong>（二次）— 前提係 <span class='sym'>x<sub>0</sub></span> 夠近 <span class='sym'>x<sup>*</sup></span>"],
-    ["假位置法", "<strong>1.618</strong>"],
-    ["平分法", "1（線性），比值 ½"],
+""" + table("{{lbl:Rate of Convergence|收斂速度}}", ["方法", "收斂階"], [
+    ["牛頓法（Newton）", "<strong>2</strong>（二次）— 前提係 <span class='sym'>x<sub>0</sub></span> 夠近 <span class='sym'>x<sup>*</sup></span>"],
+    ["假位置法（False Position）", "<strong>1.618</strong>"],
+    ["平分法（Bisection）", "1（線性），比值 ½"],
 ], aligns=["l", "l"]) + r"""
 
-<div class="rule">答題流程 — 睇一條線搜索題</div>
+<div class="rule">答題流程 — 睇一條線搜索題（Procedure for a Line Search Question）</div>
 
 """ + steps([
     ("第一步：計 L₀（Initial Interval）",
@@ -339,26 +342,26 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
      "最終區間、假設極小點（中點）、最大誤差。三樣都要寫。"),
 ]) + r"""
 
-<div class="rule">一頁總結 — 考前淨係記呢啲就得</div>
+<div class="rule">一頁總結 — 考前淨係記呢啲就得（One-page Summary）</div>
 
 """ + kcards([
     ("① 先計 L₀", "<strong>L₀ = b − a</strong>。所有後續計算嘅地基，唔計就全錯。", ""),
-    ("② 淘汰法只有三種情況（Elimination）", "f(x₁) &lt; f(x₂) → 留 [a, x₂]；f(x₁) &gt; f(x₂) → 留 [x₁, b]；相等 → 兩邊都留（罕見）。", "teal"),
-    ("③ 每次迭代只需一次求值（One Evaluation per Iteration）", "斐波那契同黃金分割都係。答案要寫明重用咗上一個點。", "teal"),
-    ("④ 斐波那契要 N", "L<sub>N</sub> = L₀/F<sub>N</sub>。F₀ = F₁ = 1，之後加前兩個。", "moss"),
-    ("⑤ 黃金分割唔使 N（Golden Ratio）", "τ = 0.618，L<sub>k</sub> = τL<sub>k−1</sub>。用 τ 唔用 0.618034 答案都啱。", "moss"),
-    ("⑥ 二分要加 δ/2（Dichotomous）", "兩個求值點喺中點<em>左右各 δ/2</em>，唔係各 δ。", "amber"),
-    ("⑦ 報答案要三樣", "最終區間、假設極小點 x* = ½(a+b)、最大誤差 E = ½(b−a)。", "err"),
-    ("⑧ 收斂階（Rate of Convergence）", "牛頓法 2（二次）、假位置法 1.618、平分法 1。", "amber"),
+    ("② 淘汰法只有三種情況（Elimination）", "f(x₁) &lt; f(x₂) → 留 [a, x₂]；f(x₁) &gt; f(x₂) → 留 [x₁, b]；相等 → 兩邊都留（罕見）。", "copper"),
+    ("③ 每次迭代只需一次求值（One Evaluation per Iteration）", "斐波那契同黃金分割都係。答案要寫明重用咗上一個點。", "copper"),
+    ("④ 斐波那契要 N（Fibonacci Search）", "L<sub>N</sub> = L₀/F<sub>N</sub>。F₀ = F₁ = 1，之後加前兩個。", "copper"),
+    ("⑤ 黃金分割唔使 N（Golden Ratio）", "τ = 0.618，L<sub>k</sub> = τL<sub>k−1</sub>。用 τ 唔用 0.618034 答案都啱。", "copper"),
+    ("⑥ 二分要加 δ/2（Dichotomous）", "兩個求值點喺中點<em>左右各 δ/2</em>，唔係各 δ。", "copper"),
+    ("⑦ 報答案要三樣（Final Answer）", "最終區間、假設極小點 x* = ½(a+b)、最大誤差 E = ½(b−a)。", "copper"),
+    ("⑧ 收斂階（Rate of Convergence）", "牛頓法 2（二次）、假位置法 1.618、平分法 1。", "copper"),
 ]) + r"""
 
 <div class="rule">呢一章點樣出現喺考試</div>
 
 """ + table("", ["試卷", "題目", "要求嘅方法"], [
-    ["<strong>2526 終期</strong>", "第 3(b) 題 · 10 分", "斐波那契搜索，4 次求值，δ = 0.01，第四個點放喺中點加 δ"],
+    ["<strong>2526 終期</strong>", "第 3(b) 題 · 10 分", "斐波那契搜索（Fibonacci Search），4 次求值，δ = 0.01，第四個點放喺中點加 δ"],
     ["2526 終期", "第 4(c)(i) 題 · 4 分", "求黃金分割搜索需要幾多 N，令 <span class='sym'>L<sub>N</sub> ≤ 0.1</span>"],
     ["2526 終期", "第 4(c)(ii) 題 · 7 分", "喺搜索線上做一次黃金分割搜索迭代"],
-    ["2122 終期", "第 2(b) 題 · 10 分", "二分搜索，N = 4，δ = 0.02"],
+    ["2122 終期", "第 2(b) 題 · 10 分", "二分搜索（Dichotomous Search），N = 4，δ = 0.02"],
     ["2122 終期", "第 3(c) 題 · 6 分", "斐波那契搜索第一次迭代，N = 4"],
     ["1718 終期", "第 2(b) 題 · 11 分", "二分搜索；證明某個容差永遠達唔到"],
     ["1718 終期", "第 3(b) 題 · 17 分", "斐波那契搜索，N = 4，兩次迭代"],

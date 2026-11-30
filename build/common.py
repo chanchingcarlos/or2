@@ -9,15 +9,15 @@ NAV = [
         ("2526 終期試逐題解", "exam-final-2526.html", "5 題"),
         ("歷屆試卷", "past-papers.html", "3 份"),
     ]),
-    ("第一部 — 整數規劃", [
-        ("第2章 建模", "ch2-ip.html", "建模"),
-        ("第2章 列舉與分支定界", "ch3-bnb.html", "B&B"),
+    ("講義第 2 章 — 整數規劃", [
+        ("§2 建模", "ch2-ip.html", "建模"),
+        ("§2 列舉與分支定界", "ch3-bnb.html", "B&B"),
     ]),
-    ("第二部 — 非線性規劃", [
-        ("第3章 數學基礎", "ch0-background.html", "基礎"),
-        ("第4章 一維無約束", "ch4-nlp-1d.html", "線搜索"),
-        ("第5章 多維無約束", "ch5-nlp-nd.html", "下降法"),
-        ("第6章 約束最優化", "ch6-constrained.html", "KKT"),
+    ("講義第 3 章 — 非線性規劃", [
+        ("§3.1 數學基礎", "ch0-background.html", "基礎"),
+        ("§3.2 一維無約束", "ch4-nlp-1d.html", "線搜索"),
+        ("§3.3 多維無約束", "ch5-nlp-nd.html", "下降法"),
+        ("§3.4–3.5 約束最優化", "ch6-constrained.html", "KKT"),
     ]),
     (    "參考", [
         ("公式速查表", "formulas.html", "必背"),
@@ -35,12 +35,12 @@ PAGECHAIN = [
     ("index.html", "主頁"),
     ("exam-day.html", "考試日須知"),
     ("exam-final-2526.html", "2526 逐題解"),
-    ("ch2-ip.html", "第2章 建模"),
-    ("ch3-bnb.html", "列舉與 B&B"),
-    ("ch0-background.html", "數學基礎"),
-    ("ch4-nlp-1d.html", "一維線搜索"),
-    ("ch5-nlp-nd.html", "多維下降法"),
-    ("ch6-constrained.html", "KKT 約束"),
+    ("ch2-ip.html", "第 2 章 建模"),
+    ("ch3-bnb.html", "第 2 章 B&B"),
+    ("ch0-background.html", "第 3 章 §3.1 基礎"),
+    ("ch4-nlp-1d.html", "第 3 章 §3.2 線搜索"),
+    ("ch5-nlp-nd.html", "第 3 章 §3.3 下降法"),
+    ("ch6-constrained.html", "第 3 章 §3.4–3.5 KKT"),
     ("formulas.html", "公式速查表"),
     ("glossary.html", "術語對照表"),
     ("quiz.html", "自測測驗"),
@@ -80,9 +80,51 @@ def nav_html(current: str) -> str:
     return "\n".join(out)
 
 
+# ------------------------------------------------------------------
+#  章節頁頁首 eyebrow 嘅中英對照
+#  考卷係英文，網站頁首亦應該先見到英文，再跟中文副標。
+# ------------------------------------------------------------------
+EYEBROW_EN = {
+    "第 2 章 · 整數規劃 — 建模":
+        "Chapter 2 · Integer Programming — Modelling",
+    "第 2 章 · 整數規劃 — 列舉法與分支定界":
+        "Chapter 2 · Integer Programming — Enumeration and Branch-and-Bound",
+    "第 3 章 · 非線性規劃 — §3.1 數學基礎":
+        "Chapter 3 · Nonlinear Programming — §3.1 Preliminaries",
+    "第 3 章 · 非線性規劃 — §3.2 一維無約束最優化":
+        "Chapter 3 · Nonlinear Programming — §3.2 One-Dimensional Unconstrained",
+    "第 3 章 · 非線性規劃 — §3.3 多維無約束最優化":
+        "Chapter 3 · Nonlinear Programming — §3.3 Multi-Dimensional Unconstrained",
+    "第 3 章 · 非線性規劃 — §3.4–3.5 約束最優化":
+        "Chapter 3 · Nonlinear Programming — §3.4–3.5 Constrained Optimization",
+    "2526 · 五份作業 · 逐步手算教學":
+        "Assignments 1–5 · Step-by-step Worked Solutions",
+}
+
+import re as _re
+
+_EYEBROW_RE = _re.compile(
+    r'<p class="masthead__eyebrow">([^<]*)</p>')
+
+
+def _bilingual_eyebrow(html: str) -> str:
+    """頁首 eyebrow：中文 → 英文 ＋ 中文副標。"""
+    def sub(m):
+        zh = m.group(1).strip()
+        en = EYEBROW_EN.get(zh)
+        if not en:
+            return m.group(0)
+        # 中文為主標，英文作為考卷用語副標（細字，靠右），
+        # 咁樣第一眼見到嘅係中文，英文只係方便對照考卷字眼。
+        return (f'<p class="masthead__eyebrow">{zh}'
+                f'<span class="masthead__eyebrow__en">{en}</span></p>')
+    return _EYEBROW_RE.sub(sub, html)
+
+
 def page(*, slug, title, crumb, body, wide_body=False, extra_css=""):
     """Render one full HTML document."""
     body = expand_terms(body)
+    body = _bilingual_eyebrow(body)
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant-HK">
 <head>
@@ -437,7 +479,7 @@ TERMS = {
         "page": "ch2-ip.html", "alt": ["big-M method"],
     },
     "indicator_variable": {
-        "en": "Indicator Variable", "zh": "指示變數",
+        "en": "Indicator Variable", "zh": "二元變數",
         "note": "0–1 變數，用嚟表示某個活動或決策有冇發生；"
                 "2526 第 1 題嘅 y₁, y₂, y₃ 就係。",
         "page": "ch2-ip.html", "alt": ["indicator"],

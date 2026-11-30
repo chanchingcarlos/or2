@@ -10,10 +10,12 @@ reset_terms()
 
 BODY = r"""
 <div class="masthead">
-  <p class="masthead__eyebrow">第 6 章 · 約束最優化</p>
+  <p class="masthead__eyebrow">第 3 章 · 非線性規劃 — §3.4–3.5 約束最優化</p>
   <h1>拉格朗日乘子與 KKT</h1>
   <p class="masthead__lede">
     考試最後一題，亦係最容易做錯嘅一題。一階條件係機械動作；
+  呢章嘅核心係 {{t:lagrange_multiplier}}（Lagrange Multiplier）、
+  {{t:kkt_conditions}}（KKT Conditions），同埋 {{t:tangent_space}}（Tangent Space）。
     分數係喺二階條件賺返嚟 —— 因為二階條件只可以喺<em>臨界方向</em>上做，
     即係留喺約束面上嘅方向。
   </p>
@@ -25,14 +27,14 @@ BODY = r"""
 
 <div class="rule">§6.1 — 等式約束（Equality Constraints）</div>
 
-""" + eq("問題", """
+""" + eq("{{lbl:Problem|問題}}", """
 Min f(x) &nbsp; s.t. &nbsp; h(x) = 0<br><br>
 其中 f, h<sub>1</sub>,…,h<sub>m</sub> : ℝ<sup>n</sup> ↦ ℝ
 """) + r"""
 
 """ + formula("{{lbl:Lagrange Theorem — First-order Necessary Conditions|拉格朗日定理 — 一階必要條件}}", """
 假設 f, h<sub>1</sub>,…,h<sub>m</sub> ∈ C¹，<span class="sym">x<sup>*</sup></span> 係
-f 喺 <span class="sym">h(x) = 0</span> 之下嘅局部極值點，並滿足正則性條件。
+f 喺 <span class="sym">h(x) = 0</span> 之下嘅局部極值點，並滿足正則性條件（regularity condition）。
 咁存在唯一 <span class="sym">λ<sup>*</sup> ∈ ℝ<sup>m</sup></span> 使得<br><br>
 &nbsp;&nbsp; <span class="sym">∇f(x<sup>*</sup>) + Σ<sub>i=1</sub><sup>m</sup> λ<sup>*</sup><sub>i</sub> ∇h<sub>i</sub>(x<sup>*</sup>) = 0</span><br><br>
 連同 m 個約束 <span class="sym">h(x<sup>*</sup>) = 0</span>。<br><br>
@@ -50,7 +52,8 @@ f 喺 <span class="sym">h(x) = 0</span> 之下嘅局部極值點，並滿足正�
 &nbsp;&nbsp; <span class="sym">∇<sub>λ</sub>L(x<sup>*</sup>, λ<sup>*</sup>) = 0</span> &nbsp;&nbsp;(m 個方程)<br>
 等價地&nbsp; <span class="sym">∇L(x<sup>*</sup>, λ<sup>*</sup>) = 0</span>
 """, """
-<strong>正負號要睇清楚。</strong>呢門課用 <strong><span class="sym">+</span>λh(x)</strong>。
+<strong>正負號要睇清楚。</strong>呢門課用 <strong><span class="sym">+</span>λh(x)</strong>
+  （即 {{t:lagrangian}} 嘅 + 慣例）。
 有啲教科書用 <strong><span class="sym">−</span>λh(x)</strong>，會令每個乘子嘅符號反轉。
 考試答案全程用 <span class="sym">+</span> 慣例 ——
 例如 2526 份卷喺 <span class="sym">x<sup>*</sup> = [±1, 0]<sup>T</sup></span>
@@ -58,7 +61,7 @@ f 喺 <span class="sym">h(x) = 0</span> 之下嘅局部極值點，並滿足正�
 兩個混埋就係最常見嘅失分原因。
 """) + r"""
 
-""" + tool("拉格朗日 / KKT 助手 — 自動行一次", kkt_helper(), "互動工具", """
+""" + tool("Lagrangian / KKT Helper — 自動行一次", kkt_helper(), "互動工具", """
 填入 <span class="sym">f(x₁,x₂)</span> 同 <span class="sym">h(x₁,x₂)</span>
 （用 <code>x1</code>、<code>x2</code> 代表兩個變數，<code>e</code> 當自然對數底數用，
 括號、<code>^</code> 次方、<code>sin/cos/exp/ln/sqrt</code> 都支援），
@@ -142,7 +145,7 @@ Lagrangian 嘅 Hessian 喺解度點經常係不定，甚至負定，
 
 """ + subhead("6.3", "做過嘅例子 — Example 6.1") + r"""
 
-""" + eq("問題同解答", """
+""" + eq("{{lbl:Worked Example 6.1|做過嘅例子}}", """
 Min f(x) = x<sub>1</sub>² + x<sub>2</sub>² &nbsp; s.t. &nbsp; h(x) = x<sub>1</sub> + x<sub>2</sub> − 1 = 0<br><br>
 L(x, λ) = x<sub>1</sub>² + x<sub>2</sub>² + λ(x<sub>1</sub> + x<sub>2</sub> − 1)<br>
 ∇L = [2x<sub>1</sub> + λ, &nbsp; 2x<sub>2</sub> + λ, &nbsp; x<sub>1</sub> + x<sub>2</sub> − 1]<sup>T</sup><br>
@@ -155,7 +158,7 @@ L(x, λ) = x<sub>1</sub>² + x<sub>2</sub>² + λ(x<sub>1</sub> + x<sub>2</sub> 
 
 <div class="rule">§6.2 — 不等式約束（Inequality Constraints / KKT Conditions）</div>
 
-""" + eq("問題", """
+""" + eq("{{lbl:Problem|問題}}", """
 Min f(x) &nbsp; s.t. &nbsp; h(x) = 0 &nbsp; 同埋 g(x) ≤ 0<br><br>
 其中 f, h<sub>1</sub>,…,h<sub>m</sub>, g<sub>1</sub>,…,g<sub>r</sub> ∈ C¹
 """) + r"""
@@ -168,7 +171,8 @@ Min f(x) &nbsp; s.t. &nbsp; h(x) = 0 &nbsp; 同埋 g(x) ≤ 0<br><br>
 &nbsp;&nbsp;2. <span class="sym">μ<sup>*</sup><sub>j</sub>g<sub>j</sub>(x<sup>*</sup>) = 0</span>, &nbsp; for j = 1,…,r<br>
 &nbsp;&nbsp;3. <span class="sym">μ<sup>*</sup><sub>j</sub> ≥ 0</span>, &nbsp; for j = 1,…,r<br><br>
 注意：如果 <span class="sym">g<sub>j</sub>(x<sup>*</sup>) &lt; 0</span>（約束<em>唔起作用</em>），
-咁 <span class="sym">μ<sup>*</sup><sub>j</sub> = 0</span>。
+咁 <span class="sym">μ<sup>*</sup><sub>j</sub> = 0</span> —— 呢個就係
+{{t:complementary_slackness}}。
 """) + r"""
 
 """ + eq("{{lbl:The Lagrangian|拉格朗日函數}}", """
@@ -183,7 +187,7 @@ L(x, λ, μ) = f(x) + Σ<sub>i</sub> λ<sub>i</sub>h<sub>i</sub>(x) + Σ<sub>j</
 
 """ + eq("{{lbl:Second-order Necessary Conditions (KKT)|二階必要條件（KKT）}}", """
 令 <span class="sym">A(x<sup>*</sup>) = { j : g<sub>j</sub>(x<sup>*</sup>) = 0</span> 為
-<strong>起作用</strong>約束嘅集合。咁存在 <span class="sym">λ<sup>*</sup></span>,
+<strong>{{t:binding_constraint}}（起作用約束）</strong>嘅集合。咁存在 <span class="sym">λ<sup>*</sup></span>,
 <span class="sym">μ<sup>*</sup></span> 使得：<br>
 &nbsp;&nbsp;1. <span class="sym">g(x<sup>*</sup>) ≤ 0</span>, &nbsp; 2. <span class="sym">h(x<sup>*</sup>) = 0</span>,
 &nbsp; 3. <span class="sym">∇<sub>x</sub>L(x<sup>*</sup>, λ<sup>*</sup>, μ<sup>*</sup>) = 0</span><br>
@@ -203,7 +207,7 @@ L(x, λ, μ) = f(x) + Σ<sub>i</sub> λ<sub>i</sub>h<sub>i</sub>(x) + Σ<sub>j</
 <span class="sym">μ<sup>*</sup><sub>j</sub> = 0</span> for <span class="sym">j ∉ A(x<sup>*</sup>)</span><br>
 &nbsp;&nbsp;6. <span class="sym">y<sup>T</sup>∇²<sub>xx</sub>L(x<sup>*</sup>, λ<sup>*</sup>, μ<sup>*</sup>)y &gt; 0</span>
 對所有臨界方向 <span class="sym">y</span><br><br>
-咁 <span class="sym">x<sup>*</sup></span> 係<strong>嚴格局部極小點</strong>。
+咁 <span class="sym">x<sup>*</sup></span> 係<strong>{{t:strict_local_minimizer}}</strong>。
 """) + r"""
 
 """ + trap("""
@@ -227,7 +231,7 @@ L(x, λ, μ) = f(x) + Σ<sub>i</sub> λ<sub>i</sub>h<sub>i</sub>(x) + Σ<sub>j</
   約束 <span class="sym">g(x) = 2x<sub>1</sub>² + 4x<sub>2</sub>² − 1 ≤ 0</span>：
 </p>
 
-""" + eq("KKT 方程組", """
+""" + eq("{{lbl:KKT System of Equations|KKT 方程組}}", """
 L(x, μ) = x<sub>1</sub>² + x<sub>2</sub>²[ln x<sub>2</sub>]² + μ(2x<sub>1</sub>² + 4x<sub>2</sub>² − 1)<br><br>
 (1) 2x<sub>1</sub>² + 4x<sub>2</sub>² − 1 ≤ 0<br>
 (2) 2x<sub>1</sub>(1 + 2μ) = 0<br>
@@ -236,7 +240,7 @@ L(x, μ) = x<sub>1</sub>² + x<sub>2</sub>²[ln x<sub>2</sub>]² + μ(2x<sub>1</
 (5) μ ≥ 0, &nbsp; x<sub>2</sub> > 0
 """) + r"""
 
-""" + eq("分情況討論 — 永遠要按 μ 拆", """
+""" + eq("{{lbl:Case Analysis by μ|分情況討論}}", """
 <b>情況 A：μ* = 0。</b> (2) ⇒ <span class="sym">x<sub>1</sub> = 0</span>。
 (3) ⇒ <span class="sym">ln x<sub>2</sub>[ln x<sub>2</sub> + 1] = 0</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;⇒ <span class="sym">x<sub>2</sub> = 1</span> 或
@@ -252,7 +256,7 @@ L(x, μ) = x<sub>1</sub>² + x<sub>2</sub>²[ln x<sub>2</sub>]² + μ(2x<sub>1</
 &nbsp;&nbsp;(約束<strong>起作用</strong>)
 """) + r"""
 
-""" + eq("二階判別結論", """
+""" + eq("{{lbl:Second-order Test Conclusions|二階判別結論}}", """
 ∇²<sub>xx</sub>L(x, μ) = [[2 + 4μ, 0],[0, 2[ln x<sub>2</sub>]² + 6 ln x<sub>2</sub> + 2 + 8μ]]<br><br>
 <b>喺 x<sup>a</sup> = [0, e<sup>−1</sup>]<sup>T</sup>, μ = 0：</b>&nbsp;
 <span class="sym">∇²<sub>xx</sub>L = [[2, 0],[0, −2]]</span><br>
@@ -301,17 +305,17 @@ L(x, μ) = x<sub>1</sub>² + x<sub>2</sub>²[ln x<sub>2</sub>]² + μ(2x<sub>1</
 <div class="rule">一頁總結 — 呢五步就夠應付全章（One-page Summary）</div>
 
 """ + kcards([
-    ("① 符號慣例", "呢門課用 <strong>+λh(x)</strong>。用一套就一路用落去，唔好中途轉。", "err"),
-    ("② 一階條件", "等式：<strong>∇L = 0</strong> + <strong>h(x) = 0</strong>。n+m 個方程、n+m 個未知數。", "teal"),
-    ("③ 唔等式要拆情況", "每條約束分 <strong>μ = 0</strong>（唔起作用）同 <strong>g = 0</strong>（起作用）兩種，逐個搵。", "amber"),
-    ("④ 臨界方向", "只喺滿足 <strong>∇h(x*)ᵀy = 0</strong> 嘅方向上做二階測試 —— 唔係全方向。", "err"),
-    ("⑤ 二次型要對所有 y", "寫成 <strong>ky² &gt; 0</strong> 咁就證明咗“對所有”；只驗一個 y 唔夠。", "moss"),
-    ("⑥ 充分 vs 必要", "<strong>&gt; 0</strong> = 嚴格局部極小（充分）；<strong>≥ 0</strong> = 二階必要；<strong>= 0</strong> = 判斷唔到。", "teal"),
+    ("① 符號慣例", "呢門課用 <strong>+λh(x)</strong>。用一套就一路用落去，唔好中途轉。", "copper"),
+    ("② 一階條件", "等式：<strong>∇L = 0</strong> + <strong>h(x) = 0</strong>。n+m 個方程、n+m 個未知數。", "copper"),
+    ("③ 唔等式要拆情況", "每條約束分 <strong>μ = 0</strong>（唔起作用）同 <strong>g = 0</strong>（起作用）兩種，逐個搵。", "copper"),
+    ("④ 臨界方向", "只喺滿足 <strong>∇h(x*)ᵀy = 0</strong> 嘅方向上做二階測試 —— 唔係全方向。", "copper"),
+    ("⑤ 二次型要對所有 y（Quadratic Form）", "寫成 <strong>ky² &gt; 0</strong> 咁就證明咗“對所有”；只驗一個 y 唔夠。", "copper"),
+    ("⑥ 充分 vs 必要", "<strong>&gt; 0</strong> = 嚴格局部極小（充分）；<strong>≥ 0</strong> = 二階必要；<strong>= 0</strong> = 判斷唔到。", "copper"),
 ]) + r"""
 
 <div class="rule">呢一章點樣出現喺考試</div>
 
-""" + table("", ["試卷", "題目", "類型"], [
+""" + table("{{lbl:Appearances in Past Papers|呢一章點樣出現喺考試}}", ["試卷", "題目", "類型"], [
     ["<strong>2526 終期</strong>", "第 5 題 · 19 分", "等式約束：Lagrangian、兩個局部極值點、對其中一個做二階測試"],
     ["2122 終期", "第 4 題 · 21 分", "等式約束配三次式 — 三個局部極值點，測其中一個"],
     ["1718 終期", "第 3(d) 題 · 21 分", "<strong>不等式</strong>約束：KKT 一階條件，然後二階"],
@@ -337,7 +341,7 @@ L(x, μ) = x<sub>1</sub>² + x<sub>2</sub>²[ln x<sub>2</sub>]² + μ(2x<sub>1</
     第 6 章完成咗第 3 至 6 章。而家返去
     <a href="exam-final-2526.html"><strong>2526 終期試逐題解</strong></a>，
     喺限時情況下做完五條題，然後用
-    <a href="formulas.html"><strong>公式速查表</strong></a>做最後溫習。
+    <a href="formulas.html"><strong>公式速查表</strong></a> 做最後溫習。
   </p>
 </div>
 """

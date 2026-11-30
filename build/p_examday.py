@@ -35,7 +35,7 @@ BODY = r"""
      "每人 1 至 2 部，須事先登記。只限科學計算機。"],
     ["<strong style='color:var(--no)'>禁</strong>", "電腦、平板、iPad、智能手機、智能手錶",
      "<strong>一律不准。</strong> 其他所有電子器材同樣禁止。"],
-    ["<strong style='color:var(--no)'>禁</strong>", "任何數碼形式的資料",
+    ["<strong style='color:var(--no)'>禁</strong>", "任何數碼形式嘅資料",
      "嚴禁。包括手機上嘅 PDF、電子閱讀器筆記、雲端共享文件。"],
     ["<strong style='color:var(--no)'>禁</strong>", "共用計算機",
      "考生之間不可共用。"],
@@ -108,7 +108,7 @@ BODY = r"""
     ("因病或因傷須附醫生信",
      "如因病或受傷，申請<strong>必須</strong>附上醫生信，證明你未能應考。"),
     ("同時通知老師",
-     "你亦必須<strong>於考試日期起 5 個工作日內</strong>通知<strong>你的老師</strong>，"
+     "你亦必須<strong>於考試日期起 5 個工作日內</strong>通知<strong>你嘅老師</strong>，"
      "俾佢可以預先準備補考卷。"),
     ("查閱大學規例",
      "詳情見 <a href='http://www.res.cuhk.edu.hk/en-gb/examinations/information' "

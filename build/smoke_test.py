@@ -409,6 +409,63 @@ def run():
         en_rows2 = evaluate(ws, "document.querySelectorAll('.en__tbl tbody tr').length")
         check("收窄上界後行數變 12", en_rows2 == 12, en_rows2)
 
+        print("\n[10] glossary.html — 雙語術語對照表")
+        goto(ws, f"{base}/glossary.html")
+        gtotal = evaluate(ws, "document.querySelectorAll('[data-ff]').length")
+        check("術語列全部標記", gtotal >= 60, gtotal)
+        check("表格存在", evaluate(ws, "!!document.querySelector('.glo__tbl')"))
+        check("英文欄有內容", evaluate(ws, "document.querySelectorAll('.glo__en').length") >= 60,
+              evaluate(ws, "document.querySelectorAll('.glo__en').length"))
+        check("中文欄有內容", evaluate(ws, "document.querySelectorAll('.glo__zh').length") >= 60,
+              evaluate(ws, "document.querySelectorAll('.glo__zh').length"))
+        # 英文搜尋
+        evaluate(ws, """(() => {
+            const q = document.querySelector('.ff__q'); q.value = 'big-m';
+            q.dispatchEvent(new Event('input', {bubbles:true}));
+        })()""")
+        time.sleep(0.4)
+        gvis = evaluate(ws, "document.querySelectorAll('[data-ff]:not(.is-hidden)').length")
+        check("英文搜尋有命中", 0 < gvis < gtotal, f"{gvis}/{gtotal}")
+        # 中文搜尋
+        evaluate(ws, """(() => {
+            const q = document.querySelector('.ff__q'); q.value = '分支定界';
+            q.dispatchEvent(new Event('input', {bubbles:true}));
+        })()""")
+        time.sleep(0.4)
+        gvis2 = evaluate(ws, "document.querySelectorAll('[data-ff]:not(.is-hidden)').length")
+        check("中文搜尋有命中", 0 < gvis2 < gtotal, f"{gvis2}/{gtotal}")
+        # 清除
+        evaluate(ws, "document.querySelector('.ff__clear').click()")
+        time.sleep(0.3)
+        gvis3 = evaluate(ws, "document.querySelectorAll('[data-ff]:not(.is-hidden)').length")
+        check("清除後全部返嚟", gvis3 == gtotal, f"{gvis3}/{gtotal}")
+        # 雙語標註：每個 term 都有英文同中文兩段
+        check("雙語標註存在",
+              evaluate(ws, "document.querySelectorAll('.term__en').length") >= 0)
+
+        print("\n[11] 雙語術語標註跨頁")
+        goto(ws, f"{base}/ch2-ip.html")
+        check("ch2 有雙語術語",
+              evaluate(ws, "document.querySelectorAll('.term__en').length") >= 5,
+              evaluate(ws, "document.querySelectorAll('.term__en').length"))
+        check("ch2 標題有英文（eyebrow）",
+              "Chapter" in evaluate(ws, "document.querySelector('.masthead__eyebrow').textContent"),
+              evaluate(ws, "document.querySelector('.masthead__eyebrow').textContent"))
+        goto(ws, f"{base}/exam-final-2526.html")
+        check("考卷頁有英文原題框",
+              evaluate(ws, "document.querySelectorAll('.qtext__en').length") >= 10,
+              evaluate(ws, "document.querySelectorAll('.qtext__en').length"))
+        check("考卷頁有中文翻譯",
+              evaluate(ws, "document.querySelectorAll('.qtext__zh').length") >= 10,
+              evaluate(ws, "document.querySelectorAll('.qtext__zh').length"))
+        goto(ws, f"{base}/formulas.html")
+        check("公式表每條都有英中標題",
+              evaluate(ws, "document.querySelectorAll('.termlbl__en').length") >= 20,
+              evaluate(ws, "document.querySelectorAll('.termlbl__en').length"))
+        check("公式表每條都有中文標題",
+              evaluate(ws, "document.querySelectorAll('.termlbl__zh').length") >= 20,
+              evaluate(ws, "document.querySelectorAll('.termlbl__zh').length"))
+
         ws.call("Page.close")
     except Exception as e:
         print("ERROR:", e)

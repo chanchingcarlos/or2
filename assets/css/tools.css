@@ -827,7 +827,7 @@ table.mini th { font-size: 0.68rem; }
    ============================================================ */
 .en {
   border: 1px solid var(--paper-line);
-  background: #fff;
+  background: var(--paper-hi);
   padding: 1rem 1.1rem 1.15rem;
 }
 .en__in {
@@ -892,7 +892,7 @@ table.mini th { font-size: 0.68rem; }
 .en__tbl tr.is-bad td { color: var(--ink-3); }
 .en__tbl tr.is-bad td:nth-child(3) { color: var(--copper-dk); font-style: italic; }
 .en__tbl tr.is-best td {
-  background: rgba(180, 83, 42, 0.09);
+  background: var(--copper-wash);
   font-weight: 600;
   color: var(--ink);
 }
@@ -1141,9 +1141,9 @@ table.mini th { font-size: 0.68rem; }
   background: var(--paper-hi);
   border: 1px solid var(--rule);
   border-left: 3px solid var(--ink-4);
-  padding: 0.85rem 1.1rem 0.9rem;
+  padding: 0.9rem 1.2rem 1rem;
   margin: var(--s-5) 0 var(--s-4);
-  max-width: var(--measure);
+  max-width: 100%;
 }
 .qtext__lbl {
   font-family: var(--sans);
@@ -1152,19 +1152,20 @@ table.mini th { font-size: 0.68rem; }
   text-transform: uppercase;
   font-weight: 700;
   color: var(--ink-4);
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.65rem;
 }
 .qtext__part + .qtext__part {
-  margin-top: 0.7rem;
-  padding-top: 0.7rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
   border-top: 1px solid var(--rule-soft);
 }
 .qtext__en {
   font-family: var(--serif);
-  font-size: 0.95rem;
-  line-height: 1.72;
+  font-size: 1rem;
+  line-height: 1.78;
   color: var(--ink);
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.35rem;
+  max-width: 78ch;
 }
 .qtext__n {
   font-weight: 700;
@@ -1172,10 +1173,11 @@ table.mini th { font-size: 0.68rem; }
 }
 .qtext__zh {
   font-family: var(--sans);
-  font-size: 0.85rem;
-  line-height: 1.72;
+  font-size: 0.88rem;
+  line-height: 1.78;
   color: var(--ink-3);
   margin: 0;
+  max-width: 68ch;
 }
 
 /* 題目標題：中文＋英文原文 */
@@ -1196,4 +1198,33 @@ table.mini th { font-size: 0.68rem; }
   color: var(--ink-5);
   font-family: var(--sans);
   font-style: normal;
+}
+
+/* ------------------------------------------------------------------
+   習題詳解頁（hw-guide.html）：五節作業之間嘅分隔同錨點定位
+   ------------------------------------------------------------------ */
+.hwsec {
+  margin-top: var(--s-6, 3rem);
+  scroll-margin-top: 4.5rem;
+}
+.hwsec:first-of-type {
+  margin-top: 0;
+}
+.hwsec > .rule:first-child {
+  margin-top: 0;
+}
+.hwsec[data-ff].is-hidden {
+  display: none;
+}
+
+/* 章節頁頁首 eyebrow：中文主標 ＋ 英文考卷用語副標（細字，置右） */
+.masthead__eyebrow__en {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--ink-5);
+  margin-top: 0.28rem;
 }
