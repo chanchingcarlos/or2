@@ -31,13 +31,24 @@ jobs:
           python3 build/build_all.py
           python3 build/validate_html.py
 
+      - name: Stage deployable files
+        # 只打包真正要上線嘅嘢：HTML、CSS/JS、PDF。
+        # build/ 原始碼同 .git 都唔需要部署，拎走可以令 artifact
+        # 由 ~133MB 縮到 ~70MB，部署就穩陣好多。
+        run: |
+          mkdir -p _site
+          cp -R ./*.html _site/
+          cp -R ./assets _site/
+          cp README.md _site/ 2>/dev/null || true
+          echo "staged $(du -sh _site | cut -f1)"
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deploy
