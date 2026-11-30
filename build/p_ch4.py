@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build ch4-nlp-1d.html — 第 4 章：一維無約束最優化。"""
+"""Build ch4-nlp-1d.html — 講義第 3 章 §3.2：一維無約束最優化。"""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import (page, docs, note, table, eq, formula, ans, trap, steps, rule, subhead,
@@ -380,7 +380,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
 <div class="rule">出處</div>
 
 """ + docs([
-    ("assets/pdf/lec-ch04.pdf", "第 4 章 — 一維無約束（講義，70 頁）", "六種方法連原型例子"),
+    ("assets/pdf/lec-ch04.pdf", "第 3 章 §3.2 — 一維無約束（講義，70 頁）", "六種方法連原型例子"),
     ("assets/pdf/tut-04.pdf", "教程 4", "線搜索練習"),
     ("assets/pdf/tut-04-solutions.pdf", "教程 4 — 完整解答", ""),
     ("assets/pdf/hw-3.pdf", "作業 3", "第 2–8 題將六種方法用喺同一個函數"),
@@ -390,7 +390,7 @@ F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<
 <div class="note note--key">
   <p class="note__label">下一步</p>
   <p style="margin:0">
-    <a href="ch5-nlp-nd.html"><strong>第 5 章 — 多維無約束最優化</strong></a>：
+    <a href="ch5-nlp-nd.html"><strong>第 3 章 §3.3 — 多維無約束最優化</strong></a>：
     最陡下降法、牛頓法，同埋線搜索點樣嵌入落去。
   </p>
 </div>
@@ -401,7 +401,7 @@ if __name__ == "__main__":
     out.write_text(page(
         slug="ch4-nlp-1d.html",
         title="一維無約束最優化",
-        crumb="<b>第 4 章</b> · 非線性規劃 — 一維線搜索",
+        crumb="<b>第 3 章 §3.2</b> · 非線性規劃 — 一維線搜索",
         body=BODY,
     ), encoding="utf-8")
     print("wrote", out)

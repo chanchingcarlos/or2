@@ -23,18 +23,18 @@ CHAPTERS = [
         "positive_semidefinite", "indefinite", "saddle_point",
         "strict_convexity", "taylor_expansion", "stationary_point",
     ]),
-    ("第 4 章 — 一維無約束最優化", "ch4-nlp-1d.html", [
+    ("第 3 章 §3.2 — 一維無約束最優化", "ch4-nlp-1d.html", [
         "unconstrained_optimization", "line_search", "unimodal_function",
         "interval_of_uncertainty", "fibonacci_search",
         "golden_section_search", "golden_ratio", "dichotomous_search",
         "bisection_method", "newton_raphson",
     ]),
-    ("第 5 章 — 多維無約束最優化", "ch5-nlp-nd.html", [
+    ("第 3 章 §3.3 — 多維無約束最優化", "ch5-nlp-nd.html", [
         "steepest_descent", "descent_direction", "step_length",
         "armijo_rule", "modified_hessian",
         "first_order_necessary_condition",
     ]),
-    ("第 6 章 — 約束最優化", "ch6-constrained.html", [
+    ("第 3 章 §3.4–3.5 — 約束最優化", "ch6-constrained.html", [
         "equality_constrained_optimization",
         "inequality_constrained_optimization", "lagrangian",
         "lagrange_multiplier", "kkt_conditions", "complementary_slackness",
@@ -159,7 +159,7 @@ BODY = r"""
     ("assets/pdf/final-2526.pdf", "2525–26 終期試卷（全英文）", "試卷原題，可對照術語"),
     ("assets/pdf/final-2526-solutions.pdf", "2525–26 終期試官方解答", "官方英文句式來源"),
     ("assets/pdf/lec-ch02.pdf", "第 2 章 — 整數規劃", "IP 建模術語"),
-    ("assets/pdf/lec-ch06.pdf", "第 6 章 — 約束最優化", "Lagrangian、KKT 術語"),
+    ("assets/pdf/lec-ch06.pdf", "第 3 章 §3.4–3.5 — 約束最優化", "Lagrangian、KKT 術語"),
 ]) + r"""
 
 <div class="note note--key">

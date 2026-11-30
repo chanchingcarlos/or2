@@ -204,7 +204,7 @@ d/dx [f(g(x))·h(x)] = f(g(x))·[f′(g(x))·g′(x) + ln(f(x))·h′(x)]
 """, """
 <strong>用嘅地方：</strong>牛頓法就係將 <span class="sym">f</span> 局部近似成二次函數，
 然後準確咁最小化嗰個二次函數。見
-<a href="ch5-nlp-nd.html">第 5 章</a>。
+<a href="ch5-nlp-nd.html">第 3 章 §3.3</a>。
 """) + r"""
 
 """ + eq("{{lbl:Multivariate Form|多變數形式}}", """
@@ -299,7 +299,7 @@ P<sub>2</sub>(x) = −20 + [15, −10][x<sub>1</sub>+2, x<sub>2</sub>−3]<sup>T
   <p class="note__label">下一步</p>
   <p style="margin:0">
     工具箱齊晒，去
-    <a href="ch4-nlp-1d.html"><strong>第 4 章 — 一維無約束最優化</strong></a>，
+    <a href="ch4-nlp-1d.html"><strong>第 3 章 §3.2 — 一維無約束最優化</strong></a>，
     嗰度住咗六種線搜索法。呢個係 2017 年至今<em>每份</em>考卷都出現嘅課題。
   </p>
 </div>

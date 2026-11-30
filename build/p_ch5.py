@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build ch5-nlp-nd.html — 第 5 章：多維無約束最優化。"""
+"""Build ch5-nlp-nd.html — 講義第 3 章 §3.3：多維無約束最優化。"""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import (page, docs, note, table, eq, formula, ans, trap, steps, rule, subhead,
@@ -299,8 +299,8 @@ BODY = r"""
 <div class="rule">出處</div>
 
 """ + docs([
-    ("assets/pdf/lec-ch05.pdf", "第 5 章 — 多維無約束（講義）", "最陡下降、牛頓法、兩個補救方法"),
-    ("assets/pdf/lec-ch05-2021.pdf", "第 5 章 — 2021 版本", "補充例題"),
+    ("assets/pdf/lec-ch05.pdf", "第 3 章 §3.3 — 多維無約束（講義）", "最陡下降、牛頓法、兩個補救方法"),
+    ("assets/pdf/lec-ch05-2021.pdf", "第 3 章 §3.3 — 2021 版本", "補充例題"),
     ("assets/pdf/tut-05.pdf", "教程 5", "多維演算法練習"),
     ("assets/pdf/hw-4.pdf", "作業 4", "多維無約束最優化"),
     ("assets/pdf/hw-4-solutions.pdf", "作業 4 — 官方解答", ""),
@@ -309,7 +309,7 @@ BODY = r"""
 <div class="note note--key">
   <p class="note__label">下一步</p>
   <p style="margin:0">
-    <a href="ch6-constrained.html"><strong>第 6 章 — 約束最優化</strong></a>：
+    <a href="ch6-constrained.html"><strong>第 3 章 §3.4–3.5 — 約束最優化</strong></a>：
     拉格朗日乘子、KKT 條件，同埋切空間上面嘅二階判別。
   </p>
 </div>
@@ -320,7 +320,7 @@ if __name__ == "__main__":
     out.write_text(page(
         slug="ch5-nlp-nd.html",
         title="多維無約束最優化",
-        crumb="<b>第 5 章</b> · 非線性規劃 — 多維下降法",
+        crumb="<b>第 3 章 §3.3</b> · 非線性規劃 — 多維下降法",
         body=BODY,
     ), encoding="utf-8")
     print("wrote", out)

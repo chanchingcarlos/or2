@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build ch6-constrained.html — 第 6 章：約束最優化。"""
+"""Build ch6-constrained.html — 講義第 3 章 §3.4–3.5：約束最優化。"""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import (page, docs, note, table, eq, formula, ans, trap, steps, rule, subhead,
@@ -326,7 +326,7 @@ L(x, μ) = x<sub>1</sub>² + x<sub>2</sub>²[ln x<sub>2</sub>]² + μ(2x<sub>1</
 <div class="rule">出處</div>
 
 """ + docs([
-    ("assets/pdf/lec-ch06.pdf", "第 6 章 — 約束最優化（講義，40 頁）", "拉格朗日定理、二階條件、KKT"),
+    ("assets/pdf/lec-ch06.pdf", "第 3 章 §3.4–3.5 — 約束最優化（講義，40 頁）", "拉格朗日定理、二階條件、KKT"),
     ("assets/pdf/tut-06.pdf", "教程 6", "約束最優化練習"),
     ("assets/pdf/hw-3.pdf", "作業 3", "第 2 題就係上面嗰個 KKT 分情況例子"),
     ("assets/pdf/hw-5.pdf", "作業 5", "四條約束問題，等式同不等式都有"),
@@ -338,7 +338,7 @@ L(x, μ) = x<sub>1</sub>² + x<sub>2</sub>²[ln x<sub>2</sub>]² + μ(2x<sub>1</
 <div class="note note--key">
   <p class="note__label">你行到咗課程嘅盡頭</p>
   <p style="margin:0">
-    第 6 章完成咗第 3 至 6 章。而家返去
+    約束最優化（§3.4–3.5）完成咗非線性規劃成章。而家返去
     <a href="exam-final-2526.html"><strong>2526 終期試逐題解</strong></a>，
     喺限時情況下做完五條題，然後用
     <a href="formulas.html"><strong>公式速查表</strong></a> 做最後溫習。
@@ -351,7 +351,7 @@ if __name__ == "__main__":
     out.write_text(page(
         slug="ch6-constrained.html",
         title="約束最優化",
-        crumb="<b>第 6 章</b> · 約束最優化 — 拉格朗日與 KKT",
+        crumb="<b>第 3 章 §3.4–3.5</b> · 約束最優化 — 拉格朗日與 KKT",
         body=BODY,
     ), encoding="utf-8")
     print("wrote", out)

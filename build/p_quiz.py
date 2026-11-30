@@ -382,19 +382,19 @@ BODY = r"""
   </div>
   <div class="card">
     <p class="card__tag">線搜索</p>
-    <h3>第 4 章</h3>
+    <h3>第 3 章 §3.2 一維無約束</h3>
     <p>六種方法、區間運算、收斂率對照表。可以用模擬器砌表。</p>
     <a class="card__link" href="ch4-nlp-1d.html">開啟</a>
   </div>
   <div class="card">
     <p class="card__tag">多維下降</p>
-    <h3>第 5 章</h3>
+    <h3>第 3 章 §3.3 多維無約束</h3>
     <p>最陡下降、牛頓法、線搜索、修正 Hessian。</p>
     <a class="card__link" href="ch5-nlp-nd.html">開啟</a>
   </div>
   <div class="card">
     <p class="card__tag">約束最優化</p>
-    <h3>第 6 章</h3>
+    <h3>第 3 章 §3.4–3.5 約束最優化</h3>
     <p>Lagrangian、KKT 條件、臨界方向同二階判別。</p>
     <a class="card__link" href="ch6-constrained.html">開啟</a>
   </div>
