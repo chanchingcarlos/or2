@@ -880,7 +880,7 @@ TERMS = {
 }
 
 # 由 p_dpmk.py 帶入嘅額外術語（馬可夫鏈同 MDP 專用）
-from _terms_extra import EXTRA_TERMS  # noqa: E402
+from terms_extra import EXTRA_TERMS  # noqa: E402
 TERMS.update(EXTRA_TERMS)
 
 

@@ -6,7 +6,7 @@
 第 4–6 章非線性規劃），DP／Markov 唔再出現。考試章程寫明
 “Scope: All materials”，所以呢兩章一樣要溫。
 
-所有數字都用 numpy 驗算過（見 build/_verify_dpmk_all.py，120 項檢查全過）。
+所有數字都用 numpy 驗算過（見 build/verify_dpmk.py，120 項檢查全過）。
 """
 import sys
 import pathlib
@@ -98,19 +98,19 @@ KCARDS = kcards([
 # =====================================================================
 #  組裝各章
 # =====================================================================
-import _dpmk_dp_a          # noqa: E402
-import _dpmk_dp_b          # noqa: E402
-import _dpmk_dp_c          # noqa: E402
-import _dpmk_mk_a          # noqa: E402
-import _dpmk_mk_b          # noqa: E402
-import _dpmk_mdp           # noqa: E402
+import dpmk_dp_a          # noqa: E402
+import dpmk_dp_b          # noqa: E402
+import dpmk_dp_c          # noqa: E402
+import dpmk_mk_a          # noqa: E402
+import dpmk_mk_b          # noqa: E402
+import dpmk_mdp           # noqa: E402
 
-DP_A = _dpmk_dp_a.HEAD + _dpmk_dp_a.SIX + _dpmk_dp_a.RECUR
-DP_B = _dpmk_dp_b.EX43
-DP_C = _dpmk_dp_c.EX44
-MK_A = _dpmk_mk_a.MK_HEAD + _dpmk_mk_a.MK_NSTEP + _dpmk_mk_a.MK_CLASS
-MK_B = _dpmk_mk_b.MK_STEADY + _dpmk_mk_b.MK_PASSAGE + _dpmk_mk_b.MK_ABSORB
-MDP = _dpmk_mdp.MDP
+DP_A = dpmk_dp_a.HEAD + dpmk_dp_a.SIX + dpmk_dp_a.RECUR
+DP_B = dpmk_dp_b.EX43
+DP_C = dpmk_dp_c.EX44
+MK_A = dpmk_mk_a.MK_HEAD + dpmk_mk_a.MK_NSTEP + dpmk_mk_a.MK_CLASS
+MK_B = dpmk_mk_b.MK_STEADY + dpmk_mk_b.MK_PASSAGE + dpmk_mk_b.MK_ABSORB
+MDP = dpmk_mdp.MDP
 
 # =====================================================================
 #  互動組件
